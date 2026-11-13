@@ -217,12 +217,16 @@ etors:
       value: "$S_MAKE_VERSION( 1, 21 )"
       desc: "version 1.21"
       version: "1.21"
+    - name: "1_22"
+      value: "$S_MAKE_VERSION( 1, 22 )"
+      desc: "version 1.22"
+      version: "1.22"
 --- #--------------------------------------------------------------------------
 type: macro
 desc: "Current sysman API version as a macro"
 version: "1.21"
 name: "$S_API_VERSION_CURRENT_M"
-value: "$S_MAKE_VERSION( 1, 21 )"
+value: "$S_MAKE_VERSION( 1, 22 )"
 --- #--------------------------------------------------------------------------
 type: function
 desc: "Returns the API version supported by the specified sysman driver"

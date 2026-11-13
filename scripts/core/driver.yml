@@ -248,12 +248,16 @@ etors:
       value: "$X_MAKE_VERSION( 1, 21 )"
       desc: "version 1.21"
       version: "1.21"
+    - name: "1_22"
+      value: "$X_MAKE_VERSION( 1, 22 )"
+      desc: "version 1.22"
+      version: "1.22"
 --- #--------------------------------------------------------------------------
 type: macro
 desc: "Current API version as a macro"
 version: "1.10"
 name: "$X_API_VERSION_CURRENT_M"
-value: "$X_MAKE_VERSION( 1, 21 )"
+value: "$X_MAKE_VERSION( 1, 22 )"
 --- #--------------------------------------------------------------------------
 type: function
 desc: "Returns the API version supported by the specified driver"
