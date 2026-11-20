@@ -1,0 +1,53 @@
+#
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: MIT
+#
+# See YaML.md for syntax definition
+#
+--- #--------------------------------------------------------------------------
+type: header
+desc: "Intel $OneApi Level-Zero Sysman Extension APIs for PCI Configuration State"
+version: "1.22"
+--- #--------------------------------------------------------------------------
+type: macro
+desc: "PCI Configuration State Extension Name"
+version: "1.22"
+name: $S_PCI_CONFIG_EXT_NAME
+value: '"$XS_extension_pci_config"'
+--- #--------------------------------------------------------------------------
+type: enum
+desc: "PCI Configuration State Extension Version(s)"
+version: "1.22"
+name: $s_pci_config_ext_version_t
+etors:
+    - name: "1_0"
+      value: "$X_MAKE_VERSION( 1, 0 )"
+      desc: "version 1.0"
+      version: "1.22"
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "PCI Express parity error counters and link training state of the device."
+version: "1.22"
+class: $sDevice
+name: $s_pci_config_ext_state_t
+base: $s_base_state_t
+members:
+    - type: uint32_t
+      name: "dsCommandParityErrors"
+      desc: "[out] The number of command parity errors detected in the downstream direction."
+    - type: uint32_t
+      name: "dsDataParityErrors"
+      desc: "[out] The number of data parity errors detected in the downstream direction."
+    - type: uint32_t
+      name: "usCommandParityErrors"
+      desc: "[out] The number of command parity errors detected in the upstream direction."
+    - type: uint32_t
+      name: "usDataParityErrors"
+      desc: "[out] The number of data parity errors detected in the upstream direction."
+    - type: uint32_t
+      name: "linkPresentState"
+      desc: "[out] The current LTSSM (Link Training and Status State Machine) state of the link."
+details:
+    - "This structure may be passed to $sDevicePciGetState via the `pNext` member of $s_pci_state_t."
+    - "If the driver does not report $S_PCI_CONFIG_EXT_NAME, the structure is not modified."

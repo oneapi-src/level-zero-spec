@@ -353,6 +353,10 @@ etors:
       value: "0x00020029"
       desc: $s_info_log_decodable_field_info_ext_t
       version: "1.21"
+    - name: PCI_CONFIG_EXT_STATE
+      value: "0x00020030"
+      desc: $s_pci_config_ext_state_t
+      version: "1.22"
 --- #-------------------------------------------------------------------------
 type: struct
 desc: "Base for all properties types"
