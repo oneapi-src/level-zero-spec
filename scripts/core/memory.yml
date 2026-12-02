@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2019-2022 Intel Corporation
+# Copyright (C) 2019-2026 Intel Corporation
 #
 # SPDX-License-Identifier: MIT
 #
@@ -403,6 +403,7 @@ details:
     - "The 'hDevice' parameter identifies the device into which the allocation is imported. If this device differs from the one where the memory was originally allocated, it must have P2P access to the exporting device. P2P accessibility can be verified using $xDeviceGetP2PProperties or $xDeviceCanAccessPeer."
     - "The `hContext` parameter has no requirement to match the context used during the original allocation in the exporting process. Any context of the importing process may be used."
     - "After the handle is successfully opened, the returned pointer may be accessed by `hDevice` and by any other device of the importing process that has P2P connectivity to the exporting device."
+    - "With implicit residency management, on a device other than `hDevice`, the driver makes the opened memory resident only for pointers passed to an append operation or set by $xCommandListUpdateMutableCommandsExt, such as a kernel argument or a copy operand. For indirect access from such a device, the application must call $xContextMakeMemoryResident with that device before the access."
     - "When the IPC handle was originally created from a physical memory object (directly via a mapped virtual address), opening the handle assigns a new virtual address in the importing process that maps to the underlying physical memory; no prior $xVirtualMemReserve or $xVirtualMemMap call is required in the importing process."
     - "The device pointer in this process should not be freed with $xMemFree, but rather with $xMemCloseIpcHandle."
     - "Multiple calls to this function with the same IPC handle will return unique pointers."

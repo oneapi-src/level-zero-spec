@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2019-2025 Intel Corporation
+# Copyright (C) 2019-2026 Intel Corporation
 #
 # SPDX-License-Identifier: MIT
 #
@@ -345,7 +345,7 @@ class: $xKernel
 name: $x_kernel_flags_t
 etors:
     - name: FORCE_RESIDENCY
-      desc: "force all device allocations to be resident during execution"
+      desc: "force all device allocations of the device that executes the kernel to be resident during execution"
     - name: EXPLICIT_RESIDENCY
       desc: |
             application is responsible for all residency of device allocations.
@@ -544,9 +544,9 @@ etors:
     - name: HOST
       desc: "Indicates that the kernel accesses host allocations indirectly."
     - name: DEVICE
-      desc: "Indicates that the kernel accesses device allocations indirectly."
+      desc: "Indicates that the kernel accesses device allocations indirectly. Allocations of another device are not made resident, even when this flag is set."
     - name: SHARED
-      desc: "Indicates that the kernel accesses shared allocations indirectly."
+      desc: "Indicates that the kernel accesses shared allocations indirectly. Allocations of another device are not made resident, even when this flag is set."
 --- #--------------------------------------------------------------------------
 type: function
 desc: "Sets kernel indirect access flags."
@@ -554,6 +554,7 @@ class: $xKernel
 name: SetIndirectAccess
 details:
     - "The application should specify which allocations will be indirectly accessed by the kernel to allow driver to optimize which allocations are made resident"
+    - "Indirect access flags do not make device and shared allocations of another device resident, including memory opened with $xMemOpenIpcHandle on another device. For indirect access to such an allocation, the application must call $xContextMakeMemoryResident with the device that executes the kernel."
     - "This function may **not** be called from simultaneous threads with the same Kernel handle."
     - "The implementation of this function should be lock-free."
 params:

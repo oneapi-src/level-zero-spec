@@ -2954,6 +2954,8 @@ or sub-device using ${x}DeviceGetProperties.
        ${x}MemAllocDevice(hContext, &desc, memSize, sizeof(uint32_t), hSubdevice, &pMemForSubDevice2);
        ...
 
+.. _device-residency:
+
 Device Residency
 ----------------
 
@@ -2965,7 +2967,7 @@ This can be done by inspecting API parameters, including kernel arguments.
 However, in cases where the devices does **not** support page-faulting *and* the driver is incapable of determining whether an allocation will be accessed by the device,
 such as multiple levels of indirection, there are two methods available:
 
-1. The application may set the ${X}_KERNEL_FLAG_FORCE_RESIDENCY flag during program creation to force all device allocations to be resident during execution.
+1. The application may set the ${X}_KERNEL_FLAG_FORCE_RESIDENCY flag during program creation to force all device allocations of the device that executes the kernel to be resident during execution.
 
     + The application should specify which allocation types will be indirectly accessed, using ${x}KernelSetIndirectAccess and the following flags, to optimize which allocations are made resident.
 
@@ -2985,6 +2987,11 @@ such as multiple levels of indirection, there are two methods available:
     + If the application over-commits device memory, then a call to ${x}ContextMakeMemoryResident will return ${X}_RESULT_ERROR_OUT_OF_DEVICE_MEMORY
 
 If the application does not properly manage residency for these cases then the device may experience unrecoverable page-faults.
+
+Implicit residency does not extend to device and shared allocations of another device, including memory opened with ${x}MemOpenIpcHandle on another device.
+The driver makes such an allocation resident on the device that executes the command only for pointers passed to an append operation or set by ${x}CommandListUpdateMutableCommandsExt, such as a kernel argument or a copy operand.
+Setting ${X}_KERNEL_FLAG_FORCE_RESIDENCY or the ${x}KernelSetIndirectAccess flags does not make such allocations resident.
+For indirect access to such an allocation, the application must call ${x}ContextMakeMemoryResident(hContext, hDevice, ptr, size) with ``hDevice`` set to the device that executes the kernel.
 
 The following pseudo-code demonstrates a sequence for using coarse-grain residency control for indirect arguments:
 
@@ -3444,6 +3451,18 @@ The following Peer-to-Peer functionalities are provided through the API:
 - Copy data between devices over peer-to-peer fabric: ${x}CommandListAppendMemoryCopy
 
 Both ${x}DeviceCanAccessPeer & ${x}DeviceGetP2PProperties return the same information - do two devices support peer-to-peer access? ${x}DeviceGetP2PProperties provides more detail than ${x}DeviceCanAccessPeer, such as support for atomics, bandwidths, latencies, etc...
+
+Residency of Allocations of Another Device
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+With implicit residency management, a device or shared allocation of another device, including memory opened with ${x}MemOpenIpcHandle on another device,
+is made resident by the driver on the accessing device only for pointers passed to an append operation or set by ${x}CommandListUpdateMutableCommandsExt,
+such as a kernel argument or a copy operand (e.g., ${x}CommandListAppendLaunchKernel, ${x}CommandListAppendMemoryCopy).
+
+Setting ${X}_KERNEL_FLAG_FORCE_RESIDENCY or the ${x}KernelSetIndirectAccess flags does not make allocations of another device resident.
+For indirect access, for example through a pointer the kernel loads from memory, the application must call
+${x}ContextMakeMemoryResident(hContext, hDevice, ptr, size) with ``hDevice`` set to the device that executes the kernel,
+before the kernel is executed. See :ref:`device-residency`.
 
 P2P Access to Physical Memory on Another Device
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
