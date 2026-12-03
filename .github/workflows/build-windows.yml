@@ -114,7 +114,7 @@ jobs:
       if: inputs.runner != 'github-hosted'
       shell: bash
       env:
-        WINDOWS_TOOLCHAIN_IMAGE: amr-registry.caas.intel.com/level-zero-linux-compute/windows-toolchain:windows-fix
+        WINDOWS_TOOLCHAIN_IMAGE: amr-registry.caas.intel.com/level-zero-linux-compute/windows-toolchain:latest
         BUILD_CONFIG: ${{ inputs.config || 'Release' }}
       run: | #bash
         if ! os_type=$(docker info --format '{{.OSType}}'); then

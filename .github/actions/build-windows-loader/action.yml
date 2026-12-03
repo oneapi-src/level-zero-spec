@@ -85,7 +85,7 @@ runs:
       shell: bash
       env:
         LOADER_TEST_MODE: ${{ inputs.mode }}
-        WINDOWS_TOOLCHAIN_IMAGE: amr-registry.caas.intel.com/level-zero-linux-compute/windows-toolchain:windows-fix
+        WINDOWS_TOOLCHAIN_IMAGE: amr-registry.caas.intel.com/level-zero-linux-compute/windows-toolchain:latest
       run: |
         set -o pipefail
         if ! os_type=$(docker info --format '{{.OSType}}'); then
