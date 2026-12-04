@@ -1,0 +1,47 @@
+#
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: MIT
+#
+# See YaML.md for syntax definition
+#
+--- #--------------------------------------------------------------------------
+type: header
+desc: "Intel $OneApi Level-Zero Sysman Extension APIs for Memory Host Visible State"
+version: "1.22"
+--- #--------------------------------------------------------------------------
+type: macro
+desc: "Memory Host Visible State Extension Name"
+version: "1.22"
+name: $S_MEM_HOST_VISIBLE_STATE_EXT_NAME
+value: '"$XS_extension_mem_host_visible_state"'
+--- #--------------------------------------------------------------------------
+type: enum
+desc: "Memory Host Visible State Extension Version(s)"
+version: "1.22"
+name: $s_mem_host_visible_state_ext_version_t
+etors:
+    - name: "1_0"
+      value: "$X_MAKE_VERSION( 1, 0 )"
+      desc: "version 1.0"
+      version: "1.22"
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "Host visible state of a memory module"
+version: "1.22"
+class: $sMemory
+name: $s_mem_host_visible_ext_state_t
+base: $s_base_state_t
+members:
+    - type: uint64_t
+      name: hostVisibleSize
+      desc: "[out] size in bytes of the portion of the memory module that the host can access directly."
+    - type: uint64_t
+      name: hostVisibleUsed
+      desc: "[out] estimate in bytes of the host visible portion of the memory module that is currently in use."
+details:
+    - "This structure may be returned from $sMemoryGetState via the `pNext` member of $s_mem_state_t."
+    - "The host visible portion of a memory module may be smaller than the `physicalSize` member of $s_mem_properties_t, for example when the host can map only part of the device local memory."
+    - "The free host visible memory is `hostVisibleSize` - `hostVisibleUsed`."
+    - "Both members are 0 for memory modules that are not device local memory, and when the implementation cannot report them."
+    - "`hostVisibleUsed` is 0 if the implementation can report `hostVisibleSize` but not the memory in use."

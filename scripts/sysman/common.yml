@@ -357,6 +357,10 @@ etors:
       value: "0x00020030"
       desc: $s_pci_config_ext_state_t
       version: "1.22"
+    - name: MEM_HOST_VISIBLE_EXT_STATE
+      value: "0x00020033"
+      desc: $s_mem_host_visible_ext_state_t
+      version: "1.22"
 --- #-------------------------------------------------------------------------
 type: struct
 desc: "Base for all properties types"
