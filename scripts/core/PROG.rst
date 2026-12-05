@@ -2190,6 +2190,46 @@ responsibility of the application to implement this using ${x}ModuleGetNativeBin
 Also, note that the native binary will retain all debug information that is associated with the module. This allows debug
 capabilities for modules that are created from native binaries.
 
+%if _version_compare_gequal(ver, "1.22"):
+Module Compatibility
+~~~~~~~~~~~~~~~~~~~~
+
+An application or runtime may need to know whether an input module is compatible with a device without
+creating the module, e.g. to select between alternative device binaries. ${x}ModuleCheckCompatibility
+checks the same module descriptor that would be passed to ${x}ModuleCreate, without compiling the module.
+
+- ${X}_RESULT_SUCCESS indicates that the check was performed; the result is returned in
+  ${x}_module_compatibility_properties_t::result.
+- ${X}_MODULE_COMPATIBILITY_RESULT_COMPATIBLE guarantees that ${x}ModuleCreate with the same arguments does not fail
+  due to an incompatibility between the module and the device; it may still fail for other reasons.
+- ${X}_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE indicates that ${x}ModuleCreate with the same arguments fails.
+
+.. parsed-literal::
+
+       ${x}_module_desc_t moduleDesc = {
+           ${X}_STRUCTURE_TYPE_MODULE_DESC,
+           nullptr,
+           ${X}_MODULE_FORMAT_NATIVE,
+           binarySize,
+           pBinary,
+           nullptr,
+           nullptr
+       };
+
+       ${x}_module_compatibility_properties_t compatibilityProperties = {};
+       compatibilityProperties.stype = ${X}_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES;
+       compatibilityProperties.pNext = nullptr;
+
+       ${x}_result_t result = ${x}ModuleCheckCompatibility(hContext, hDevice, &moduleDesc, &compatibilityProperties);
+       if ((${X}_RESULT_SUCCESS == result) &&
+           (${X}_MODULE_COMPATIBILITY_RESULT_COMPATIBLE == compatibilityProperties.result))
+       {
+           ${x}_module_handle_t hModule;
+           ${x}ModuleCreate(hContext, hDevice, &moduleDesc, &hModule, nullptr);
+           ...
+       }
+
+%endif
 Built-in Kernels
 ~~~~~~~~~~~~~~~~
 

@@ -340,6 +340,72 @@ params:
       desc: "[out] handle of the device the module was created for"
 --- #--------------------------------------------------------------------------
 type: enum
+desc: "Result of module compatibility check"
+class: $xModule
+name: $x_module_compatibility_result_t
+version: "1.22"
+etors:
+    - name: COMPATIBLE
+      value: "0"
+      desc: "module is compatible with the device"
+    - name: INCOMPATIBLE
+      value: "1"
+      desc: "module is not compatible with the device"
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "Module compatibility properties"
+class: $xModule
+name: $x_module_compatibility_properties_t
+base: $x_base_properties_t
+version: "1.22"
+members:
+    - type: $x_module_compatibility_result_t
+      name: result
+      desc: "[out] result of the compatibility check"
+details:
+    - "This structure is returned from $xModuleCheckCompatibility."
+    - "Extension structures may be chained via `pNext` to return additional properties of the module."
+--- #--------------------------------------------------------------------------
+type: function
+desc: "Checks whether a module is compatible with a device, without creating the module."
+class: $xModule
+name: CheckCompatibility
+version: "1.22"
+details:
+    - "Checks whether a module created by $xModuleCreate with the same hContext, hDevice and desc would be compatible with the device."
+    - "The module is neither compiled nor created."
+    - "$X_RESULT_SUCCESS indicates that the compatibility check was performed; the result of the check is returned in pCompatibilityProperties->result."
+    - "If pCompatibilityProperties->result is $X_MODULE_COMPATIBILITY_RESULT_COMPATIBLE, $xModuleCreate with the same arguments shall not fail due to an incompatibility between the module and the device. $xModuleCreate may still fail for other reasons, e.g. a module build failure or insufficient memory."
+    - "If pCompatibilityProperties->result is $X_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE, $xModuleCreate with the same arguments shall fail."
+    - "desc->pBuildFlags is ignored."
+    - "desc->pConstants must be nullptr; the check describes the module without specialization constants."
+    - "If $x_module_program_exp_desc_t is chained to desc, the module is compatible only if all of its inputs are compatible with the device. Linking between the inputs is not checked."
+    - "The application may call this function from simultaneous threads."
+    - "The implementation of this function must be thread-safe."
+params:
+    - type: $x_context_handle_t
+      name: hContext
+      desc: "[in] handle of the context object"
+    - type: $x_device_handle_t
+      name: hDevice
+      desc: "[in] handle of the device"
+    - type: "const $x_module_desc_t*"
+      name: desc
+      desc: "[in] pointer to module descriptor, as passed to $xModuleCreate"
+    - type: "$x_module_compatibility_properties_t*"
+      name: pCompatibilityProperties
+      desc: "[in,out] pointer to module compatibility properties"
+returns:
+    - $X_RESULT_ERROR_INVALID_NATIVE_BINARY:
+        - "the input module is malformed or of an unrecognized format"
+    - $X_RESULT_ERROR_INVALID_SIZE:
+        - "`0 == desc->inputSize`"
+    - $X_RESULT_ERROR_INVALID_ARGUMENT:
+        - "`nullptr != desc->pConstants`"
+    - $X_RESULT_ERROR_UNSUPPORTED_FEATURE:
+        - "an extension structure chained to pCompatibilityProperties is not supported"
+--- #--------------------------------------------------------------------------
+type: enum
 desc: "Supported kernel creation flags"
 class: $xKernel
 name: $x_kernel_flags_t

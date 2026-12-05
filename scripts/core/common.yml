@@ -851,6 +851,10 @@ etors:
       desc: $x_module_igca_target_ext_properties_t
       version: "1.22"
       value: "0x0002005C"
+    - name: MODULE_COMPATIBILITY_PROPERTIES
+      desc: $x_module_compatibility_properties_t
+      version: "1.22"
+      value: "0x0002005D"
 --- #--------------------------------------------------------------------------
 type: enum
 desc: "External memory type flags"
