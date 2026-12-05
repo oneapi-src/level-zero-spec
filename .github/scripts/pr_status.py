@@ -186,8 +186,9 @@ def build_body(api, pr, runs):
                                f"{read_note(api, art)}\n\n</details>")
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    lines = [MARKER, "### PR status", "",
-             f"Commit `{pr['head']['sha'][:9]}`. This comment updates itself on each push.", "",
+    # <sub> keeps the commit note small on the heading line
+    lines = [MARKER, f"### PR status <sub>Commit <code>{pr['head']['sha'][:9]}</code>. "
+             "This comment updates itself on each push.</sub>", "",
              "| Output | Link | Note | Source |", "|---|---|---|---|", *rows]
     tail = ["", f"_Updated {now}_"]
     body = "\n".join(lines + ([""] + details if details else []) + tail)

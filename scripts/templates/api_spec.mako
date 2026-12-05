@@ -206,6 +206,45 @@ ${usage[obj['name']]}
 %endfor # obj in objects
 #################################################################
 ## -------------------------
+## Callbacks (function-pointer typedefs in the header)
+## -------------------------
+<%isempty = True%>
+%for obj in objects:
+%if re.match(r"callback", obj['type']):
+%if isempty: # only display section title if there is content.
+<%heading = heading_prefix + " Callbacks"%>\
+${heading}
+${"=" * len(heading)}
+<%isempty = False%>
+%endif
+<%tname = th.make_type_name(n, tags, obj)%>\
+
+.. _${tname.replace("_", "-")}:
+
+${tname}
+${"-" * len(tname)}
+
+.. rst-class:: api-version
+
+*Added in version ${obj.get('version', '1.0')}*
+%if obj.get('deprecated'):
+
+.. rst-class:: api-deprecated
+
+${th.make_deprecated_rst(n, tags, obj, meta)}
+%endif
+%if obj['name'] in usage:
+
+${usage[obj['name']]}
+%endif
+
+.. doxygentypedef:: ${tname}
+    :project: LevelZero
+
+%endif
+%endfor # obj in objects
+#################################################################
+## -------------------------
 ## Structs/Unions
 ## -------------------------
  <%isempty = True%>

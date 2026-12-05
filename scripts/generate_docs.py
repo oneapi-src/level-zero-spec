@@ -69,7 +69,7 @@ def _find_enum_from_etor(etor, meta):
     make restructuredtext reference from symbol
 """
 def _make_ref(fin, iline, symbol, symbol_type, meta):
-    if not re.match(r"function|struct|union|enum|etor|handle|typedef", symbol_type):
+    if not re.match(r"function|struct|union|enum|etor|handle|typedef|callback", symbol_type):
         return ""
 
     ref = _fixup_tag(symbol)
@@ -202,7 +202,7 @@ def _generate_valid_rst(fin, fout, namespace, tags, ver, rev, meta):
                           meta=meta)
 
 # object types rendered on the API-reference pages by api_spec.mako
-RE_API_OBJ_TYPE = r"function|enum|struct|union|handle|typedef"
+RE_API_OBJ_TYPE = r"function|enum|struct|union|handle|typedef|callback"
 
 # synthetic bucket key for classless structs/enums -> the "Data Types" page
 _DATATYPES_KEY = "__datatypes__"
@@ -438,7 +438,7 @@ def _objs_have_api_content(objs):
         t = obj['type']
         if re.match(r"function", t) and ("condition" not in obj):
             return True
-        if re.match(r"enum|struct|union|handle|typedef", t):
+        if re.match(r"enum|struct|union|handle|typedef|callback", t):
             return True
     return False
 
@@ -483,6 +483,7 @@ def _class_toc_html(class_pages, current_slug, namespace, tags):
               ("Functions", r"function"),
               ("Enumerations", r"enum"),
               ("Typedefs", r"typedef"),
+              ("Callbacks", r"callback"),
               ("Structures", r"struct|union")]
     # The current-page marker only means something when the class spans >1 page;
     # for a single-page class every entry is "on this page", so skip the marker.
@@ -505,6 +506,8 @@ def _class_toc_html(class_pages, current_slug, namespace, tags):
                 name, label = th.make_type_name(namespace, tags, obj), "Handles"
             elif re.match(r"typedef", t):
                 name, label = th.make_type_name(namespace, tags, obj), "Typedefs"
+            elif re.match(r"callback", t):
+                name, label = th.make_type_name(namespace, tags, obj), "Callbacks"
             else:
                 continue
             href = "%s.html#%s" % (pslug, _anchor_id(name))
@@ -579,12 +582,13 @@ def _class_pages(buckets, meta, namespace, tags, tier_title="", tier_adjective="
         structs = [o for o in objs if re.match(r"struct|union", o['type'])]
         handles = [o for o in objs if re.match(r"handle", o['type'])]
         typedefs = [o for o in objs if re.match(r"typedef", o['type'])]
+        callbacks = [o for o in objs if re.match(r"callback", o['type'])]
 
         # Paginate functions only; handles open page 1, enums/structs land on the final page.
         groups = [funcs[i:i + _MAX_FUNCS_PER_PAGE]
                   for i in range(0, len(funcs), _MAX_FUNCS_PER_PAGE)] or [[]]
         groups[0] = handles + groups[0]
-        groups[-1] = groups[-1] + enums + typedefs + structs
+        groups[-1] = groups[-1] + enums + typedefs + callbacks + structs
 
         slugs = [slug] + ["%s-%d" % (slug, i + 1) for i in range(1, len(groups))]
         for idx, group in enumerate(groups):
@@ -736,7 +740,7 @@ def _guide_link(namespace, tags, obj, heads, exts):
 
 def _rule_a_callback_params(objs):
     """RULE A (callbacks): a struct passed to a callback is linked to the struct
-    that holds that callback, since callbacks have no API-page entry.
+    that holds that callback (the callback itself also gets a "Used by" link).
     e.g. ze_rtas_geometry_aabbs_ext_cb_params_t -> ze_rtas_builder_procedural_geometry_info_ext_t"""
     structs = [o for o in objs if o['type'] in ('struct', 'union')]
     for cb in (o for o in objs if o['type'] == 'callback'):
@@ -878,7 +882,7 @@ def _build_usage_rst(specs, namespace, tags, dstpath, others=()):
     if namespace not in _USAGE_NAMESPACES:
         return {}
     objs = [o for s in specs for o in s['objects'] if "condition" not in o]
-    types = {o['name']: o for o in objs if re.match(r"struct|union|enum|handle|typedef", o['type'])}
+    types = {o['name']: o for o in objs if re.match(r"struct|union|enum|handle|typedef|callback", o['type'])}
     tables = {}
 
     # match hard-coded prefixes too (zet_metric_handle_t == $t_metric_handle_t)
@@ -926,6 +930,12 @@ def _build_usage_rst(specs, namespace, tags, dstpath, others=()):
                 key = key_of(o.get('return_type', ""))
                 if key and key.endswith("_handle_t"):
                     add("Obtained from" + sfx, key, fref)
+            elif o['type'] == 'callback':
+                cref = ":ref:`%s`" % th.subt(ns, tg, o['name']).replace("_", "-")
+                for p in o['params']:
+                    key = key_of(p['type'])
+                    if key and key != o['name']:
+                        add("Used by" + sfx, key, cref)
             elif o['type'] in ('struct', 'union'):
                 for m in o['members']:
                     key = key_of(m['type'])
