@@ -1,0 +1,81 @@
+#
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: MIT
+#
+# See YaML.md for syntax definition
+#
+--- #--------------------------------------------------------------------------
+type: header
+desc: "Intel $OneApi Level-Zero Extension APIs for IGCA Target"
+version: "1.22"
+--- #--------------------------------------------------------------------------
+type: macro
+desc: "IGCA Target Extension Name"
+version: "1.22"
+name: $X_IGCA_TARGET_EXT_NAME
+value: '"$X_extension_igca_target"'
+--- #--------------------------------------------------------------------------
+type: enum
+desc: "IGCA Target Extension Version(s)"
+version: "1.22"
+name: $x_igca_target_ext_version_t
+etors:
+    - name: "1_0"
+      value: "$X_MAKE_VERSION( 1, 0 )"
+      desc: "version 1.0"
+--- #--------------------------------------------------------------------------
+type: enum
+desc: "Supported IGCA feature set flags"
+version: "1.22"
+name: $x_igca_feature_set_ext_flags_t
+etors:
+    - name: COMPUTE
+      desc: "IGCA compute (datacenter graphics) feature set"
+    - name: RENDER
+      desc: "IGCA render (client graphics) feature set"
+    - name: EXACT
+      desc: "Exact IGCA target. Only reported by $xModuleGetProperties."
+details:
+    - "Used to report the IGCA feature sets of both a device and a module."
+    - "$X_IGCA_FEATURE_SET_EXT_FLAG_EXACT indicates that the module uses features specific to its IGCA target. Such a module is not backward compatible with any other IGCA target and may only be used on a device reporting the same `target`."
+    - "$X_IGCA_FEATURE_SET_EXT_FLAG_EXACT is only reported by $xModuleGetProperties, via $x_module_igca_target_ext_properties_t; it is never reported by $xDeviceGetModuleProperties."
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "Device IGCA target properties queried using $xDeviceGetModuleProperties"
+version: "1.22"
+class: $xDevice
+name: $x_device_igca_target_ext_properties_t
+base: $x_base_properties_t
+members:
+    - type: uint32_t
+      name: target
+      desc: "[out] Numeric IGCA target supported by the device"
+    - type: $x_igca_feature_set_ext_flags_t
+      name: featureSets
+      desc: "[out] 0 (none) or a valid combination of $x_igca_feature_set_ext_flag_t indicating the IGCA feature sets supported by the device"
+details:
+    - "This structure may be returned from $xDeviceGetModuleProperties, via the `pNext` member of $x_device_module_properties_t."
+    - "The IGCA target identifies the set of device code features supported by the device. A higher `target` value denotes a newer IGCA target, which is backward compatible with all lower IGCA targets."
+    - "A device may support zero or more IGCA feature sets, therefore `featureSets` is a bitmask. A device that reports 0 supports only the core IGCA features."
+    - "$X_IGCA_FEATURE_SET_EXT_FLAG_EXACT is never set in `featureSets`."
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "Module IGCA target properties queried using $xModuleGetProperties"
+version: "1.22"
+class: $xModule
+name: $x_module_igca_target_ext_properties_t
+base: $x_base_properties_t
+members:
+    - type: uint32_t
+      name: target
+      desc: "[out] Numeric IGCA target of the module"
+    - type: $x_igca_feature_set_ext_flags_t
+      name: featureSets
+      desc: "[out] 0 (none) or a valid combination of $x_igca_feature_set_ext_flag_t indicating the IGCA feature sets of the module's IGCA target"
+details:
+    - "This structure may be returned from $xModuleGetProperties, via the `pNext` member of $x_module_properties_t."
+    - "`target` and `featureSets` report the IGCA target of the compiled binary."
+    - "The reported IGCA target may differ from the IGCA target of the device reported by $x_device_igca_target_ext_properties_t, since the driver may compile the module from an IL module with a compatible but not identical IGCA target."
+    - "$X_IGCA_FEATURE_SET_EXT_FLAG_EXACT is set in `featureSets` if the module uses features specific to its IGCA target."
+    - "If the module has no IGCA target, both `target` and `featureSets` are set to 0."

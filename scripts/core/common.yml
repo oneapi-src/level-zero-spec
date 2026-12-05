@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2019-2022 Intel Corporation
+# Copyright (C) 2019-2026 Intel Corporation
 #
 # SPDX-License-Identifier: MIT
 #
@@ -843,6 +843,14 @@ etors:
       desc: $x_concrete_visitor_ext_desc_t
       version: "1.20"
       value: "0x0002005A"
+    - name: DEVICE_IGCA_TARGET_EXT_PROPERTIES
+      desc: $x_device_igca_target_ext_properties_t
+      version: "1.22"
+      value: "0x0002005B"
+    - name: MODULE_IGCA_TARGET_EXT_PROPERTIES
+      desc: $x_module_igca_target_ext_properties_t
+      version: "1.22"
+      value: "0x0002005C"
 --- #--------------------------------------------------------------------------
 type: enum
 desc: "External memory type flags"
