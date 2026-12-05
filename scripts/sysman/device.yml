@@ -253,6 +253,7 @@ details:
     - "The implementation of this function should be lock-free."
     - "To get the GPU topology of the device, the application may pass $s_device_gpu_topology_ext_properties_t in the pNext chain of pProperties."
     - "To get the SOC unique ID of the device, the application may pass $s_device_soc_uid_ext_properties_t in the pNext chain of pProperties."
+    - "To get the memory page offline properties of the device, the application may pass $s_device_page_offline_ext_properties_t in the pNext chain of pProperties."
 params:
     - type: $s_device_handle_t
       name: hDevice

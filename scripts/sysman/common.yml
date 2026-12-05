@@ -357,6 +357,13 @@ etors:
       value: "0x00020030"
       desc: $s_pci_config_ext_state_t
       version: "1.22"
+    - name: DEVICE_PAGE_INFO_EXT
+      value: "0x00020031"
+      desc: $s_device_page_info_ext_t
+      version: "1.22"
+    - name: DEVICE_PAGE_OFFLINE_EXT_PROPERTIES
+      value: "0x00020032"
+      desc: $s_device_page_offline_ext_properties_t
     - name: MEM_HOST_VISIBLE_EXT_STATE
       value: "0x00020033"
       desc: $s_mem_host_visible_ext_state_t
