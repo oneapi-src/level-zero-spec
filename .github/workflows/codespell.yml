@@ -115,11 +115,27 @@ jobs:
             ].join('\n');
           }
 
+          if (findings) {
+            fs.mkdirSync('pr-status', { recursive: true });
+            fs.writeFileSync('pr-status/codespell.md', body.slice(marker.length + 1));
+          }
+
           if (existing) {
             await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
           } else {
             await github.rest.issues.createComment({ owner, repo, issue_number, body });
           }
+    # Details for the PR status comment (pr-status.yml).
+    - name: Upload PR status note
+      if: always() && hashFiles('pr-status/*.md') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      env:
+        NODE_USE_ENV_PROXY: '1'
+      with:
+        name: pr-status-codespell
+        path: pr-status/
+        retention-days: 30
+
     - name: Fail if spelling issues were found
       run: | #bash
         if [ -s codespell.txt ]; then

@@ -1,3 +1,5 @@
+name: Loader Integration
+
 on:
   pull_request:
     branches: [master]
@@ -37,6 +39,8 @@ jobs:
       # Captures build machine capabilities at job start so we have context
       # for diagnosing slow runs and tuning parallelism (e.g. make -j flags).
       run: | #bash
+        # The workspace root is not a checkout, so remove a note left by an older run.
+        rm -rf pr-status
         echo "=== Host ==="
         hostname
         echo ""
@@ -615,6 +619,8 @@ jobs:
               body += "1. Reviewing the ABI report above\n";
               body += "2. Leaving an **approval review** with the keyword `abi-failure-approved` in the comment\n\n";
               body += "This will allow the workflow to pass despite the ABI compliance failure.";
+              require('fs').mkdirSync('pr-status', { recursive: true });
+              require('fs').writeFileSync('pr-status/abi.md', body);
             }
             
             github.rest.issues.createComment({
@@ -623,6 +629,16 @@ jobs:
               repo: context.repo.repo,
               body: body
             });
+    # Details for the PR status comment (pr-status.yml).
+    - name: Upload PR status note
+      if: always() && hashFiles('pr-status/*.md') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      env:
+        NODE_USE_ENV_PROXY: '1'
+      with:
+        name: pr-status-loader-integration
+        path: pr-status/
+        retention-days: 30
     - name: Save spec-base artifacts cache
       if: always() && steps.cache-spec-base.outputs.cache-primary-key != '' && steps.cache-spec-base.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

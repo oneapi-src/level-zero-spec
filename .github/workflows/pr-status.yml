@@ -1,0 +1,53 @@
+# Keeps one status comment on each PR: a table of the PR checks with links, plus
+# the details each check uploads as a "pr-status-<name>" artifact. This is the only
+# job that writes that comment. Each run rebuilds it from the API, so runs that
+# finish out of order cannot undo each other. workflow_run always uses master's
+# copy of this file and checks out master, so PR code never runs with this token.
+name: PR Status
+
+on:
+  workflow_run:
+    workflows:
+      - Spec Validate
+      - Codespell
+      - Copyright Check
+      - Commit Attribution
+      - Deploy Documentation to GitHub Pages
+      - Loader Integration
+      - Build Quick
+      - Build Quick Static
+      - Build Quick Static N-1
+      - Build Windows
+    types: [requested, completed]
+
+env:
+  http_proxy: ${{ vars.CI_HTTP_PROXY }}
+  https_proxy: ${{ vars.CI_HTTP_PROXY }}
+
+permissions:
+  contents: read
+
+# One queue per PR branch. Only the newest run matters, as each run rebuilds all.
+concurrency:
+  group: "pr-status-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}"
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: [self-hosted, Linux]
+    if: github.repository_owner == 'intel-innersource' && github.event.workflow_run.event == 'pull_request'
+    permissions:
+      actions: read
+      contents: read
+      pages: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Update the PR status comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 .github/scripts/pr_status.py --repo "$GITHUB_REPOSITORY" --sha "$HEAD_SHA"

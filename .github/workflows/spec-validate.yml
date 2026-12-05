@@ -173,6 +173,8 @@ jobs:
             body += 'here as well until this is fixed._\n';
 
             core.summary.addRaw(body).write();
+            fs.mkdirSync('pr-status', { recursive: true });
+            fs.writeFileSync('pr-status/spec-validate.md', body.replace(`${MARKER}\n`, ''));
 
             if (context.eventName !== 'pull_request') return;
 
@@ -188,6 +190,17 @@ jobs:
             } else {
               await github.rest.issues.createComment({ issue_number, owner, repo, body });
             }
+
+      # Details for the PR status comment (pr-status.yml).
+      - name: Upload PR status note
+        if: always() && hashFiles('pr-status/*.md') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        env:
+          NODE_USE_ENV_PROXY: '1'
+        with:
+          name: pr-status-spec-validate
+          path: pr-status/
+          retention-days: 30
 
       # Clear a stale failure comment once the spec generates cleanly again, so a fixed
       # PR does not keep showing an obsolete error at the top of the thread.
