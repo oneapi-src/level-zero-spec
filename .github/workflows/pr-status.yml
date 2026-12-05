@@ -14,10 +14,6 @@ on:
       - Commit Attribution
       - Deploy Documentation to GitHub Pages
       - Loader Integration
-      - Build Quick
-      - Build Quick Static
-      - Build Quick Static N-1
-      - Build Windows
     types: [requested, completed]
 
 env:

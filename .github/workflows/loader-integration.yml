@@ -22,17 +22,16 @@ jobs:
     uses: ./.github/workflows/commit-attribution.yml
     with:
       gate: true
-    # Required by the called workflow's declared permissions; a gate run does not comment.
     permissions:
       contents: read
-      pull-requests: write
 
   build:
     needs: attribution
     runs-on: [self-hosted, Linux]
     permissions:
       contents: read
-      pull-requests: write
+      # The ABI approval check reads the PR reviews.
+      pull-requests: read
     if: github.repository_owner == 'intel-innersource'
     steps:
     - name: Print runner machine metrics
@@ -124,7 +123,7 @@ jobs:
       id: include-diff
       # Keep --no-index. Other workflows can leave a .git in the shared runner
       # workspace. Without --no-index, git then compares against that repo and
-      # always reports "no diff", so the PR comment steps below are skipped.
+      # always reports "no diff", so the diff artifacts below are skipped.
       # Exit codes: 0 same, 1 differ, 128 error. The else branch covers 1 and 128,
       # so an error still posts a comment.
       run: | #bash
@@ -160,19 +159,6 @@ jobs:
     - name: Output artifact URL
       if: steps.include-diff.outputs.diff == '1'
       run:  echo 'Artifact URL is ${{ steps.upload-diff-artifact.outputs.artifact-url }}'
-    - name: Write comment to PR
-      if: steps.include-diff.outputs.diff == '1'
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            [, pullRequestId] = /refs\/pull\/(\d+)\/merge/g.exec(context.ref);
-            github.rest.issues.createComment({
-              issue_number: pullRequestId,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: "The Level Zero header diff can be found [here](${{ steps.upload-diff-artifact.outputs.artifact-url }})."
-            });
     - name: Determine if there is a diff between RST files
       id: rst-diff
       run: | #bash
@@ -203,19 +189,6 @@ jobs:
     - name: Output RST artifact URL
       if: steps.rst-diff.outputs.diff == '1'
       run:  echo 'RST Artifact URL is ${{ steps.upload-rst-diff-artifact.outputs.artifact-url }}'
-    - name: Write RST diff comment to PR
-      if: steps.rst-diff.outputs.diff == '1'
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            [, pullRequestId] = /refs\/pull\/(\d+)\/merge/g.exec(context.ref);
-            github.rest.issues.createComment({
-              issue_number: pullRequestId,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: "The Level Zero RST diff can be found [here](${{ steps.upload-rst-diff-artifact.outputs.artifact-url }})."
-            });
     - name: Determine if there is a diff between HTML files
       id: html-diff
       run: | #bash
@@ -246,62 +219,6 @@ jobs:
     - name: Output HTML artifact URL
       if: steps.html-diff.outputs.diff == '1'
       run:  echo 'HTML Artifact URL is ${{ steps.upload-html-diff-artifact.outputs.artifact-url }}'
-    - name: Write HTML diff comment to PR
-      if: steps.html-diff.outputs.diff == '1'
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            [, pullRequestId] = /refs\/pull\/(\d+)\/merge/g.exec(context.ref);
-            github.rest.issues.createComment({
-              issue_number: pullRequestId,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: "The Level Zero HTML diff can be found [here](${{ steps.upload-html-diff-artifact.outputs.artifact-url }})."
-            });
-    - name: Upload HTML documentation artifacts for preview
-      if: steps.html-diff.outputs.diff == '1'
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      id: upload-html-docs
-      with:
-        name: html-documentation-preview
-        path: |
-          spec-head/docs/html/
-          spec-base/docs/html/
-        retention-days: 30
-    - name: Comment with HTML preview info
-      if: steps.html-diff.outputs.diff == '1'
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const prNumber = context.payload.pull_request.number;
-            const branchName = context.payload.pull_request.head.ref;
-            const repoOwner = context.repo.owner;
-            const repoName = context.repo.repo;
-            
-            // Check if custom domain is configured (set in workflow env or repo settings)
-            const customDomain = process.env.PAGES_CUSTOM_DOMAIN || '';
-            const baseUrl = customDomain 
-              ? `https://${customDomain}` 
-              : `https://${repoOwner}.github.io/${repoName}`;
-            
-            let body = "## 📚 HTML Documentation Preview\n\n";
-            body += "The HTML documentation artifacts have been uploaded. ";
-            body += "You can download and view them locally, or wait for the automatic GitHub Pages deployment.\n\n";
-            body += `**Artifact**: [Download HTML Documentation](${{ steps.upload-html-docs.outputs.artifact-url }})\n\n`;
-            body += "### 🔗 GitHub Pages Links (after deployment):\n\n";
-            body += `- **This PR #${prNumber} (branch: \`${branchName}\`)**: ${baseUrl}/pr-${prNumber}/\n`;
-            body += `- **Master branch (base)**: ${baseUrl}/master/\n`;
-            body += `- **All versions**: ${baseUrl}/\n\n`;
-            body += "*Note: GitHub Pages links will be available after the deploy-docs workflow completes.*";
-            
-            github.rest.issues.createComment({
-              issue_number: prNumber,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: body
-            });
     - name: Checkout loader-head
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -396,19 +313,6 @@ jobs:
     - name: Output loader diff artifact URL
       if: steps.loader-source-diff.outputs.diff == '1'
       run:  echo 'Artifact URL is ${{ steps.upload-loader-diff-artifact.outputs.artifact-url }}'
-    - name: Write loader diff comment to PR
-      if: steps.loader-source-diff.outputs.diff == '1'
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            [, pullRequestId] = /refs\/pull\/(\d+)\/merge/g.exec(context.ref);
-            github.rest.issues.createComment({
-              issue_number: pullRequestId,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: "The Level Zero Loader diff can be found [here](${{ steps.upload-loader-diff-artifact.outputs.artifact-url }})."
-            });
     - name: Build loader-head
       working-directory: loader-head
       run: | #bash
@@ -602,33 +506,11 @@ jobs:
       with:
         name: abi-report
         path: report.html
-    - name: Write loader ABI Report comment to PR
-      continue-on-error: true
-      if: "steps.loader-source-diff.outputs.diff == '1' || steps.include-diff.outputs.diff == '1' || steps.rst-diff.outputs.diff == '1' || steps.html-diff.outputs.diff == '1'"
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            [, pullRequestId] = /refs\/pull\/(\d+)\/merge/g.exec(context.ref);
-            const abiStatus = "${{ steps.abi-check.outcome }}";
-            let body = "The Level Zero ABI Report can be found [here](${{ steps.abi-report-artifact.outputs.artifact-url }}).";
-            
-            if (abiStatus === 'failure') {
-              body += "\n\n⚠️ **ABI Compliance Check Failed**\n\n";
-              body += "If this ABI change is intentional and acceptable, a reviewer can approve it by:\n";
-              body += "1. Reviewing the ABI report above\n";
-              body += "2. Leaving an **approval review** with the keyword `abi-failure-approved` in the comment\n\n";
-              body += "This will allow the workflow to pass despite the ABI compliance failure.";
-              require('fs').mkdirSync('pr-status', { recursive: true });
-              require('fs').writeFileSync('pr-status/abi.md', body);
-            }
-            
-            github.rest.issues.createComment({
-              issue_number: pullRequestId,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: body
-            });
+    - name: Mark the ABI failure for the PR status
+      if: steps.abi-check.outcome == 'failure'
+      run: | #bash
+        mkdir -p pr-status
+        echo "ABI check failed. A reviewer approves with \`abi-failure-approved\`." > pr-status/abi.md
     # Details for the PR status comment (pr-status.yml).
     - name: Upload PR status note
       if: always() && hashFiles('pr-status/*.md') != ''

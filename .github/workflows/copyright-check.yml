@@ -6,14 +6,11 @@ name: Copyright Check
 #   python3 scripts/copyright_year.py update
 #
 # Results are reported three ways: inline error annotations on the changed files,
-# a single PR comment that is updated in place, and a failed check so the problem
+# a note in the PR status comment (pr-status.yml), and a failed check so the problem
 # is not easy to miss.
 #
 # The generated headers get their year from scripts/templates/*.mako even when
 # no template changes; spec-validate.yml checks that output.
-#
-# This repo is internal and takes no fork PRs, so the pull_request token can be
-# granted pull-requests: write and comment directly.
 #
 # Self-hosted runners: the intel-innersource IP allow list makes checkout 403 on
 # GitHub-hosted runners. The runners' python3 is enough; the script uses only
@@ -25,7 +22,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 env:
   http_proxy: ${{ vars.CI_HTTP_PROXY }}
@@ -55,54 +51,27 @@ jobs:
           echo "::error::copyright_year.py could not run (exit $rc); see the log above."
           exit 1
         fi
-    - name: Post or update PR comment
+    - name: Write the PR status note
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       with:
         script: |
           const fs = require('fs');
-          const marker = '<!-- copyright-check-report -->';
-          const { owner, repo } = context.repo;
-          const issue_number = context.issue.number;
-
-          const report = fs.existsSync('copyright-report.txt')
-            ? fs.readFileSync('copyright-report.txt', 'utf8').trim()
-            : '';
-
-          const comments = await github.paginate(github.rest.issues.listComments, {
-            owner, repo, issue_number, per_page: 100,
-          });
-          const existing = comments.find(c => c.body && c.body.includes(marker));
-
-          let body;
-          if (!report) {
-            if (!existing) return; // nothing to report and nothing to update
-            body = `${marker}\n:white_check_mark: **Copyright check** passed; all copyright years are current.`;
-          } else {
-            body = [
-              marker,
-              ':x: **Copyright check failed** -- files changed by this PR still carry '
-                + 'an old year in their Intel copyright header:',
-              '',
-              '```',
-              report,
-              '```',
-              '',
-              'To fix, run `python3 scripts/copyright_year.py update` from the repository '
-                + 'root and commit the result. For all options, run '
-                + '`python3 scripts/copyright_year.py --help`.',
-            ].join('\n');
-          }
-
-          if (report) {
-            fs.mkdirSync('pr-status', { recursive: true });
-            fs.writeFileSync('pr-status/copyright.md', body.slice(marker.length + 1));
-          }
-
-          if (existing) {
-            await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-          } else {
-            await github.rest.issues.createComment({ owner, repo, issue_number, body });
-          }
+          const report = fs.existsSync('copyright-report.txt') ? fs.readFileSync('copyright-report.txt', 'utf8').trim() : '';
+          if (!report) return;
+          const body = [
+            ':x: **Copyright check failed** -- files changed by this PR still carry '
+              + 'an old year in their Intel copyright header:',
+            '',
+            '```',
+            report,
+            '```',
+            '',
+            'To fix, run `python3 scripts/copyright_year.py update` from the repository '
+              + 'root and commit the result. For all options, run '
+              + '`python3 scripts/copyright_year.py --help`.',
+          ].join('\n');
+          fs.mkdirSync('pr-status', { recursive: true });
+          fs.writeFileSync('pr-status/copyright.md', body);
     # Details for the PR status comment (pr-status.yml).
     - name: Upload PR status note
       if: always() && hashFiles('pr-status/*.md') != ''
@@ -117,6 +86,6 @@ jobs:
     - name: Fail if stale copyright years were found
       run: | #bash
         if [ -s copyright-report.txt ]; then
-          echo "Stale copyright years found; see the annotations above and the PR comment."
+          echo "Stale copyright years found; see the annotations above and the PR status comment."
           exit 1
         fi

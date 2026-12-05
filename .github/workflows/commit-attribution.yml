@@ -8,7 +8,7 @@
 #
 # The expensive PR workflows also call this file as their first job (gate: true) and
 # make every other job `needs:` it, so no build starts on a bad PR. A gate run checks
-# commits only and posts no comment: this standalone run owns the PR comment and the
+# commits only and writes no note: this standalone run owns the PR status note and the
 # PR title/description check. Metadata-only edits do not trigger this workflow;
 # PR text is checked when the PR opens, reopens, or receives a commit push. On non-PR
 # events (push, workflow_dispatch) the gate passes without checking anything.
@@ -26,7 +26,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 env:
   http_proxy: ${{ vars.CI_HTTP_PROXY }}
@@ -68,44 +67,13 @@ jobs:
         fi
         if [ -f attribution.md ]; then cat attribution.md >> "$GITHUB_STEP_SUMMARY"; fi
 
-    - name: Post or update PR comment
+    - name: Write the PR status note
       if: github.event_name == 'pull_request' && !inputs.gate
-      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-      with:
-        script: |
-          const fs = require('fs');
-          const marker = '<!-- commit-attribution-report -->';
-          const { owner, repo } = context.repo;
-          const issue_number = context.issue.number;
-
-          const report = fs.existsSync('attribution.md')
-            ? fs.readFileSync('attribution.md', 'utf8').trim()
-            : '';
-
-          const comments = await github.paginate(github.rest.issues.listComments, {
-            owner, repo, issue_number, per_page: 100,
-          });
-          const existing = comments.find(c => c.body && c.body.includes(marker));
-
-          let body;
-          if (!report) {
-            if (!existing) return;
-            body = `${marker}\n:white_check_mark: **Commit attribution: fixed.** All commits and the PR text now pass.`;
-          } else {
-            body = `${marker}\n${report}`;
-          }
-
-          if (report) {
-            fs.mkdirSync('pr-status', { recursive: true });
-            fs.writeFileSync('pr-status/commit-attribution.md', body.slice(marker.length + 1));
-          }
-
-          if (existing) {
-            await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-          } else {
-            await github.rest.issues.createComment({ owner, repo, issue_number, body });
-          }
-
+      run: | #bash
+        if [ -f attribution.md ]; then
+          mkdir -p pr-status
+          cp attribution.md pr-status/commit-attribution.md
+        fi
     # Details for the PR status comment (pr-status.yml).
     - name: Upload PR status note
       if: always() && hashFiles('pr-status/*.md') != ''
@@ -120,6 +88,6 @@ jobs:
     - name: Fail if attribution problems were found
       run: | #bash
         if [ -f attribution.md ]; then
-          echo "Commit attribution problems found; see the PR comment and the job summary."
+          echo "Commit attribution problems found; see the PR status comment and the job summary."
           exit 1
         fi

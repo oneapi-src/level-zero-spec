@@ -27,11 +27,9 @@ env:
 
 permissions:
   contents: read
-  pull-requests: write
 
-# A superseded run has nothing useful left to say, and cancelling it keeps pushes from
-# racing to comment on the same PR. Safe to cancel here precisely because this workflow
-# only reads and reports -- it publishes nothing.
+# A superseded run has nothing useful left to say. Safe to cancel here because this
+# workflow only reads and reports -- it publishes nothing.
 concurrency:
   group: "spec-validate-${{ github.ref }}"
   cancel-in-progress: true
@@ -41,10 +39,8 @@ jobs:
     uses: ./.github/workflows/commit-attribution.yml
     with:
       gate: true
-    # Required by the called workflow's declared permissions; a gate run does not comment.
     permissions:
       contents: read
-      pull-requests: write
 
   validate:
     needs: attribution
@@ -114,9 +110,6 @@ jobs:
           script: |
             const fs = require('fs');
 
-            // Identifies this workflow's comment so repeated pushes edit one comment
-            // instead of appending a new one to the PR every time.
-            const MARKER = '<!-- spec-validate-report -->';
             const MAX = 60;
 
             // run.py prints one "Parsing ./core/foo.yml..." line per spec file -- ~70 of
@@ -139,7 +132,7 @@ jobs:
             const structured = rst.length > 0;
             const lines = structured ? rst : read(`${process.env.RUNNER_TEMP}/spec-validate.log`);
 
-            let body = `${MARKER}\n## ❌ Spec validation failed\n\n`;
+            let body = '## ❌ Spec validation failed\n\n';
 
             if (!lines.length) {
               body += 'Generation failed but produced no diagnostics. See the workflow log.\n';
@@ -174,22 +167,7 @@ jobs:
 
             core.summary.addRaw(body).write();
             fs.mkdirSync('pr-status', { recursive: true });
-            fs.writeFileSync('pr-status/spec-validate.md', body.replace(`${MARKER}\n`, ''));
-
-            if (context.eventName !== 'pull_request') return;
-
-            const issue_number = context.payload.pull_request.number;
-            const { owner, repo } = context.repo;
-
-            const existing = (await github.paginate(github.rest.issues.listComments, {
-              issue_number, owner, repo,
-            })).find(c => c.body.includes(MARKER));
-
-            if (existing) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-            } else {
-              await github.rest.issues.createComment({ issue_number, owner, repo, body });
-            }
+            fs.writeFileSync('pr-status/spec-validate.md', body);
 
       # Details for the PR status comment (pr-status.yml).
       - name: Upload PR status note
@@ -201,29 +179,6 @@ jobs:
           name: pr-status-spec-validate
           path: pr-status/
           retention-days: 30
-
-      # Clear a stale failure comment once the spec generates cleanly again, so a fixed
-      # PR does not keep showing an obsolete error at the top of the thread.
-      - name: Resolve previous failure comment
-        if: steps.generate.outcome == 'success' && github.event_name == 'pull_request'
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const MARKER = '<!-- spec-validate-report -->';
-            const issue_number = context.payload.pull_request.number;
-            const { owner, repo } = context.repo;
-
-            const existing = (await github.paginate(github.rest.issues.listComments, {
-              issue_number, owner, repo,
-            })).find(c => c.body.includes(MARKER));
-
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner, repo, comment_id: existing.id,
-                body: `${MARKER}\n## ✅ Spec validation passed\n\nThe spec generates cleanly. The previously reported errors are fixed.\n`,
-              });
-            }
 
       - name: Fail if validation failed
         if: steps.generate.outcome == 'failure'

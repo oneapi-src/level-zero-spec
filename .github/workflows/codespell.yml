@@ -6,11 +6,8 @@ name: Codespell
 # same config drives a bare `codespell` run from the repo root locally.
 #
 # Results are reported three ways: inline warning annotations on the changed files,
-# a single PR comment that is updated in place, and a failed check so the problem is
+# a note in the PR status comment (pr-status.yml), and a failed check so the problem is
 # not easy to miss.
-#
-# This repo is internal and takes no fork PRs, so the pull_request token can be
-# granted pull-requests: write and comment directly.
 #
 # Requirements of this environment:
 #   * Self-hosted runners. The intel-innersource org has an IP allow list, so a
@@ -31,7 +28,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 env:
   http_proxy: ${{ vars.CI_HTTP_PROXY }}
@@ -77,54 +73,27 @@ jobs:
           msg=$0; sub(/^[^:]*:[^:]*: /,"",msg);
           printf "::warning file=%s,line=%s::codespell: %s\n", f, l, msg
         }' codespell.txt
-    - name: Post or update PR comment
+    - name: Write the PR status note
       if: github.event_name == 'pull_request'
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       with:
         script: |
           const fs = require('fs');
-          const marker = '<!-- codespell-report -->';
-          const { owner, repo } = context.repo;
-          const issue_number = context.issue.number;
-
-          const findings = fs.existsSync('codespell.txt')
-            ? fs.readFileSync('codespell.txt', 'utf8').trim()
-            : '';
-
-          const comments = await github.paginate(github.rest.issues.listComments, {
-            owner, repo, issue_number, per_page: 100,
-          });
-          const existing = comments.find(c => c.body && c.body.includes(marker));
-
-          let body;
-          if (!findings) {
-            if (!existing) return; // nothing to report and nothing to update
-            body = `${marker}\n:white_check_mark: **codespell** found no spelling issues.`;
-          } else {
-            body = [
-              marker,
-              '### :abc: codespell found possible spelling issues',
-              '',
-              '```',
-              findings,
-              '```',
-              '',
-              'Fix these in the `scripts/` sources (`.rst`, `.yml`, `.mako`), not in '
-                + 'generated output. If any are false positives (for example a variable '
-                + 'name or acronym), add them to `ignore-words-list` in `.codespellrc`.',
-            ].join('\n');
-          }
-
-          if (findings) {
-            fs.mkdirSync('pr-status', { recursive: true });
-            fs.writeFileSync('pr-status/codespell.md', body.slice(marker.length + 1));
-          }
-
-          if (existing) {
-            await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-          } else {
-            await github.rest.issues.createComment({ owner, repo, issue_number, body });
-          }
+          const report = fs.existsSync('codespell.txt') ? fs.readFileSync('codespell.txt', 'utf8').trim() : '';
+          if (!report) return;
+          const body = [
+            '### :abc: codespell found possible spelling issues',
+            '',
+            '```',
+            report,
+            '```',
+            '',
+            'Fix these in the `scripts/` sources (`.rst`, `.yml`, `.mako`), not in '
+              + 'generated output. If any are false positives (for example a variable '
+              + 'name or acronym), add them to `ignore-words-list` in `.codespellrc`.',
+          ].join('\n');
+          fs.mkdirSync('pr-status', { recursive: true });
+          fs.writeFileSync('pr-status/codespell.md', body);
     # Details for the PR status comment (pr-status.yml).
     - name: Upload PR status note
       if: always() && hashFiles('pr-status/*.md') != ''
@@ -139,6 +108,6 @@ jobs:
     - name: Fail if spelling issues were found
       run: | #bash
         if [ -s codespell.txt ]; then
-          echo "codespell found spelling issues; see the annotations above and the PR comment."
+          echo "codespell found spelling issues; see the annotations above and the PR status comment."
           exit 1
         fi

@@ -22,21 +22,22 @@ NOTE_PREFIX = "pr-status-"
 NOTE_LIMIT = 12000      # characters kept from each note
 BODY_LIMIT = 65000      # GitHub rejects comments over 65536 characters
 ZIP_LIMIT = 1 << 20     # a note artifact is a few KB; never read more than 1 MB
-DOCS_WORKFLOW = "Deploy Documentation to GitHub Pages"
+# Workflows are matched by file, as a run's name can change.
+DOCS_WORKFLOW = ".github/workflows/deploy-docs.yml"
+LOADER_WORKFLOW = ".github/workflows/loader-integration.yml"
+DOCS_NOTE = "Please verify your content renders correctly"
+ABI_NOTE = "⚠️ ABI check failed. A reviewer approves with `abi-failure-approved`"
 
-# Rows are shown in this order; workflows not listed follow, sorted by name.
-ORDER = [
-    "Spec Validate", "Codespell", "Copyright Check", "Commit Attribution",
-    DOCS_WORKFLOW, "Loader Integration", "Build Quick", "Build Quick Static",
-    "Build Quick Static N-1", "Build Windows",
+# One row per published output: (title, workflow, artifact name).
+# A None artifact means the row links to the GitHub Pages preview.
+OUTPUTS = [
+    ("📚 HTML Preview", DOCS_WORKFLOW, None),
+    ("🧾 Header diff", LOADER_WORKFLOW, "Level Zero Header Diff"),
+    ("🧾 RST diff", LOADER_WORKFLOW, "Level Zero RST Diff"),
+    ("🧾 HTML diff", LOADER_WORKFLOW, "Level Zero HTML Diff"),
+    ("🧾 Loader diff", LOADER_WORKFLOW, "Level Zero Loader Diff"),
+    ("🧩 ABI report", LOADER_WORKFLOW, "abi-report"),
 ]
-LABELS = {DOCS_WORKFLOW: "Deploy Docs"}
-CONCLUSIONS = {
-    "success": "✅ passed", "failure": "❌ failed", "timed_out": "❌ timed out",
-    "startup_failure": "❌ could not start", "cancelled": "⚪ cancelled",
-    "skipped": "⏭️ skipped", "neutral": "✅ neutral", "stale": "⚪ stale",
-    "action_required": "⏸️ needs approval",
-}
 FAILED = {"failure", "timed_out", "startup_failure"}
 UPDATED_RE = re.compile(r"^_Updated .*_$", re.MULTILINE)
 
@@ -101,20 +102,14 @@ def find_pr(api, sha, number):
 def latest_runs(api, sha):
     latest = {}
     for run in api.pages(f"/actions/runs?head_sha={sha}&event=pull_request", "workflow_runs"):
-        if run["name"] not in latest or run["id"] > latest[run["name"]]["id"]:
-            latest[run["name"]] = run
-    rank = {name: i for i, name in enumerate(ORDER)}
-    return sorted(latest.values(), key=lambda r: (rank.get(r["name"], len(ORDER)), r["name"]))
+        path = run["path"].split("@")[0]
+        if path not in latest or run["id"] > latest[path]["id"]:
+            latest[path] = run
+    return latest
 
 
 def cell(text):
     return text.replace("|", "\\|").replace("\n", " ")
-
-
-def status_text(run):
-    if run["status"] == "completed":
-        return CONCLUSIONS.get(run["conclusion"], f"❔ {run['conclusion']}")
-    return "⏳ running" if run["status"] == "in_progress" else "🕒 queued"
 
 
 def read_note(api, artifact):
@@ -137,45 +132,67 @@ def pages_url(api):
         return None
 
 
+def artifacts(api, run):
+    if run["status"] != "completed":
+        return {}
+    return {a["name"]: a for a in api.pages(f"/actions/runs/{run['id']}/artifacts", "artifacts")
+            if not a["expired"]}
+
+
+def link_text(run, found, link):
+    """What the Link cell shows for one output of a run."""
+    if not run:
+        return "🕒 waiting"
+    if run["status"] != "completed":
+        return "⏳ building"
+    if found:
+        return link
+    return "no change" if run["conclusion"] == "success" else "❌ not built, see the CI Log"
+
+
 def build_body(api, pr, runs):
-    sha = pr["head"]["sha"]
-    rows, details = [], []
-    for run in runs:
-        label = LABELS.get(run["name"], run["name"])
-        links = [f"[run]({run['html_url']})"]
-        done = run["status"] == "completed"
-        if done and run["conclusion"] in FAILED:
-            jobs = api.call(f"/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")
-            links += [f"[{cell(j['name'])}]({j['html_url']}) ❌" for j in jobs["jobs"]
-                      if j["conclusion"] in FAILED]
-        if done and run["name"] == DOCS_WORKFLOW and run["conclusion"] == "success":
-            url = pages_url(api)
-            if url:
-                links.append(f"[preview]({url}pr-{pr['number']}/)")
-        if done:
-            for art in api.pages(f"/actions/runs/{run['id']}/artifacts", "artifacts"):
-                if art["expired"]:
-                    continue
-                if art["name"].startswith(NOTE_PREFIX):
-                    failed = run["conclusion"] in FAILED
-                    details.append(f"<details{' open' if failed else ''}><summary>"
-                                   f"{label}: {status_text(run)}</summary>\n\n"
-                                   f"{read_note(api, art)}\n\n</details>")
-                else:
-                    links.append(f"[{cell(art['name'])}]({run['html_url']}/artifacts/{art['id']})")
-        rows.append(f"| {cell(label)} | {status_text(run)} | {' · '.join(links)} |")
+    arts = {name: artifacts(api, run) for name, run in runs.items()}
+    base = pages_url(api)
+    rows = []
+    for title, workflow, art_name in OUTPUTS:
+        run = runs.get(workflow)
+        found = arts.get(workflow, {})
+        note = ""
+        if art_name is None:
+            ok = bool(run) and run.get("conclusion") == "success" and base
+            pr_link = f"[This PR (pr-{pr['number']})]({base}pr-{pr['number']}/)" if base else ""
+            link = link_text(run, ok, pr_link)
+            if base:
+                link += f" · [master]({base}master/)"
+            note = DOCS_NOTE
+        else:
+            art = found.get(art_name)
+            link = link_text(run, art, art and f"[{cell(art_name)}]({run['html_url']}/artifacts/{art['id']})")
+            if art_name == "abi-report" and f"{NOTE_PREFIX}loader-integration" in found:
+                note = ABI_NOTE
+        source = f"[CI Log]({run['html_url']})" if run else ""
+        rows.append(f"| {title} | {link} | {note} | {source} |")
+
+    # Error text from the checks, as sections that open on click.
+    details = []
+    for path, run in sorted(runs.items()):
+        if path == LOADER_WORKFLOW:
+            continue  # its note is the ABI row note
+        for art_name, art in sorted(arts[path].items()):
+            if art_name.startswith(NOTE_PREFIX):
+                failed = run["conclusion"] in FAILED
+                details.append(f"<details{' open' if failed else ''}><summary>"
+                               f"{'❌' if failed else '⚠️'} {cell(run['name'])}</summary>\n\n"
+                               f"{read_note(api, art)}\n\n</details>")
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    lines = [MARKER, "## PR status", "",
-             f"Commit `{sha[:9]}`. This comment updates itself on each push and run.", ""]
-    if rows:
-        lines += ["| Check | Status | Links |", "|---|---|---|", *rows]
-    else:
-        lines.append("_No checks have started for this commit yet._")
+    lines = [MARKER, "### PR status", "",
+             f"Commit `{pr['head']['sha'][:9]}`. This comment updates itself on each push.", "",
+             "| Output | Link | Note | Source |", "|---|---|---|---|", *rows]
     tail = ["", f"_Updated {now}_"]
     body = "\n".join(lines + ([""] + details if details else []) + tail)
     if len(body) > BODY_LIMIT:
-        body = "\n".join(lines + ["", "_Details are too long for one comment. See the runs._"] + tail)
+        body = "\n".join(lines + ["", "_Details are too long for one comment. See the CI Logs._"] + tail)
     return body
 
 
