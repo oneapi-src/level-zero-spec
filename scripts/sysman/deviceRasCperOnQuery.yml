@@ -1,0 +1,60 @@
+#
+# Copyright (C) 2026 Intel Corporation
+#
+# SPDX-License-Identifier: MIT
+#
+# See YaML.md for syntax definition
+#
+--- #--------------------------------------------------------------------------
+type: header
+desc: "Intel $OneApi Level-Zero Sysman Extension APIs for RAS CPER On Query"
+version: "1.22"
+--- #--------------------------------------------------------------------------
+type: macro
+desc: "Device RAS CPER On Query Extension Name"
+version: "1.22"
+name: $S_DEVICE_RAS_CPER_ON_QUERY_EXT_NAME
+value: '"$XS_extension_device_ras_cper_on_query"'
+--- #--------------------------------------------------------------------------
+type: enum
+desc: "Device RAS CPER On Query Extension Version(s)"
+version: "1.22"
+name: $s_device_ras_cper_on_query_ext_version_t
+etors:
+    - name: "1_0"
+      value: "$X_MAKE_VERSION( 1, 0 )"
+      desc: "version 1.0"
+      version: "1.22"
+--- #--------------------------------------------------------------------------
+type: function
+desc: "Get whether a CPER log record is generated when a RAS error counter is queried"
+version: "1.22"
+class: $sDevice
+name: RasGetCperOnQueryExt
+details:
+    - "The application may call this function from simultaneous threads."
+params:
+    - type: $s_device_handle_t
+      name: hDevice
+      desc: "[in] Sysman handle of the device."
+    - type: $x_bool_t*
+      name: pEnabled
+      desc: "[out] true if a CPER log record is generated when a RAS error counter is queried."
+--- #--------------------------------------------------------------------------
+type: function
+desc: "Enable or disable the generation of a CPER log record when a RAS error counter is queried"
+version: "1.22"
+class: $sDevice
+name: RasSetCperOnQueryExt
+details:
+    - "The application must not call this function from simultaneous threads with the same device handle."
+    - "The value set by this function stays set after the process that set it exits, and every process using the device sees the same value."
+    - "If multiple applications call this function, they will collide."
+    - "While enabled, RAS error counter queries from any process will generate CPER log records."
+params:
+    - type: $s_device_handle_t
+      name: hDevice
+      desc: "[in] Sysman handle of the device."
+    - type: $x_bool_t
+      name: enable
+      desc: "[in] true to enable, false to disable the generation of a CPER log record when a RAS error counter is queried."
