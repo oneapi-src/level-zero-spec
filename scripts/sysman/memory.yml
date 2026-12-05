@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2019-2022 Intel Corporation
+# Copyright (C) 2019-2026 Intel Corporation
 #
 # SPDX-License-Identifier: MIT
 #
@@ -200,6 +200,46 @@ members:
       name: memoryTimestampValidBits
       desc: "[out] Returns the number of valid bits in the timestamp values"
 --- #--------------------------------------------------------------------------
+type: struct
+desc: "Properties of the memory bandwidth samples of a memory module"
+version: "1.22"
+class: $sMemory
+name: $s_mem_bandwidth_sample_properties_t
+base: $s_base_properties_t
+members:
+    - type: size_t
+      name: sampleSize
+      desc: "[out] size in bytes of the buffer that the application must allocate for each sample passed to $sMemoryBandwidthSampleGet."
+    - type: uint64_t
+      name: minSampleIntervalUs
+      desc: "[out] minimum time in microseconds between the two samples passed to $sMemoryBandwidthSampleCalculate for which the result is accurate."
+    - type: uint64_t
+      name: maxSampleIntervalUs
+      desc: "[out] maximum time in microseconds between the two samples passed to $sMemoryBandwidthSampleCalculate for which the result is valid. The bandwidth counters of the device wrap around, and a longer interval can hide a wrap around and give a wrong result."
+details:
+    - "This structure may be returned from $sMemoryGetProperties via the `pNext` member of $s_mem_properties_t."
+    - "The application allocates the buffers which $sMemoryBandwidthSampleGet fills, using `sampleSize`."
+    - "`sampleSize` is 0 if the memory module does not support memory bandwidth samples."
+--- #--------------------------------------------------------------------------
+type: struct
+desc: "Memory bandwidth computed from two memory bandwidth samples"
+version: "1.22"
+class: $sMemory
+name: $s_mem_bandwidth_sample_result_t
+base: $s_base_properties_t
+members:
+    - type: uint64_t
+      name: readBandwidth
+      desc: "[out] read bandwidth between the two samples, in bytes per second."
+    - type: uint64_t
+      name: writeBandwidth
+      desc: "[out] write bandwidth between the two samples, in bytes per second."
+    - type: uint64_t
+      name: intervalUs
+      desc: "[out] time in microseconds between the two samples."
+details:
+    - "This structure is returned from $sMemoryBandwidthSampleCalculate."
+--- #--------------------------------------------------------------------------
       
 type: function
 desc: "Get handle of memory modules"
@@ -271,6 +311,71 @@ params:
 returns:
     - $X_RESULT_ERROR_INSUFFICIENT_PERMISSIONS:
         - "User does not have permissions to query this telemetry."
+--- #--------------------------------------------------------------------------
+type: function
+desc: "Take a memory bandwidth sample of a memory module"
+version: "1.22"
+class: $sMemory
+name: BandwidthSampleGet
+details:
+    - "The sample holds the raw bandwidth counters of the memory module and the time at which they were read. Its content is opaque to the application."
+    - "Pass two samples to $sMemoryBandwidthSampleCalculate to get the bandwidth between them."
+    - "The application may call this function from simultaneous threads."
+    - "The implementation of this function should be lock-free."
+params:
+    - type: $s_mem_handle_t
+      name: hMemory
+      desc: "[in] Handle for the component."
+    - type: size_t
+      name: sampleSize
+      desc: "[in] size in bytes of the buffer pointed to by `pSample`."
+    - type: "void*"
+      name: pSample
+      desc: "[in,out][range(0, sampleSize)] buffer which will contain the sample."
+returns:
+    - $X_RESULT_ERROR_UNSUPPORTED_FEATURE:
+        - "The memory module does not support memory bandwidth samples."
+    - $X_RESULT_ERROR_NOT_AVAILABLE:
+        - "The bandwidth counters could not be read."
+    - $X_RESULT_ERROR_INSUFFICIENT_PERMISSIONS:
+        - "User does not have permissions to query this telemetry."
+    - $X_RESULT_ERROR_INVALID_SIZE:
+        - "The buffer size passed in `sampleSize` is smaller than the `sampleSize` member of $s_mem_bandwidth_sample_properties_t."
+--- #--------------------------------------------------------------------------
+type: function
+desc: "Compute the memory bandwidth between two memory bandwidth samples"
+version: "1.22"
+class: $sMemory
+name: BandwidthSampleCalculate
+details:
+    - "Both samples must be taken with $sMemoryBandwidthSampleGet from the same memory module, `pSampleStart` before `pSampleEnd`."
+    - "The samples must be taken no more than `maxSampleIntervalUs` apart, and should be taken at least `minSampleIntervalUs` apart, see $s_mem_bandwidth_sample_properties_t."
+    - "The application may call this function from simultaneous threads."
+    - "The implementation of this function should be lock-free."
+params:
+    - type: $s_mem_handle_t
+      name: hMemory
+      desc: "[in] Handle for the component."
+    - type: size_t
+      name: sampleSize
+      desc: "[in] size in bytes of each of the two samples."
+    - type: "const void*"
+      name: pSampleStart
+      desc: "[in][range(0, sampleSize)] sample taken at the start of the interval."
+    - type: "const void*"
+      name: pSampleEnd
+      desc: "[in][range(0, sampleSize)] sample taken at the end of the interval."
+    - type: $s_mem_bandwidth_sample_result_t*
+      name: pBandwidth
+      desc: "[in,out] will contain the bandwidth between the samples."
+returns:
+    - $X_RESULT_ERROR_UNSUPPORTED_FEATURE:
+        - "The memory module does not support memory bandwidth samples."
+    - $X_RESULT_ERROR_INVALID_ARGUMENT:
+        - "A sample was not taken with $sMemoryBandwidthSampleGet for this memory module, or `pSampleEnd` was not taken after `pSampleStart`."
+        - "The samples were taken more than `maxSampleIntervalUs` apart."
+    - $X_RESULT_ERROR_INVALID_SIZE:
+        - "The buffer size passed in `sampleSize` is smaller than the `sampleSize` member of $s_mem_bandwidth_sample_properties_t."
 --- #--------------------------------------------------------------------------
 type: class
 desc: "C++ wrapper for a Sysman device memory module"

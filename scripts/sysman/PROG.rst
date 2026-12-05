@@ -1476,22 +1476,98 @@ ${S}_EVENT_TYPE_FLAG_MEM_HEALTH is triggered.
 The following functions provide access to information about the device
 memory modules:
 
-+--------------------------------------+-----------------------------------+
-| Function                             | Description                       |
-+======================================+===================================+
-| ${s}DeviceEnumMemoryModules() | Enumerate the memory modules.     |
-+--------------------------------------+-----------------------------------+
-| ${s}MemoryGetProperties()     | Find out the type of memory and   |
-|                                      | maximum physical memory of a      |
-|                                      | module.                           |
-+--------------------------------------+-----------------------------------+
-| ${s}MemoryGetBandwidth()      | Returns memory bandwidth counters |
-|                                      | for a module.                     |
-+--------------------------------------+-----------------------------------+
-| ${s}MemoryGetState()          | Returns the currently health free |
-|                                      | memory and total physical memory  |
-|                                      | for a memory module.              |
-+--------------------------------------+-----------------------------------+
++---------------------------------------------+-----------------------------------+
+| Function                                    | Description                       |
++=============================================+===================================+
+| ${s}DeviceEnumMemoryModules()        | Enumerate the memory modules.     |
++---------------------------------------------+-----------------------------------+
+| ${s}MemoryGetProperties()            | Find out the type of memory and   |
+|                                             | maximum physical memory of a      |
+|                                             | module.                           |
++---------------------------------------------+-----------------------------------+
+| ${s}MemoryGetBandwidth()             | Returns memory bandwidth counters |
+|                                             | for a module.                     |
++---------------------------------------------+-----------------------------------+
+| ${s}MemoryGetState()                 | Returns the currently health free |
+|                                             | memory and total physical memory  |
+|                                             | for a memory module.              |
++---------------------------------------------+-----------------------------------+
+| ${s}MemoryBandwidthSampleGet()       | Take a memory bandwidth sample of |
+|                                             | a module.                         |
++---------------------------------------------+-----------------------------------+
+| ${s}MemoryBandwidthSampleCalculate() | Compute the memory bandwidth      |
+|                                             | between two samples.              |
++---------------------------------------------+-----------------------------------+
+
+Memory Bandwidth Samples
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The application can get the read and write bandwidth of a memory module over an
+interval of its choice. It takes a sample at the start and at the end of the interval
+with ${s}MemoryBandwidthSampleGet. A sample holds the raw bandwidth counters of the
+memory module and the time at which they were read. Its content is opaque to the
+application. The application then passes both samples to
+${s}MemoryBandwidthSampleCalculate, which returns the read and write bandwidth between
+them in ${s}_mem_bandwidth_sample_result_t.
+
+The bandwidth counters of the device wrap around. The result is valid only if the two
+samples are taken no more than ``maxSampleIntervalUs`` microseconds apart, and it is
+accurate if they are taken at least ``minSampleIntervalUs`` microseconds apart, as
+reported in ${s}_mem_bandwidth_sample_properties_t.
+
+To get the size of a sample and the minimum and maximum interval between two samples, pass
+${s}_mem_bandwidth_sample_properties_t to ${s}MemoryGetProperties as the ``pNext``
+member of ${s}_mem_properties_t. Then allocate two buffers of ``sampleSize`` bytes, take a
+sample at the start and at the end of the interval, and pass both samples to
+${s}MemoryBandwidthSampleCalculate.
+
+.. parsed-literal::
+
+    ${s}_mem_bandwidth_sample_properties_t sampleProps = {};
+    sampleProps.stype = ${S}_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES;
+    sampleProps.pNext = nullptr;
+
+    ${s}_mem_properties_t memProps = {};
+    memProps.stype = ${S}_STRUCTURE_TYPE_MEM_PROPERTIES;
+    memProps.pNext = &sampleProps;
+
+    if (${s}MemoryGetProperties(hMemory, &memProps) != ${X}_RESULT_SUCCESS ||
+        sampleProps.sampleSize == 0) {
+        // memory bandwidth samples are not supported on this memory module
+        return;
+    }
+
+    size_t sampleSize = sampleProps.sampleSize;
+    void* pSampleStart = malloc(sampleSize);
+    void* pSampleEnd = malloc(sampleSize);
+
+    ${s}MemoryBandwidthSampleGet(hMemory, sampleSize, pSampleStart);
+
+    // ... run the workload; take the end sample at least minSampleIntervalUs
+    // and no more than maxSampleIntervalUs microseconds after the start sample ...
+
+    ${s}MemoryBandwidthSampleGet(hMemory, sampleSize, pSampleEnd);
+
+    ${s}_mem_bandwidth_sample_result_t bandwidth = {};
+    bandwidth.stype = ${S}_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT;
+    bandwidth.pNext = nullptr;
+
+    ${x}_result_t result = ${s}MemoryBandwidthSampleCalculate(hMemory, sampleSize,
+            pSampleStart, pSampleEnd, &bandwidth);
+    if (result == ${X}_RESULT_SUCCESS) {
+        output("    Interval:          %" PRIu64 " us\\n", bandwidth.intervalUs);
+        output("    Read bandwidth:    %" PRIu64 " bytes/s\\n", bandwidth.readBandwidth);
+        output("    Write bandwidth:   %" PRIu64 " bytes/s\\n", bandwidth.writeBandwidth);
+    } else if (result == ${X}_RESULT_ERROR_INVALID_ARGUMENT) {
+        // the samples were taken more than maxSampleIntervalUs microseconds apart
+        // and the counters may have wrapped around; take new samples
+    }
+
+    free(pSampleStart);
+    free(pSampleEnd);
+
+To keep measuring, the application can reuse the end sample of one interval as the start
+sample of the next interval.
 
 .. _Fabric-Port:
 
