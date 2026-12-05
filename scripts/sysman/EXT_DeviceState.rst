@@ -22,10 +22,16 @@ API
 * Enumerations
     * ${s}_device_ext_state_version_t
     * ${s}_device_state_ext_flags_t
+    * ${s}_device_power_event_reason_ext_flags_t
 
 * Structures
 
     * ${s}_device_ext_state_t
+    * ${s}_device_power_event_reason_ext_t
+
+* Functions
+
+    * ${s}DeviceGetPowerEventReasonExt
 
 
 Device State
@@ -34,7 +40,8 @@ Device State
 This extension provides additional device state information beyond the basic reset and repair status
 available through the standard ${s}DeviceGetState API. The extension allows applications to query
 extended device states including wedged condition, survivability mode, flash override status, GPU
-lost condition, and kernel driver binding status.
+lost condition, kernel driver binding status, and whether a device power event (power removal,
+power cycle or reset) is pending.
 
 The ${s}_device_ext_state_t structure can be passed via the pNext chain of ${s}_device_state_t to
 retrieve these additional state flags.
@@ -79,4 +86,11 @@ Usage Example
 
     if (extendedState.flags & ${S}_DEVICE_STATE_EXT_FLAG_DRIVER_NOT_LOADED) {
         // No kernel driver is bound to the device
+    }
+
+    if (extendedState.flags & ${S}_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING) {
+        ${s}_device_power_event_reason_ext_t reason = {};
+        reason.stype = ${S}_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT;
+        reason.pNext = nullptr;
+        ${s}DeviceGetPowerEventReasonExt(hDevice, &reason);
     }

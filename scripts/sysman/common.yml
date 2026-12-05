@@ -369,6 +369,10 @@ etors:
       value: "0x00020033"
       desc: $s_mem_host_visible_ext_state_t
       version: "1.22"
+    - name: DEVICE_POWER_EVENT_REASON_EXT
+      value: "0x00020034"
+      desc: $s_device_power_event_reason_ext_t
+      version: "1.22"
 --- #-------------------------------------------------------------------------
 type: struct
 desc: "Base for all properties types"

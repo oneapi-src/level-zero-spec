@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2019-2022 Intel Corporation
+# Copyright (C) 2019-2026 Intel Corporation
 #
 # SPDX-License-Identifier: MIT
 #
@@ -50,6 +50,9 @@ etors:
     - name: INFO_LOG_CPER_DATA_AVAILABLE_EXT
       desc: "Event is triggered when the CPER format info log data is available."
       version: "1.19"
+    - name: DEVICE_POWER_EVENT_PENDING_EXT
+      desc: "Event is triggered when the device is about to undergo a power event such as a power removal, power cycle or reset (use $sDeviceGetPowerEventReasonExt() to determine the reason)."
+      version: "1.22"
 --- #--------------------------------------------------------------------------
 type: function
 desc: "Specify the list of events to listen to for a given device"
