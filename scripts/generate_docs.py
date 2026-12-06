@@ -616,12 +616,25 @@ def _class_pages(buckets, meta, namespace, tags, tier_title="", tier_adjective="
     non-empty tiers: [{'dir','title','pages':[{slug,title,objects}]}].
 """
 def _build_tiers(specs, meta, namespace, tags):
+    # Callback names may break the Exp/Ext naming rule (e.g. zex_mem_graph_free_callback_fn_t),
+    # so a callback takes the tier of its users (function params, struct members) when they agree.
+    user_tiers = {}
+    for s in specs:
+        for obj in s['objects']:
+            if obj['type'] not in ('function', 'struct', 'union'):
+                continue
+            for item in obj.get('params', []) + obj.get('members', []):
+                user_tiers.setdefault(_usage_base_type(item['type']), set()).add(_obj_maturity(obj))
+
     buckets = {"base": {}, "ext": {}, "exp": {}, "deprecated": {}}
     for s in specs:
         for obj in s['objects']:
             if not re.match(RE_API_OBJ_TYPE, obj['type']):
                 continue
             mat = _obj_maturity(obj)
+            users = user_tiers.get(obj['name'], set())
+            if obj['type'] == "callback" and mat != "deprecated" and len(users) == 1:
+                mat = next(iter(users))
             key = obj.get('class') if obj.get('class') else _DATATYPES_KEY
             buckets[mat].setdefault(key, []).append(obj)
 
