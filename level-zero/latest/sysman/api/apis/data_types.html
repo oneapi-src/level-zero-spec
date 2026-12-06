@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Data Types &#8212; Level Zero Specification v1.21.26</title>
+    <title>Data Types &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Info Log Decoder Context" href="info_log_decoder_context.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -533,6 +533,8 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t40ZES_STRUCTURE_TYPE_DEVICE_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_EXT_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t30ZES_STRUCTURE_TYPE_DEVICE_UUIDE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_UUID</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t36ZES_STRUCTURE_TYPE_DRIVER_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DRIVER_PROPERTIES</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t60ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_COUNTER_BITS_EXP_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_COUNTER_BITS_EXP_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXPE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXP</span></code></a></li>
@@ -562,6 +564,12 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_GPU_TOPOLOGY_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_GPU_TOPOLOGY_EXT_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_SOC_UID_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_SOC_UID_EXT_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t52ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXTE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIES</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N20zes_structure_type_t31ZES_STRUCTURE_TYPE_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_STRUCTURE_TYPE_FORCE_UINT32</span></code></a></li>
 </ul>
 </li>
@@ -625,7 +633,7 @@
                   
   <section id="data-types">
 <h1>Data Types<a class="headerlink" href="#data-types" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="data-types-enums">
 <h2>Data Types Enums<a class="headerlink" href="#data-types-enums" title="Link to this heading">#</a></h2>
 <section id="zes-structure-type-t">
@@ -919,6 +927,18 @@
 </dd></dl>
 
 <dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE">
+<span id="_CPPv3N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE"></span><span id="_CPPv2N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a4f0f8667742bccb242b7f88ebb13107b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="memory.html#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE">
+<span id="_CPPv3N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE"></span><span id="_CPPv2N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230ab5a51052fbb6a07bb72f9263a309237a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="memory.html#zes-mem-bandwidth-sample-result-t"><span class="std std-ref">zes_mem_bandwidth_sample_result_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIESE">
 <span id="_CPPv3N20zes_structure_type_t46ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIESE"></span><span id="_CPPv2N20zes_structure_type_t46ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIESE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a3cf9d0b1aa7edc2471d1c72347a91f42"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_POWER_DOMAIN_EXP_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
 <dd><p><a class="reference internal" href="../experimental/power.html#zes-power-domain-exp-properties-t"><span class="std std-ref">zes_power_domain_exp_properties_t</span></a><em class="since-note"> (since v1.8)</em></p>
@@ -933,7 +953,7 @@
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXPE">
 <span id="_CPPv3N20zes_structure_type_t48ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXPE"></span><span id="_CPPv2N20zes_structure_type_t48ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXPE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230afd8f5f773453cd711b44217df9554e0d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXP</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_MEMORY_PAGE_OFFLINE_STATE_EXPE" title="Link to this definition">#</a><br /></dt>
-<dd><p><a class="reference internal" href="../experimental/memory.html#zes-mem-page-offline-state-exp-t"><span class="std std-ref">zes_mem_page_offline_state_exp_t</span></a><em class="since-note"> (since v1.8)</em></p>
+<dd><p><a class="reference internal" href="../deprecated/memory.html#zes-mem-page-offline-state-exp-t"><span class="std std-ref">zes_mem_page_offline_state_exp_t</span></a><em class="since-note"> (since v1.8)</em></p>
 </dd></dl>
 
 <dl class="cpp enumerator">
@@ -1090,6 +1110,42 @@
 <dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t52ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXTE">
 <span id="_CPPv3N20zes_structure_type_t52ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXTE"></span><span id="_CPPv2N20zes_structure_type_t52ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXTE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230ae8ec533b4518f3778cf3008ea51db905"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXT</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t52ZES_STRUCTURE_TYPE_INFO_LOG_DECODABLE_FIELD_INFO_EXTE" title="Link to this definition">#</a><br /></dt>
 <dd><p><a class="reference internal" href="../extensions/info_log_decoder_context.html#zes-info-log-decodable-field-info-ext-t"><span class="std std-ref">zes_info_log_decodable_field_info_ext_t</span></a><em class="since-note"> (since v1.21)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE">
+<span id="_CPPv3N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE"></span><span id="_CPPv2N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a1bf69d3876ef603e2e68b9752b42cca0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATE</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/device.html#zes-pci-config-ext-state-t"><span class="std std-ref">zes_pci_config_ext_state_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE">
+<span id="_CPPv3N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE"></span><span id="_CPPv2N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a295fa2ec5bf6e40050a075d348bd9435"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXT</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/device.html#zes-device-page-info-ext-t"><span class="std std-ref">zes_device_page_info_ext_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE">
+<span id="_CPPv3N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE"></span><span id="_CPPv2N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230aeea02890afdb80773a56f7f20ac1bd15"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/device.html#zes-device-page-offline-ext-properties-t"><span class="std std-ref">zes_device_page_offline_ext_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE">
+<span id="_CPPv3N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE"></span><span id="_CPPv2N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a48a9d39d9a6c03305e9304ccfc7908ba"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATE</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/memory.html#zes-mem-host-visible-ext-state-t"><span class="std std-ref">zes_mem_host_visible_ext_state_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE">
+<span id="_CPPv3N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE"></span><span id="_CPPv2N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a37834630713a089a13eb29e4d1702e2e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/device.html#zes-device-power-event-reason-ext-t"><span class="std std-ref">zes_device_power_event_reason_ext_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE">
+<span id="_CPPv3N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE"></span><span id="_CPPv2N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE"></span><span class="target" id="zes__api_8h_1a8644a53138705035ee08f86fe407f230a6f22f55f0cef5d01d3be38b2e8e3cc49"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/memory.html#zes-mem-critical-temp-ext-properties-t"><span class="std std-ref">zes_mem_critical_temp_ext_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
 </dd></dl>
 
 <dl class="cpp enumerator">

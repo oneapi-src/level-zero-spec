@@ -1,7 +1,7 @@
 ============================================================
 Fan
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Fan Handles
@@ -149,6 +149,7 @@ zes_fan_speed_units_t
 
 .. doxygenenum:: zes_fan_speed_units_t
     :project: LevelZero
+
 
 
  

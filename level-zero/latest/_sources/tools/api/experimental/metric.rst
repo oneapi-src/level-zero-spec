@@ -1,7 +1,7 @@
 ============================================================
 Metric - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -34,6 +34,7 @@ zetMetricCreateFromProgrammableExp2
 
 .. doxygenfunction:: zetMetricCreateFromProgrammableExp2
     :project: LevelZero
+
 
 
 

@@ -7,7 +7,7 @@ Command List
 
    command_list-2
 
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Command List Handles
@@ -363,6 +363,7 @@ zeCommandListAppendLaunchKernelIndirect
 
 .. doxygenfunction:: zeCommandListAppendLaunchKernelIndirect
     :project: LevelZero
+
 
 
 

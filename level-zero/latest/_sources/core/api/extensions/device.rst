@@ -1,7 +1,7 @@
 ============================================================
 Device - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -183,6 +183,7 @@ ze_rtas_format_ext_t
 
 .. doxygenenum:: ze_rtas_format_ext_t
     :project: LevelZero
+
 
 
  
@@ -485,6 +486,25 @@ ze_device_npu_properties_ext_t
    | **Goes in pNext of:** :ref:`ze-device-properties-t`
 
 .. doxygenstruct:: ze_device_npu_properties_ext_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _ze-device-igca-target-ext-properties-t:
+
+ze_device_igca_target_ext_properties_t
+--------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Goes in pNext of:** :ref:`ze-device-module-properties-t`
+
+.. doxygenstruct:: ze_device_igca_target_ext_properties_t
     :project: LevelZero
     :members:
     :undoc-members:

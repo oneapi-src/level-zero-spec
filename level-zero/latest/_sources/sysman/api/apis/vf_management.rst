@@ -1,7 +1,7 @@
 ============================================================
 VF Management
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 VF Management Handles
@@ -26,6 +26,7 @@ zes_vf_handle_t
 .. cpp:type:: zes_vf_handle_t
 
     Handle for a Sysman virtual function management domain.
+
 
 
 

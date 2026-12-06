@@ -1,7 +1,7 @@
 ============================================================
 Device - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -60,6 +60,7 @@ zetDeviceDisableMetricsExp
 
 .. doxygenfunction:: zetDeviceDisableMetricsExp
     :project: LevelZero
+
 
 
 

@@ -1,7 +1,7 @@
 ============================================================
 Info Log
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Info Log Handles
@@ -26,6 +26,7 @@ zes_info_log_handle_t
 .. cpp:type:: zes_info_log_handle_t
 
     Handle for a Sysman info log.
+
 
 
 

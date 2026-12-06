@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Device - Extensions &#8212; Level Zero Specification v1.21.26</title>
+    <title>Device - Extensions &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Driver - Extensions" href="driver.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -780,6 +780,16 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-device-igca-target-ext-properties-t">ze_device_igca_target_ext_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv438ze_device_igca_target_ext_properties_t"><code class="docutils literal notranslate"><span class="pre">ze_device_igca_target_ext_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_device_igca_target_ext_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_device_igca_target_ext_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_device_igca_target_ext_properties_t6targetE"><code class="docutils literal notranslate"><span class="pre">target</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_device_igca_target_ext_properties_t11featureSetsE"><code class="docutils literal notranslate"><span class="pre">featureSets</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -795,7 +805,7 @@
                   
   <section id="device-extensions">
 <h1>Device - Extensions<a class="headerlink" href="#device-extensions" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="device-extension-functions">
 <h2>Device - Extension Functions<a class="headerlink" href="#device-extension-functions" title="Link to this heading">#</a></h2>
 <section id="zedevicereservecacheext">
@@ -2388,6 +2398,55 @@
 </dd></dl>
 
 </section>
+<section id="ze-device-igca-target-ext-properties-t">
+<span id="id28"></span><h3>ze_device_igca_target_ext_properties_t<a class="headerlink" href="#ze-device-igca-target-ext-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/device.html#ze-device-module-properties-t"><span class="std std-ref">ze_device_module_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv438ze_device_igca_target_ext_properties_t">
+<span id="_CPPv338ze_device_igca_target_ext_properties_t"></span><span id="_CPPv238ze_device_igca_target_ext_properties_t"></span><span id="ze_device_igca_target_ext_properties_t"></span><span class="target" id="structze__device__igca__target__ext__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ze_device_igca_target_ext_properties_t</span></span></span><a class="headerlink" href="#_CPPv438ze_device_igca_target_ext_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device IGCA target properties queried using <a class="reference internal" href="../apis/device.html#zedevicegetmoduleproperties"><span class="std std-ref">zeDeviceGetModuleProperties</span></a>. </p>
+<p><ul class="simple">
+<li><p>This structure may be returned from <a class="reference internal" href="../apis/device.html#zedevicegetmoduleproperties"><span class="std std-ref">zeDeviceGetModuleProperties</span></a>, via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/device.html#ze-device-module-properties-t"><span class="std std-ref">ze_device_module_properties_t</span></a>.</p></li>
+<li><p>The IGCA target identifies the set of device code features supported by the device. A higher <code class="docutils literal notranslate"><span class="pre">target</span></code> value denotes a newer IGCA target, which is backward compatible with all lower IGCA targets.</p></li>
+<li><p>A device may support zero or more IGCA feature sets, therefore <code class="docutils literal notranslate"><span class="pre">featureSets</span></code> is a bitmask. A device that reports 0 supports only the core IGCA features.</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1ac17d13660c2691f1410dbd9565749535af296e23689a1427f86b114a1a9c344a0"><span class="std std-ref">ZE_IGCA_FEATURE_SET_EXT_FLAG_EXACT</span></a> is never set in <code class="docutils literal notranslate"><span class="pre">featureSets</span></code>. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_device_igca_target_ext_properties_t5stypeE">
+<span id="_CPPv3N38ze_device_igca_target_ext_properties_t5stypeE"></span><span id="_CPPv2N38ze_device_igca_target_ext_properties_t5stypeE"></span><span id="ze_device_igca_target_ext_properties_t::stype__ze_structure_type_t"></span><span class="target" id="structze__device__igca__target__ext__properties__t_1aeeb0610101e9a05573dcca9a3b6838d1"></span><a class="reference internal" href="../apis/data_types.html#ze-structure-type-t" title="ze_structure_type_t"><span class="n"><span class="pre">ze_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N38ze_device_igca_target_ext_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_device_igca_target_ext_properties_t5pNextE">
+<span id="_CPPv3N38ze_device_igca_target_ext_properties_t5pNextE"></span><span id="_CPPv2N38ze_device_igca_target_ext_properties_t5pNextE"></span><span id="ze_device_igca_target_ext_properties_t::pNext__voidP"></span><span class="target" id="structze__device__igca__target__ext__properties__t_1a3d6a949fb82305149fa065a356049120"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N38ze_device_igca_target_ext_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_device_igca_target_ext_properties_t6targetE">
+<span id="_CPPv3N38ze_device_igca_target_ext_properties_t6targetE"></span><span id="_CPPv2N38ze_device_igca_target_ext_properties_t6targetE"></span><span id="ze_device_igca_target_ext_properties_t::target__uint32_t"></span><span class="target" id="structze__device__igca__target__ext__properties__t_1a8883586a87abf7a1613397e92e905844"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">target</span></span></span><a class="headerlink" href="#_CPPv4N38ze_device_igca_target_ext_properties_t6targetE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Numeric IGCA target supported by the device </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_device_igca_target_ext_properties_t11featureSetsE">
+<span id="_CPPv3N38ze_device_igca_target_ext_properties_t11featureSetsE"></span><span id="_CPPv2N38ze_device_igca_target_ext_properties_t11featureSetsE"></span><span id="ze_device_igca_target_ext_properties_t::featureSets__ze_igca_feature_set_ext_flags_t"></span><span class="target" id="structze__device__igca__target__ext__properties__t_1ad66a1dc139482f20924f9d27b1a696cc"></span><a class="reference internal" href="data_types.html#ze-igca-feature-set-ext-flags-t" title="ze_igca_feature_set_ext_flags_t"><span class="n"><span class="pre">ze_igca_feature_set_ext_flags_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">featureSets</span></span></span><a class="headerlink" href="#_CPPv4N38ze_device_igca_target_ext_properties_t11featureSetsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] 0 (none) or a valid combination of <a class="reference internal" href="data_types.html#ze__api_8h_1ac17d13660c2691f1410dbd9565749535"><span class="std std-ref">ze_igca_feature_set_ext_flag_t</span></a> indicating the IGCA feature sets supported by the device </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
 </section>
 </section>
 
@@ -2436,7 +2495,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">6</span></summary><div class="ctoc-prefix">zeDevice</div><ul class="ctoc-list"><li><a href="device.html#zedevicereservecacheext">&hellip;ReserveCacheExt</a></li><li><a href="device.html#zedevicesetcacheadviceext">&hellip;SetCacheAdviceExt</a></li><li><a href="device.html#zedevicepcigetpropertiesext">&hellip;PciGetPropertiesExt</a></li><li><a href="device.html#zedeviceimportexternalsemaphoreext">&hellip;ImportExternalSemaphoreExt</a></li><li><a href="device.html#zedevicereleaseexternalsemaphoreext">&hellip;ReleaseExternalSemaphoreExt</a></li><li><a href="device.html#zedevicegetvectorwidthpropertiesext">&hellip;GetVectorWidthPropertiesExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">5</span></summary><ul class="ctoc-list"><li><a href="device.html#ze-device-fp-atomic-ext-flags-t">ze_device_fp_atomic_ext_flags_t</a></li><li><a href="device.html#ze-cache-ext-region-t">ze_cache_ext_region_t</a></li><li><a href="device.html#ze-device-memory-ext-type-t">ze_device_memory_ext_type_t</a></li><li><a href="device.html#ze-rtas-device-ext-flags-t">ze_rtas_device_ext_flags_t</a></li><li><a href="device.html#ze-rtas-format-ext-t">ze_rtas_format_ext_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">16</span></summary><ul class="ctoc-list"><li><a href="device.html#ze-device-compute-dotproduct-ext-properties-t">ze_device_compute_dotproduct_ext_properties_t</a></li><li><a href="device.html#ze-float-atomic-ext-properties-t">ze_float_atomic_ext_properties_t</a></li><li><a href="device.html#ze-cache-reservation-ext-desc-t">ze_cache_reservation_ext_desc_t</a></li><li><a href="device.html#ze-eu-count-ext-t">ze_eu_count_ext_t</a></li><li><a href="device.html#ze-pci-address-ext-t">ze_pci_address_ext_t</a></li><li><a href="device.html#ze-pci-speed-ext-t">ze_pci_speed_ext_t</a></li><li><a href="device.html#ze-pci-ext-properties-t">ze_pci_ext_properties_t</a></li><li><a href="device.html#ze-device-luid-ext-properties-t">ze_device_luid_ext_properties_t</a></li><li><a href="device.html#ze-device-memory-ext-properties-t">ze_device_memory_ext_properties_t</a></li><li><a href="device.html#ze-device-ip-version-ext-t">ze_device_ip_version_ext_t</a></li><li><a href="device.html#ze-device-cache-line-size-ext-t">ze_device_cache_line_size_ext_t</a></li><li><a href="device.html#ze-rtas-device-ext-properties-t">ze_rtas_device_ext_properties_t</a></li><li><a href="device.html#ze-device-vector-width-properties-ext-t">ze_device_vector_width_properties_ext_t</a></li><li><a href="device.html#ze-device-usablemem-size-ext-properties-t">ze_device_usablemem_size_ext_properties_t</a></li><li><a href="device.html#ze-device-readonly-memory-ext-properties-t">ze_device_readonly_memory_ext_properties_t</a></li><li><a href="device.html#ze-device-npu-properties-ext-t">ze_device_npu_properties_ext_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">6</span></summary><div class="ctoc-prefix">zeDevice</div><ul class="ctoc-list"><li><a href="device.html#zedevicereservecacheext">&hellip;ReserveCacheExt</a></li><li><a href="device.html#zedevicesetcacheadviceext">&hellip;SetCacheAdviceExt</a></li><li><a href="device.html#zedevicepcigetpropertiesext">&hellip;PciGetPropertiesExt</a></li><li><a href="device.html#zedeviceimportexternalsemaphoreext">&hellip;ImportExternalSemaphoreExt</a></li><li><a href="device.html#zedevicereleaseexternalsemaphoreext">&hellip;ReleaseExternalSemaphoreExt</a></li><li><a href="device.html#zedevicegetvectorwidthpropertiesext">&hellip;GetVectorWidthPropertiesExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">5</span></summary><ul class="ctoc-list"><li><a href="device.html#ze-device-fp-atomic-ext-flags-t">ze_device_fp_atomic_ext_flags_t</a></li><li><a href="device.html#ze-cache-ext-region-t">ze_cache_ext_region_t</a></li><li><a href="device.html#ze-device-memory-ext-type-t">ze_device_memory_ext_type_t</a></li><li><a href="device.html#ze-rtas-device-ext-flags-t">ze_rtas_device_ext_flags_t</a></li><li><a href="device.html#ze-rtas-format-ext-t">ze_rtas_format_ext_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">17</span></summary><ul class="ctoc-list"><li><a href="device.html#ze-device-compute-dotproduct-ext-properties-t">ze_device_compute_dotproduct_ext_properties_t</a></li><li><a href="device.html#ze-float-atomic-ext-properties-t">ze_float_atomic_ext_properties_t</a></li><li><a href="device.html#ze-cache-reservation-ext-desc-t">ze_cache_reservation_ext_desc_t</a></li><li><a href="device.html#ze-eu-count-ext-t">ze_eu_count_ext_t</a></li><li><a href="device.html#ze-pci-address-ext-t">ze_pci_address_ext_t</a></li><li><a href="device.html#ze-pci-speed-ext-t">ze_pci_speed_ext_t</a></li><li><a href="device.html#ze-pci-ext-properties-t">ze_pci_ext_properties_t</a></li><li><a href="device.html#ze-device-luid-ext-properties-t">ze_device_luid_ext_properties_t</a></li><li><a href="device.html#ze-device-memory-ext-properties-t">ze_device_memory_ext_properties_t</a></li><li><a href="device.html#ze-device-ip-version-ext-t">ze_device_ip_version_ext_t</a></li><li><a href="device.html#ze-device-cache-line-size-ext-t">ze_device_cache_line_size_ext_t</a></li><li><a href="device.html#ze-rtas-device-ext-properties-t">ze_rtas_device_ext_properties_t</a></li><li><a href="device.html#ze-device-vector-width-properties-ext-t">ze_device_vector_width_properties_ext_t</a></li><li><a href="device.html#ze-device-usablemem-size-ext-properties-t">ze_device_usablemem_size_ext_properties_t</a></li><li><a href="device.html#ze-device-readonly-memory-ext-properties-t">ze_device_readonly_memory_ext_properties_t</a></li><li><a href="device.html#ze-device-npu-properties-ext-t">ze_device_npu_properties_ext_t</a></li><li><a href="device.html#ze-device-igca-target-ext-properties-t">ze_device_igca_target_ext_properties_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Data Types &#8212; Level Zero Specification v1.21.26</title>
+    <title>Data Types &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Executable Graph" href="executable_graph.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -697,6 +697,9 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t49ZE_STRUCTURE_TYPE_INIT_DRIVER_PROPERTIES_EXT_DESCE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_INIT_DRIVER_PROPERTIES_EXT_DESC</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t40ZE_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESCE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_COMMAND_VISIT_EXT_DESC</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t43ZE_STRUCTURE_TYPE_CONCRETE_VISITOR_EXT_DESCE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_CONCRETE_VISITOR_EXT_DESC</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIES</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIES</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N19ze_structure_type_t30ZE_STRUCTURE_TYPE_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZE_STRUCTURE_TYPE_FORCE_UINT32</span></code></a></li>
 </ul>
 </li>
@@ -764,6 +767,13 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-types-typedefs">Data Types Typedefs</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-bool-t">ze_bool_t</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv49ze_bool_t"><code class="docutils literal notranslate"><span class="pre">ze_bool_t</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-types-callbacks">Data Types Callbacks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-host-function-callback-t">ze_host_function_callback_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427ze_host_function_callback_t"><code class="docutils literal notranslate"><span class="pre">ze_host_function_callback_t</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -858,7 +868,7 @@
                   
   <section id="data-types">
 <h1>Data Types<a class="headerlink" href="#data-types" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="data-types-enums">
 <h2>Data Types Enums<a class="headerlink" href="#data-types-enums" title="Link to this heading">#</a></h2>
 <section id="ze-result-t">
@@ -2111,6 +2121,24 @@
 </dd></dl>
 
 <dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE">
+<span id="_CPPv3N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE"></span><span id="_CPPv2N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE"></span><span class="target" id="ze__api_8h_1aafe420e71e3d0155572cb71a7a41268da0eaa0d4c085840b094b10d4ba3562acb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/device.html#ze-device-igca-target-ext-properties-t"><span class="std std-ref">ze_device_igca_target_ext_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE">
+<span id="_CPPv3N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE"></span><span id="_CPPv2N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE"></span><span class="target" id="ze__api_8h_1aafe420e71e3d0155572cb71a7a41268dad1b611da402c2335742ca39c565f9def"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="../extensions/module.html#ze-module-igca-target-ext-properties-t"><span class="std std-ref">ze_module_igca_target_ext_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE">
+<span id="_CPPv3N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE"></span><span id="_CPPv2N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE"></span><span class="target" id="ze__api_8h_1aafe420e71e3d0155572cb71a7a41268da80401748e58cd1803d91c1d9a2127579"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES</span></span></span><a class="headerlink" href="#_CPPv4N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="module.html#ze-module-compatibility-properties-t"><span class="std std-ref">ze_module_compatibility_properties_t</span></a><em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N19ze_structure_type_t30ZE_STRUCTURE_TYPE_FORCE_UINT32E">
 <span id="_CPPv3N19ze_structure_type_t30ZE_STRUCTURE_TYPE_FORCE_UINT32E"></span><span id="_CPPv2N19ze_structure_type_t30ZE_STRUCTURE_TYPE_FORCE_UINT32E"></span><span class="target" id="ze__api_8h_1aafe420e71e3d0155572cb71a7a41268dab9f4d9404f9e7803dbafa36b4c50a11d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_STRUCTURE_TYPE_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N19ze_structure_type_t30ZE_STRUCTURE_TYPE_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Value marking end of ZE_STRUCTURE_TYPE_* ENUMs. </p>
@@ -2374,10 +2402,28 @@
 
 </section>
 </section>
+<section id="data-types-callbacks">
+<h2>Data Types Callbacks<a class="headerlink" href="#data-types-callbacks" title="Link to this heading">#</a></h2>
+<section id="ze-host-function-callback-t">
+<span id="id9"></span><h3>ze_host_function_callback_t<a class="headerlink" href="#ze-host-function-callback-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.17</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="command_list-2.html#zecommandlistappendhostfunction"><span class="std std-ref">zeCommandListAppendHostFunction</span></a></div>
+</div>
+</div>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv427ze_host_function_callback_t">
+<span id="_CPPv327ze_host_function_callback_t"></span><span id="_CPPv227ze_host_function_callback_t"></span><span id="ze_host_function_callback_t"></span><span class="target" id="ze__api_8h_1a8fa53f2e4ef38aac43917e2b9c49bef5"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">ze_host_function_callback_t</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pUserData</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv427ze_host_function_callback_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Host Function callback type. </p>
+</dd></dl>
+
+</section>
+</section>
 <section id="data-types-structures">
 <h2>Data Types Structures<a class="headerlink" href="#data-types-structures" title="Link to this heading">#</a></h2>
 <section id="ze-ipc-mem-handle-t">
-<span id="id9"></span><h3>ze_ipc_mem_handle_t<a class="headerlink" href="#ze-ipc-mem-handle-t" title="Link to this heading">#</a></h3>
+<span id="id10"></span><h3>ze_ipc_mem_handle_t<a class="headerlink" href="#ze-ipc-mem-handle-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2402,7 +2448,7 @@
 
 </section>
 <section id="ze-ipc-event-pool-handle-t">
-<span id="id10"></span><h3>ze_ipc_event_pool_handle_t<a class="headerlink" href="#ze-ipc-event-pool-handle-t" title="Link to this heading">#</a></h3>
+<span id="id11"></span><h3>ze_ipc_event_pool_handle_t<a class="headerlink" href="#ze-ipc-event-pool-handle-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2427,7 +2473,7 @@
 
 </section>
 <section id="ze-uuid-t">
-<span id="id11"></span><h3>ze_uuid_t<a class="headerlink" href="#ze-uuid-t" title="Link to this heading">#</a></h3>
+<span id="id12"></span><h3>ze_uuid_t<a class="headerlink" href="#ze-uuid-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.4</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2451,7 +2497,7 @@
 
 </section>
 <section id="ze-base-cb-params-t">
-<span id="id12"></span><h3>ze_base_cb_params_t<a class="headerlink" href="#ze-base-cb-params-t" title="Link to this heading">#</a></h3>
+<span id="id13"></span><h3>ze_base_cb_params_t<a class="headerlink" href="#ze-base-cb-params-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv419ze_base_cb_params_t">
@@ -2476,7 +2522,7 @@
 
 </section>
 <section id="ze-base-properties-t">
-<span id="id13"></span><h3>ze_base_properties_t<a class="headerlink" href="#ze-base-properties-t" title="Link to this heading">#</a></h3>
+<span id="id14"></span><h3>ze_base_properties_t<a class="headerlink" href="#ze-base-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <dl class="cpp struct">
 <dt class="sig sig-object cpp" id="_CPPv420ze_base_properties_t">
@@ -2501,7 +2547,7 @@
 
 </section>
 <section id="ze-base-desc-t">
-<span id="id14"></span><h3>ze_base_desc_t<a class="headerlink" href="#ze-base-desc-t" title="Link to this heading">#</a></h3>
+<span id="id15"></span><h3>ze_base_desc_t<a class="headerlink" href="#ze-base-desc-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2531,7 +2577,7 @@
 
 </section>
 <section id="ze-ipc-event-counter-based-handle-t">
-<span id="id15"></span><h3>ze_ipc_event_counter_based_handle_t<a class="headerlink" href="#ze-ipc-event-counter-based-handle-t" title="Link to this heading">#</a></h3>
+<span id="id16"></span><h3>ze_ipc_event_counter_based_handle_t<a class="headerlink" href="#ze-ipc-event-counter-based-handle-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.15</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2556,7 +2602,7 @@
 
 </section>
 <section id="ze-driver-uuid-t">
-<span id="id16"></span><h3>ze_driver_uuid_t<a class="headerlink" href="#ze-driver-uuid-t" title="Link to this heading">#</a></h3>
+<span id="id17"></span><h3>ze_driver_uuid_t<a class="headerlink" href="#ze-driver-uuid-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2580,7 +2626,7 @@
 
 </section>
 <section id="ze-device-uuid-t">
-<span id="id17"></span><h3>ze_device_uuid_t<a class="headerlink" href="#ze-device-uuid-t" title="Link to this heading">#</a></h3>
+<span id="id18"></span><h3>ze_device_uuid_t<a class="headerlink" href="#ze-device-uuid-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2604,7 +2650,7 @@
 
 </section>
 <section id="ze-kernel-uuid-t">
-<span id="id18"></span><h3>ze_kernel_uuid_t<a class="headerlink" href="#ze-kernel-uuid-t" title="Link to this heading">#</a></h3>
+<span id="id19"></span><h3>ze_kernel_uuid_t<a class="headerlink" href="#ze-kernel-uuid-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -2681,7 +2727,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">7</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-result-t">ze_result_t</a></li><li><a href="data_types.html#ze-structure-type-t">ze_structure_type_t</a></li><li><a href="data_types.html#ze-external-memory-type-flags-t">ze_external_memory_type_flags_t</a></li><li><a href="data_types.html#ze-bandwidth-unit-t">ze_bandwidth_unit_t</a></li><li><a href="data_types.html#ze-latency-unit-t">ze_latency_unit_t</a></li><li><a href="data_types.html#ze-device-ip-version-version-t">ze_device_ip_version_version_t</a></li><li><a href="data_types.html#ze-device-compiler-info-t">ze_device_compiler_info_t</a></li></ul></details><details class="ctoc-group" open><summary>Typedefs <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-bool-t">ze_bool_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">10</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-ipc-mem-handle-t">ze_ipc_mem_handle_t</a></li><li><a href="data_types.html#ze-ipc-event-pool-handle-t">ze_ipc_event_pool_handle_t</a></li><li><a href="data_types.html#ze-uuid-t">ze_uuid_t</a></li><li><a href="data_types.html#ze-base-cb-params-t">ze_base_cb_params_t</a></li><li><a href="data_types.html#ze-base-properties-t">ze_base_properties_t</a></li><li><a href="data_types.html#ze-base-desc-t">ze_base_desc_t</a></li><li><a href="data_types.html#ze-ipc-event-counter-based-handle-t">ze_ipc_event_counter_based_handle_t</a></li><li><a href="data_types.html#ze-driver-uuid-t">ze_driver_uuid_t</a></li><li><a href="data_types.html#ze-device-uuid-t">ze_device_uuid_t</a></li><li><a href="data_types.html#ze-kernel-uuid-t">ze_kernel_uuid_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">7</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-result-t">ze_result_t</a></li><li><a href="data_types.html#ze-structure-type-t">ze_structure_type_t</a></li><li><a href="data_types.html#ze-external-memory-type-flags-t">ze_external_memory_type_flags_t</a></li><li><a href="data_types.html#ze-bandwidth-unit-t">ze_bandwidth_unit_t</a></li><li><a href="data_types.html#ze-latency-unit-t">ze_latency_unit_t</a></li><li><a href="data_types.html#ze-device-ip-version-version-t">ze_device_ip_version_version_t</a></li><li><a href="data_types.html#ze-device-compiler-info-t">ze_device_compiler_info_t</a></li></ul></details><details class="ctoc-group" open><summary>Typedefs <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-bool-t">ze_bool_t</a></li></ul></details><details class="ctoc-group" open><summary>Callbacks <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-host-function-callback-t">ze_host_function_callback_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">10</span></summary><ul class="ctoc-list"><li><a href="data_types.html#ze-ipc-mem-handle-t">ze_ipc_mem_handle_t</a></li><li><a href="data_types.html#ze-ipc-event-pool-handle-t">ze_ipc_event_pool_handle_t</a></li><li><a href="data_types.html#ze-uuid-t">ze_uuid_t</a></li><li><a href="data_types.html#ze-base-cb-params-t">ze_base_cb_params_t</a></li><li><a href="data_types.html#ze-base-properties-t">ze_base_properties_t</a></li><li><a href="data_types.html#ze-base-desc-t">ze_base_desc_t</a></li><li><a href="data_types.html#ze-ipc-event-counter-based-handle-t">ze_ipc_event_counter_based_handle_t</a></li><li><a href="data_types.html#ze-driver-uuid-t">ze_driver_uuid_t</a></li><li><a href="data_types.html#ze-device-uuid-t">ze_device_uuid_t</a></li><li><a href="data_types.html#ze-kernel-uuid-t">ze_kernel_uuid_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

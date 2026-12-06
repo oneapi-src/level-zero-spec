@@ -2162,6 +2162,44 @@ responsibility of the application to implement this using :ref:`zeModuleGetNativ
 Also, note that the native binary will retain all debug information that is associated with the module. This allows debug
 capabilities for modules that are created from native binaries.
 
+Module Compatibility
+~~~~~~~~~~~~~~~~~~~~
+
+An application or runtime may need to know whether an input module is compatible with a device without
+creating the module, e.g. to select between alternative device binaries. :ref:`zeModuleCheckCompatibility`
+checks the same module descriptor that would be passed to :ref:`zeModuleCreate`\, without compiling the module.
+
+- :ref:`ZE_RESULT_SUCCESS <ze-result-t>` indicates that the check was performed; the result is returned in
+  :ref:`ze-module-compatibility-properties-t`\::result.
+- :ref:`ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE <ze-module-compatibility-result-t>` guarantees that :ref:`zeModuleCreate` with the same arguments does not fail
+  due to an incompatibility between the module and the device; it may still fail for other reasons.
+- :ref:`ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE <ze-module-compatibility-result-t>` indicates that :ref:`zeModuleCreate` with the same arguments fails.
+
+.. parsed-literal::
+
+       :ref:`ze-module-desc-t` moduleDesc = {
+           :ref:`ZE_STRUCTURE_TYPE_MODULE_DESC <ze-structure-type-t>`\,
+           nullptr,
+           :ref:`ZE_MODULE_FORMAT_NATIVE <ze-module-format-t>`\,
+           binarySize,
+           pBinary,
+           nullptr,
+           nullptr
+       };
+
+       :ref:`ze-module-compatibility-properties-t` compatibilityProperties = {};
+       compatibilityProperties.stype = :ref:`ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES <ze-structure-type-t>`\;
+       compatibilityProperties.pNext = nullptr;
+
+       :ref:`ze-result-t` result = :ref:`zeModuleCheckCompatibility`\(hContext, hDevice, &moduleDesc, &compatibilityProperties);
+       if ((:ref:`ZE_RESULT_SUCCESS <ze-result-t>` == result) &&
+           (:ref:`ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE <ze-module-compatibility-result-t>` == compatibilityProperties.result))
+       {
+           :ref:`ze-module-handle-t` hModule;
+           :ref:`zeModuleCreate`\(hContext, hDevice, &moduleDesc, &hModule, nullptr);
+           ...
+       }
+
 Built-in Kernels
 ~~~~~~~~~~~~~~~~
 
@@ -2896,6 +2934,8 @@ or sub-device using :ref:`zeDeviceGetProperties`\.
        :ref:`zeMemAllocDevice`\(hContext, &desc, memSize, sizeof(uint32_t), hSubdevice, &pMemForSubDevice2);
        ...
 
+.. _device-residency:
+
 Device Residency
 ----------------
 
@@ -2907,7 +2947,7 @@ This can be done by inspecting API parameters, including kernel arguments.
 However, in cases where the devices does **not** support page-faulting *and* the driver is incapable of determining whether an allocation will be accessed by the device,
 such as multiple levels of indirection, there are two methods available:
 
-1. The application may set the :ref:`ZE_KERNEL_FLAG_FORCE_RESIDENCY <ze-kernel-flags-t>` flag during program creation to force all device allocations to be resident during execution.
+1. The application may set the :ref:`ZE_KERNEL_FLAG_FORCE_RESIDENCY <ze-kernel-flags-t>` flag during program creation to force all device allocations of the device that executes the kernel to be resident during execution.
 
     + The application should specify which allocation types will be indirectly accessed, using :ref:`zeKernelSetIndirectAccess` and the following flags, to optimize which allocations are made resident.
 
@@ -2922,6 +2962,11 @@ such as multiple levels of indirection, there are two methods available:
     + If the application over-commits device memory, then a call to :ref:`zeContextMakeMemoryResident` will return :ref:`ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY <ze-result-t>`
 
 If the application does not properly manage residency for these cases then the device may experience unrecoverable page-faults.
+
+Implicit residency does not extend to device and shared allocations of another device, including memory opened with :ref:`zeMemOpenIpcHandle` on another device.
+The driver makes such an allocation resident on the device that executes the command only for pointers passed to an append operation or set by :ref:`zeCommandListUpdateMutableCommandsExt`\, such as a kernel argument or a copy operand.
+Setting :ref:`ZE_KERNEL_FLAG_FORCE_RESIDENCY <ze-kernel-flags-t>` or the :ref:`zeKernelSetIndirectAccess` flags does not make such allocations resident.
+For indirect access to such an allocation, the application must call :ref:`zeContextMakeMemoryResident`\(hContext, hDevice, ptr, size) with ``hDevice`` set to the device that executes the kernel.
 
 The following pseudo-code demonstrates a sequence for using coarse-grain residency control for indirect arguments:
 
@@ -3363,6 +3408,18 @@ The following Peer-to-Peer functionalities are provided through the API:
 - Copy data between devices over peer-to-peer fabric: :ref:`zeCommandListAppendMemoryCopy`
 
 Both :ref:`zeDeviceCanAccessPeer` & :ref:`zeDeviceGetP2PProperties` return the same information - do two devices support peer-to-peer access? :ref:`zeDeviceGetP2PProperties` provides more detail than :ref:`zeDeviceCanAccessPeer`\, such as support for atomics, bandwidths, latencies, etc...
+
+Residency of Allocations of Another Device
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+With implicit residency management, a device or shared allocation of another device, including memory opened with :ref:`zeMemOpenIpcHandle` on another device,
+is made resident by the driver on the accessing device only for pointers passed to an append operation or set by :ref:`zeCommandListUpdateMutableCommandsExt`\,
+such as a kernel argument or a copy operand (e.g., :ref:`zeCommandListAppendLaunchKernel`\, :ref:`zeCommandListAppendMemoryCopy`\).
+
+Setting :ref:`ZE_KERNEL_FLAG_FORCE_RESIDENCY <ze-kernel-flags-t>` or the :ref:`zeKernelSetIndirectAccess` flags does not make allocations of another device resident.
+For indirect access, for example through a pointer the kernel loads from memory, the application must call
+:ref:`zeContextMakeMemoryResident`\(hContext, hDevice, ptr, size) with ``hDevice`` set to the device that executes the kernel,
+before the kernel is executed. See :ref:`device-residency`.
 
 P2P Access to Physical Memory on Another Device
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

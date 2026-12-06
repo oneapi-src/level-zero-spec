@@ -1,7 +1,7 @@
 ============================================================
 Module - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -48,6 +48,7 @@ ze_linkage_inspection_ext_flags_t
     :project: LevelZero
 
 
+
  
 Module - Extension Structures
 =============================
@@ -67,6 +68,25 @@ ze_linkage_inspection_ext_desc_t
    | **Used by:** :ref:`zeModuleInspectLinkageExt`
 
 .. doxygenstruct:: ze_linkage_inspection_ext_desc_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _ze-module-igca-target-ext-properties-t:
+
+ze_module_igca_target_ext_properties_t
+--------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Goes in pNext of:** :ref:`ze-module-properties-t`
+
+.. doxygenstruct:: ze_module_igca_target_ext_properties_t
     :project: LevelZero
     :members:
     :undoc-members:

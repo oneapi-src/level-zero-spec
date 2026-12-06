@@ -1,7 +1,7 @@
 ============================================================
 VF Management - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -164,6 +164,7 @@ zes_vf_info_util_exp_flags_t
 
 .. doxygenenum:: zes_vf_info_util_exp_flag_t
     :project: LevelZero
+
 
 
  

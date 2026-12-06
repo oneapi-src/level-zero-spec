@@ -1,7 +1,7 @@
 ============================================================
 Sampler
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Sampler Handles
@@ -96,6 +96,7 @@ ze_sampler_filter_mode_t
 
 .. doxygenenum:: ze_sampler_filter_mode_t
     :project: LevelZero
+
 
 
  

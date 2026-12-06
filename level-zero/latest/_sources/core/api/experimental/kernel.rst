@@ -1,7 +1,7 @@
 ============================================================
 Kernel - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -85,6 +85,7 @@ ze_scheduling_hint_exp_flags_t
 
 .. doxygenenum:: ze_scheduling_hint_exp_flag_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 Info Log - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -90,6 +90,7 @@ zes_info_log_record_type_ext_t
 
 .. doxygenenum:: zes_info_log_record_type_ext_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 RTAS Builder - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 RTAS Builder - Deprecated Handles
@@ -359,6 +359,7 @@ ze_rtas_builder_packed_input_data_format_exp_t
 
 .. doxygentypedef:: ze_rtas_builder_packed_input_data_format_exp_t
     :project: LevelZero
+
 
  
 RTAS Builder - Deprecated Structures

@@ -1,7 +1,7 @@
 ============================================================
 Global
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -66,6 +66,7 @@ ze_init_driver_type_flags_t
 
 .. doxygenenum:: ze_init_driver_type_flag_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 Data Types - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -214,6 +214,126 @@ zes_device_soc_uid_ext_version_t
 
 .. doxygenenum:: zes_device_soc_uid_ext_version_t
     :project: LevelZero
+
+
+.. _zes-device-page-offline-ext-version-t:
+
+zes_device_page_offline_ext_version_t
+-------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZES_extension_device_page_offline`
+
+.. doxygenenum:: zes_device_page_offline_ext_version_t
+    :project: LevelZero
+
+
+.. _zes-device-page-status-ext-t:
+
+zes_device_page_status_ext_t
+----------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`zes-device-page-info-ext-t`
+
+.. doxygenenum:: zes_device_page_status_ext_t
+    :project: LevelZero
+
+
+.. _zes-device-page-offline-cause-ext-t:
+
+zes_device_page_offline_cause_ext_t
+-----------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`zes-device-page-info-ext-t`
+
+.. doxygenenum:: zes_device_page_offline_cause_ext_t
+    :project: LevelZero
+
+
+.. _zes-device-ras-cper-on-query-ext-version-t:
+
+zes_device_ras_cper_on_query_ext_version_t
+------------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZES_extension_device_ras_cper_on_query`
+
+.. doxygenenum:: zes_device_ras_cper_on_query_ext_version_t
+    :project: LevelZero
+
+
+.. _zes-mem-critical-temp-ext-version-t:
+
+zes_mem_critical_temp_ext_version_t
+-----------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZES_extension_mem_critical_temp`
+
+.. doxygenenum:: zes_mem_critical_temp_ext_version_t
+    :project: LevelZero
+
+
+.. _zes-mem-host-visible-state-ext-version-t:
+
+zes_mem_host_visible_state_ext_version_t
+----------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZES_extension_mem_host_visible_state`
+
+.. doxygenenum:: zes_mem_host_visible_state_ext_version_t
+    :project: LevelZero
+
+
+.. _zes-pci-config-ext-version-t:
+
+zes_pci_config_ext_version_t
+----------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZES_extension_pci_config`
+
+.. doxygenenum:: zes_pci_config_ext_version_t
+    :project: LevelZero
+
 
 
  

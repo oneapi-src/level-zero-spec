@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Device - Extensions &#8212; Level Zero Specification v1.21.26</title>
+    <title>Device - Extensions &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Extensions" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -500,6 +500,22 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427zesDeviceSetHealthStatusExt19zes_device_handle_t30zes_device_health_status_ext_t"><code class="docutils literal notranslate"><span class="pre">zesDeviceSetHealthStatusExt()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesdevicegetpowereventreasonext">zesDeviceGetPowerEventReasonExt</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv431zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t"><code class="docutils literal notranslate"><span class="pre">zesDeviceGetPowerEventReasonExt()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesdevicegetmemorypageofflinestateext">zesDeviceGetMemoryPageOfflineStateExt</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv437zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t"><code class="docutils literal notranslate"><span class="pre">zesDeviceGetMemoryPageOfflineStateExt()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesdevicerasgetcperonqueryext">zesDeviceRasGetCperOnQueryExt</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv429zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t"><code class="docutils literal notranslate"><span class="pre">zesDeviceRasGetCperOnQueryExt()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesdevicerassetcperonqueryext">zesDeviceRasSetCperOnQueryExt</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv429zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t"><code class="docutils literal notranslate"><span class="pre">zesDeviceRasSetCperOnQueryExt()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#device-extension-enums">Device - Extension Enums</a><ul class="nav section-nav flex-column">
@@ -512,7 +528,21 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N27zes_device_state_ext_flag_t40ZES_DEVICE_STATE_EXT_FLAG_FLASH_OVERRIDEE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_FLASH_OVERRIDE</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N27zes_device_state_ext_flag_t34ZES_DEVICE_STATE_EXT_FLAG_GPU_LOSTE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_GPU_LOST</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N27zes_device_state_ext_flag_t43ZES_DEVICE_STATE_EXT_FLAG_DRIVER_NOT_LOADEDE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_DRIVER_NOT_LOADED</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N27zes_device_state_ext_flag_t38ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-power-event-reason-ext-flags-t">zes_device_power_event_reason_ext_flags_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv441zes_device_power_event_reason_ext_flags_t"><code class="docutils literal notranslate"><span class="pre">zes_device_power_event_reason_ext_flags_t</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv440zes_device_power_event_reason_ext_flag_t"><code class="docutils literal notranslate"><span class="pre">zes_device_power_event_reason_ext_flag_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOAD</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIP</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUEST</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESET</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERROR</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -588,6 +618,15 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-power-event-reason-ext-t">zes_device_power_event_reason_ext_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv435zes_device_power_event_reason_ext_t"><code class="docutils literal notranslate"><span class="pre">zes_device_power_event_reason_ext_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_power_event_reason_ext_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_power_event_reason_ext_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_power_event_reason_ext_t7reasonsE"><code class="docutils literal notranslate"><span class="pre">reasons</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-oem-serial-id-ext-properties-t">zes_oem_serial_id_ext_properties_t</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv434zes_oem_serial_id_ext_properties_t"><code class="docutils literal notranslate"><span class="pre">zes_oem_serial_id_ext_properties_t</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N34zes_oem_serial_id_ext_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
@@ -621,6 +660,40 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-page-info-ext-t">zes_device_page_info_ext_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426zes_device_page_info_ext_t"><code class="docutils literal notranslate"><span class="pre">zes_device_page_info_ext_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t11pageAddressE"><code class="docutils literal notranslate"><span class="pre">pageAddress</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t8pageSizeE"><code class="docutils literal notranslate"><span class="pre">pageSize</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t10pageStatusE"><code class="docutils literal notranslate"><span class="pre">pageStatus</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_device_page_info_ext_t16pageOfflineCauseE"><code class="docutils literal notranslate"><span class="pre">pageOfflineCause</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-page-offline-ext-properties-t">zes_device_page_offline_ext_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv440zes_device_page_offline_ext_properties_t"><code class="docutils literal notranslate"><span class="pre">zes_device_page_offline_ext_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_page_offline_ext_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_page_offline_ext_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE"><code class="docutils literal notranslate"><span class="pre">maxLimitOfflinePages</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-pci-config-ext-state-t">zes_pci_config_ext_state_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426zes_pci_config_ext_state_t"><code class="docutils literal notranslate"><span class="pre">zes_pci_config_ext_state_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t21dsCommandParityErrorsE"><code class="docutils literal notranslate"><span class="pre">dsCommandParityErrors</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t18dsDataParityErrorsE"><code class="docutils literal notranslate"><span class="pre">dsDataParityErrors</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t21usCommandParityErrorsE"><code class="docutils literal notranslate"><span class="pre">usCommandParityErrors</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t18usDataParityErrorsE"><code class="docutils literal notranslate"><span class="pre">usDataParityErrors</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N26zes_pci_config_ext_state_t16linkPresentStateE"><code class="docutils literal notranslate"><span class="pre">linkPresentState</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -636,7 +709,7 @@
                   
   <section id="device-extensions">
 <h1>Device - Extensions<a class="headerlink" href="#device-extensions" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="device-extension-functions">
 <h2>Device - Extension Functions<a class="headerlink" href="#device-extension-functions" title="Link to this heading">#</a></h2>
 <section id="zesdeviceresetext">
@@ -860,11 +933,215 @@
 </dd></dl>
 
 </section>
+<section id="zesdevicegetpowereventreasonext">
+<span id="id5"></span><h3>zesDeviceGetPowerEventReasonExt<a class="headerlink" href="#zesdevicegetpowereventreasonext" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv431zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t">
+<span id="_CPPv331zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t"></span><span id="_CPPv231zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t"></span><span id="zesDeviceGetPowerEventReasonExt__zes_device_handle_t.zes_device_power_event_reason_ext_tP"></span><span class="target" id="zes__api_8h_1ac338d7f538b1368d00e646af2e6dd305"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesDeviceGetPowerEventReasonExt</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../apis/device.html#zes-device-handle-t" title="zes_device_handle_t"><span class="n"><span class="pre">zes_device_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hDevice</span></span>, <a class="reference internal" href="#zes-device-power-event-reason-ext-t" title="zes_device_power_event_reason_ext_t"><span class="n"><span class="pre">zes_device_power_event_reason_ext_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pReason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get the reason(s) for the device’s pending power event. </p>
+<p><ul class="simple">
+<li><p>If no power event is pending, or the platform cannot attribute a cause, then <a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a> is returned with <code class="docutils literal notranslate"><span class="pre">pReason-&gt;reasons</span></code> set to 0.</p></li>
+<li><p>The application may call this function from simultaneous threads.</p></li>
+<li><p>The implementation of this function should be lock-free.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hDevice</strong> – [in] Sysman handle of the device. </p></li>
+<li><p><strong>pReason</strong> – [in,out] Will contain the reason(s) for the pending power event. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hDevice</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pReason</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a><ul>
+<li><p>The platform does not support reporting the reason for a power event.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a><ul>
+<li><p>User does not have permissions to query the reason for a power event. </p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="zesdevicegetmemorypageofflinestateext">
+<span id="id6"></span><h3>zesDeviceGetMemoryPageOfflineStateExt<a class="headerlink" href="#zesdevicegetmemorypageofflinestateext" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv437zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t">
+<span id="_CPPv337zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t"></span><span id="_CPPv237zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t"></span><span id="zesDeviceGetMemoryPageOfflineStateExt__zes_device_handle_t.uint64_tP.zes_device_page_info_ext_tP"></span><span class="target" id="zes__api_8h_1a6e17517bc16336db4a377e74dcb48af4"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesDeviceGetMemoryPageOfflineStateExt</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../apis/device.html#zes-device-handle-t" title="zes_device_handle_t"><span class="n"><span class="pre">zes_device_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hDevice</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pCount</span></span>, <a class="reference internal" href="#zes-device-page-info-ext-t" title="zes_device_page_info_ext_t"><span class="n"><span class="pre">zes_device_page_info_ext_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pPageInfo</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv437zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get memory page offline state. </p>
+<p><ul class="simple">
+<li><p>This function retrieves information about the memory pages that are offline or pending offline.</p></li>
+<li><p>The offline status of each page is reported in <code class="docutils literal notranslate"><span class="pre">pageStatus</span></code>, and the cause for which it was offlined in <code class="docutils literal notranslate"><span class="pre">pageOfflineCause</span></code>, of the corresponding <a class="reference internal" href="#zes-device-page-info-ext-t"><span class="std std-ref">zes_device_page_info_ext_t</span></a> element. The application filters the returned pages on those members.</p></li>
+<li><p>The order in which the pages are returned is implementation specific and is not guaranteed to be stable across calls.</p></li>
+<li><p>The application may call this function from simultaneous threads.</p></li>
+<li><p>The implementation of this function should be lock-free.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hDevice</strong> – [in] handle of the device </p></li>
+<li><p><strong>pCount</strong> – [in,out] pointer to the number of memory pages. if *pCount is zero, then the driver shall update the value with the total number of memory pages that are offline or pending offline. if *pCount is non-zero, then driver shall only retrieve that number of memory pages. if *pCount is greater than the number of memory pages that are offline or pending offline, then the driver shall update *pCount with the total number of memory pages that are offline or pending offline. </p></li>
+<li><p><strong>pPageInfo</strong> – [in,out][optional][range(0, *pCount)] array of memory page information structures. if *pCount is less than the number of memory pages that are offline or pending offline, then driver shall only retrieve that number of memory pages. Caller must initialize stype for each element in the array. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hDevice</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pCount</span></code></p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="zesdevicerasgetcperonqueryext">
+<span id="id7"></span><h3>zesDeviceRasGetCperOnQueryExt<a class="headerlink" href="#zesdevicerasgetcperonqueryext" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t">
+<span id="_CPPv329zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t"></span><span id="_CPPv229zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t"></span><span id="zesDeviceRasGetCperOnQueryExt__zes_device_handle_t.ze_bool_tP"></span><span class="target" id="zes__api_8h_1aa9b305b9a297023d8811a0b617965103"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesDeviceRasGetCperOnQueryExt</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../apis/device.html#zes-device-handle-t" title="zes_device_handle_t"><span class="n"><span class="pre">zes_device_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hDevice</span></span>, <a class="reference internal" href="../../../core/api/apis/data_types.html#ze-bool-t" title="ze_bool_t"><span class="n"><span class="pre">ze_bool_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pEnabled</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Get whether a CPER log record is generated when a RAS error counter is queried. </p>
+<p><ul class="simple">
+<li><p>The application may call this function from simultaneous threads.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hDevice</strong> – [in] Sysman handle of the device. </p></li>
+<li><p><strong>pEnabled</strong> – [out] true if a CPER log record is generated when a RAS error counter is queried. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hDevice</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pEnabled</span></code></p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="zesdevicerassetcperonqueryext">
+<span id="id8"></span><h3>zesDeviceRasSetCperOnQueryExt<a class="headerlink" href="#zesdevicerassetcperonqueryext" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv429zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t">
+<span id="_CPPv329zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t"></span><span id="_CPPv229zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t"></span><span id="zesDeviceRasSetCperOnQueryExt__zes_device_handle_t.ze_bool_t"></span><span class="target" id="zes__api_8h_1acdb8eab1bd28783592ca2eecbf7506e1"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesDeviceRasSetCperOnQueryExt</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../apis/device.html#zes-device-handle-t" title="zes_device_handle_t"><span class="n"><span class="pre">zes_device_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hDevice</span></span>, <a class="reference internal" href="../../../core/api/apis/data_types.html#ze-bool-t" title="ze_bool_t"><span class="n"><span class="pre">ze_bool_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">enable</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv429zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Enable or disable the generation of a CPER log record when a RAS error counter is queried. </p>
+<p><ul class="simple">
+<li><p>The application must not call this function from simultaneous threads with the same device handle.</p></li>
+<li><p>The value set by this function stays set after the process that set it exits, and every process using the device sees the same value.</p></li>
+<li><p>If multiple applications call this function, they will collide.</p></li>
+<li><p>While enabled, RAS error counter queries from any process will generate CPER log records.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hDevice</strong> – [in] Sysman handle of the device. </p></li>
+<li><p><strong>enable</strong> – [in] true to enable, false to disable the generation of a CPER log record when a RAS error counter is queried. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hDevice</span></code></p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 <section id="device-extension-enums">
 <h2>Device - Extension Enums<a class="headerlink" href="#device-extension-enums" title="Link to this heading">#</a></h2>
 <section id="zes-device-state-ext-flags-t">
-<span id="id5"></span><h3>zes_device_state_ext_flags_t<a class="headerlink" href="#zes-device-state-ext-flags-t" title="Link to this heading">#</a></h3>
+<span id="id9"></span><h3>zes_device_state_ext_flags_t<a class="headerlink" href="#zes-device-state-ext-flags-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.17</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -918,6 +1195,12 @@
 </dd></dl>
 
 <dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE">
+<span id="_CPPv3N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE"></span><span id="_CPPv2N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE"></span><span class="target" id="zes__api_8h_1ad807e6d38c25074dac222597edb612ffa1472d826b16aceac35cda10f91692f45"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING</span></span></span><a class="headerlink" href="#_CPPv4N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The device is about to undergo a power event (power removal, power cycle or reset). Use <a class="reference internal" href="#zesdevicegetpowereventreasonext"><span class="std std-ref">zesDeviceGetPowerEventReasonExt()</span></a> to read the reason. <em class="since-note"> (since v1.22)</em></p>
+</dd></dl>
+
+<dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N27zes_device_state_ext_flag_t38ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32E">
 <span id="_CPPv3N27zes_device_state_ext_flag_t38ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32E"></span><span id="_CPPv2N27zes_device_state_ext_flag_t38ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1ad807e6d38c25074dac222597edb612ffa17649f0b825fcbc3157ae0d299d4b3bc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N27zes_device_state_ext_flag_t38ZES_DEVICE_STATE_EXT_FLAG_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
 <dd><p>Value marking end of ZES_DEVICE_STATE_EXT_FLAG_* ENUMs. </p>
@@ -926,8 +1209,71 @@
 </dd></dl>
 
 </section>
+<section id="zes-device-power-event-reason-ext-flags-t">
+<span id="id10"></span><h3>zes_device_power_event_reason_ext_flags_t<a class="headerlink" href="#zes-device-power-event-reason-ext-flags-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Member of:</strong> <a class="reference internal" href="#zes-device-power-event-reason-ext-t"><span class="std std-ref">zes_device_power_event_reason_ext_t</span></a></div>
+</div>
+</div>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv441zes_device_power_event_reason_ext_flags_t">
+<span id="_CPPv341zes_device_power_event_reason_ext_flags_t"></span><span id="_CPPv241zes_device_power_event_reason_ext_flags_t"></span><span id="zes_device_power_event_reason_ext_flags_t"></span><span class="target" id="zes__api_8h_1a946ff5f99f6b9344d187d1461eb81ef7"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_power_event_reason_ext_flags_t</span></span></span><a class="headerlink" href="#_CPPv441zes_device_power_event_reason_ext_flags_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device power event reason flags. </p>
+<p><ul class="simple">
+<li><p>A power event is a power removal, power cycle or reset of the device.</p></li>
+<li><p>These flags describe why the device is about to undergo a power event when <a class="reference internal" href="#zes__api_8h_1ad807e6d38c25074dac222597edb612ffa1472d826b16aceac35cda10f91692f45"><span class="std std-ref">ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING</span></a> is set in flags of <a class="reference internal" href="#zes-device-ext-state-t"><span class="std std-ref">zes_device_ext_state_t</span></a></p></li>
+<li><p>More than one flag may be set if the power event has multiple concurrent reasons </p></li>
+</ul>
+</p>
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv440zes_device_power_event_reason_ext_flag_t">
+<span id="_CPPv340zes_device_power_event_reason_ext_flag_t"></span><span id="_CPPv240zes_device_power_event_reason_ext_flag_t"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496b"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_power_event_reason_ext_flag_t</span></span></span><a class="headerlink" href="#_CPPv440zes_device_power_event_reason_ext_flag_t" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496ba266545cb8aede99fb3ae34322bf628f1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOAD</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The device will be reset for a firmware download. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496ba9ccd2ddd2dcb166d7da4b26ea97b0b76"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIP</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The device will be powered down due to a thermal trip. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496bab7367c8b36f2e82415acd30c7c96e6b9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUEST</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The device will be powered down due to an out-of-band request. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496ba6f7f225050e3b6a7a4d05cbe2bdab82b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESET</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The device will be reset due to an out-of-band reset. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496ba9caf8bcc2bd4ccd504754b7e2f1bc20f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE" title="Link to this definition">#</a><br /></dt>
+<dd><p>A catastrophic error occurred and the device requires a cold reset. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E">
+<span id="_CPPv3N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E"></span><span id="_CPPv2N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1aacc887c217fac26d22ea2f1153ec496ba071b18b2a26c0df390c03b2bf1b7bd3a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="zes-device-health-status-ext-t">
-<span id="id6"></span><h3>zes_device_health_status_ext_t<a class="headerlink" href="#zes-device-health-status-ext-t" title="Link to this heading">#</a></h3>
+<span id="id11"></span><h3>zes_device_health_status_ext_t<a class="headerlink" href="#zes-device-health-status-ext-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.18</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -981,7 +1327,7 @@
 <section id="device-extension-structures">
 <h2>Device - Extension Structures<a class="headerlink" href="#device-extension-structures" title="Link to this heading">#</a></h2>
 <section id="zes-device-ext-properties-t">
-<span id="id7"></span><h3>zes_device_ext_properties_t<a class="headerlink" href="#zes-device-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id12"></span><h3>zes_device_ext_properties_t<a class="headerlink" href="#zes-device-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.7</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1029,7 +1375,7 @@
 
 </section>
 <section id="zes-device-index-ext-properties-t">
-<span id="id8"></span><h3>zes_device_index_ext_properties_t<a class="headerlink" href="#zes-device-index-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id13"></span><h3>zes_device_index_ext_properties_t<a class="headerlink" href="#zes-device-index-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.20</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1072,7 +1418,7 @@
 
 </section>
 <section id="zes-device-ecc-default-properties-ext-t">
-<span id="id9"></span><h3>zes_device_ecc_default_properties_ext_t<a class="headerlink" href="#zes-device-ecc-default-properties-ext-t" title="Link to this heading">#</a></h3>
+<span id="id14"></span><h3>zes_device_ecc_default_properties_ext_t<a class="headerlink" href="#zes-device-ecc-default-properties-ext-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.13</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1108,7 +1454,7 @@
 
 </section>
 <section id="zes-pci-link-speed-downgrade-ext-state-t">
-<span id="id10"></span><h3>zes_pci_link_speed_downgrade_ext_state_t<a class="headerlink" href="#zes-pci-link-speed-downgrade-ext-state-t" title="Link to this heading">#</a></h3>
+<span id="id15"></span><h3>zes_pci_link_speed_downgrade_ext_state_t<a class="headerlink" href="#zes-pci-link-speed-downgrade-ext-state-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.15</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1148,7 +1494,7 @@
 
 </section>
 <section id="zes-pci-link-speed-downgrade-ext-properties-t">
-<span id="id11"></span><h3>zes_pci_link_speed_downgrade_ext_properties_t<a class="headerlink" href="#zes-pci-link-speed-downgrade-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id16"></span><h3>zes_pci_link_speed_downgrade_ext_properties_t<a class="headerlink" href="#zes-pci-link-speed-downgrade-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.15</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1194,7 +1540,7 @@
 
 </section>
 <section id="zes-device-ext-state-t">
-<span id="id12"></span><h3>zes_device_ext_state_t<a class="headerlink" href="#zes-device-ext-state-t" title="Link to this heading">#</a></h3>
+<span id="id17"></span><h3>zes_device_ext_state_t<a class="headerlink" href="#zes-device-ext-state-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.17</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1207,7 +1553,7 @@
 <dd><p>Extension properties for Device State. </p>
 <p><ul class="simple">
 <li><p>This structure may be returned from <a class="reference internal" href="../apis/device.html#zesdevicegetstate"><span class="std std-ref">zesDeviceGetState</span></a> via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/device-2.html#zes-device-state-t"><span class="std std-ref">zes_device_state_t</span></a></p></li>
-<li><p>Provides extended device state information including wedged state, survivability mode, flash override status, GPU lost condition, and kernel driver binding status </p></li>
+<li><p>Provides extended device state information including wedged state, survivability mode, flash override status, GPU lost condition, kernel driver binding status, and pending power event condition </p></li>
 </ul>
 </p>
 <div class="breathe-sectiondef docutils container">
@@ -1234,8 +1580,48 @@
 </dd></dl>
 
 </section>
+<section id="zes-device-power-event-reason-ext-t">
+<span id="id18"></span><h3>zes_device_power_event_reason_ext_t<a class="headerlink" href="#zes-device-power-event-reason-ext-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesdevicegetpowereventreasonext"><span class="std std-ref">zesDeviceGetPowerEventReasonExt</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv435zes_device_power_event_reason_ext_t">
+<span id="_CPPv335zes_device_power_event_reason_ext_t"></span><span id="_CPPv235zes_device_power_event_reason_ext_t"></span><span id="zes_device_power_event_reason_ext_t"></span><span class="target" id="structzes__device__power__event__reason__ext__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_power_event_reason_ext_t</span></span></span><a class="headerlink" href="#_CPPv435zes_device_power_event_reason_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device power event reason. </p>
+<p><ul class="simple">
+<li><p>This structure is returned from <a class="reference internal" href="#zesdevicegetpowereventreasonext"><span class="std std-ref">zesDeviceGetPowerEventReasonExt()</span></a></p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_power_event_reason_ext_t5stypeE">
+<span id="_CPPv3N35zes_device_power_event_reason_ext_t5stypeE"></span><span id="_CPPv2N35zes_device_power_event_reason_ext_t5stypeE"></span><span id="zes_device_power_event_reason_ext_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__device__power__event__reason__ext__t_1a26cbb31107de5a18dee13a1118028c6b"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_power_event_reason_ext_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_power_event_reason_ext_t5pNextE">
+<span id="_CPPv3N35zes_device_power_event_reason_ext_t5pNextE"></span><span id="_CPPv2N35zes_device_power_event_reason_ext_t5pNextE"></span><span id="zes_device_power_event_reason_ext_t::pNext__voidCP"></span><span class="target" id="structzes__device__power__event__reason__ext__t_1a94f6b859ab9f95ccea05fde8c990d0c3"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_power_event_reason_ext_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_power_event_reason_ext_t7reasonsE">
+<span id="_CPPv3N35zes_device_power_event_reason_ext_t7reasonsE"></span><span id="_CPPv2N35zes_device_power_event_reason_ext_t7reasonsE"></span><span id="zes_device_power_event_reason_ext_t::reasons__zes_device_power_event_reason_ext_flags_t"></span><span class="target" id="structzes__device__power__event__reason__ext__t_1a31b8401530fc86fc0ec6a6a2fa2d855b"></span><a class="reference internal" href="#zes-device-power-event-reason-ext-flags-t" title="zes_device_power_event_reason_ext_flags_t"><span class="n"><span class="pre">zes_device_power_event_reason_ext_flags_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reasons</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_power_event_reason_ext_t7reasonsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Reasons for the pending power event. Returns 0 (if no power event is pending or the reason cannot be determined) or a combination of <a class="reference internal" href="#zes-device-power-event-reason-ext-flags-t"><span class="std std-ref">zes_device_power_event_reason_ext_flags_t</span></a></p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
 <section id="zes-oem-serial-id-ext-properties-t">
-<span id="id13"></span><h3>zes_oem_serial_id_ext_properties_t<a class="headerlink" href="#zes-oem-serial-id-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id19"></span><h3>zes_oem_serial_id_ext_properties_t<a class="headerlink" href="#zes-oem-serial-id-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.17</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1282,7 +1668,7 @@
 
 </section>
 <section id="zes-device-gpu-topology-ext-properties-t">
-<span id="id14"></span><h3>zes_device_gpu_topology_ext_properties_t<a class="headerlink" href="#zes-device-gpu-topology-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id20"></span><h3>zes_device_gpu_topology_ext_properties_t<a class="headerlink" href="#zes-device-gpu-topology-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.20</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1353,7 +1739,7 @@
 
 </section>
 <section id="zes-device-soc-uid-ext-properties-t">
-<span id="id15"></span><h3>zes_device_soc_uid_ext_properties_t<a class="headerlink" href="#zes-device-soc-uid-ext-properties-t" title="Link to this heading">#</a></h3>
+<span id="id21"></span><h3>zes_device_soc_uid_ext_properties_t<a class="headerlink" href="#zes-device-soc-uid-ext-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.21</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1388,6 +1774,170 @@
 <dt class="sig sig-object cpp" id="_CPPv4N35zes_device_soc_uid_ext_properties_t6socUidE">
 <span id="_CPPv3N35zes_device_soc_uid_ext_properties_t6socUidE"></span><span id="_CPPv2N35zes_device_soc_uid_ext_properties_t6socUidE"></span><span id="zes_device_soc_uid_ext_properties_t::socUid__zes_uuid_t"></span><span class="target" id="structzes__device__soc__uid__ext__properties__t_1acc3f4c3770014aed2c1faf5eea99a1ed"></span><a class="reference internal" href="../apis/device-2.html#zes-uuid-t" title="zes_uuid_t"><span class="n"><span class="pre">zes_uuid_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">socUid</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_soc_uid_ext_properties_t6socUidE" title="Link to this definition">#</a><br /></dt>
 <dd><p>[out] unique identifier of the SOC, most significant byte first. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-device-page-info-ext-t">
+<span id="id22"></span><h3>zes_device_page_info_ext_t<a class="headerlink" href="#zes-device-page-info-ext-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesdevicegetmemorypageofflinestateext"><span class="std std-ref">zesDeviceGetMemoryPageOfflineStateExt</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv426zes_device_page_info_ext_t">
+<span id="_CPPv326zes_device_page_info_ext_t"></span><span id="_CPPv226zes_device_page_info_ext_t"></span><span id="zes_device_page_info_ext_t"></span><span class="target" id="structzes__device__page__info__ext__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_page_info_ext_t</span></span></span><a class="headerlink" href="#_CPPv426zes_device_page_info_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Page information structure. </p>
+<p><ul class="simple">
+<li><p>An array of these structures is returned by <a class="reference internal" href="#zesdevicegetmemorypageofflinestateext"><span class="std std-ref">zesDeviceGetMemoryPageOfflineStateExt</span></a>, one element per memory page. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t5stypeE">
+<span id="_CPPv3N26zes_device_page_info_ext_t5stypeE"></span><span id="_CPPv2N26zes_device_page_info_ext_t5stypeE"></span><span id="zes_device_page_info_ext_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__device__page__info__ext__t_1ad96934f0778f6e94afb9df6af3774bdf"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t5pNextE">
+<span id="_CPPv3N26zes_device_page_info_ext_t5pNextE"></span><span id="_CPPv2N26zes_device_page_info_ext_t5pNextE"></span><span id="zes_device_page_info_ext_t::pNext__voidP"></span><span class="target" id="structzes__device__page__info__ext__t_1a277e1031792f9301eacb22c451afef5d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t11pageAddressE">
+<span id="_CPPv3N26zes_device_page_info_ext_t11pageAddressE"></span><span id="_CPPv2N26zes_device_page_info_ext_t11pageAddressE"></span><span id="zes_device_page_info_ext_t::pageAddress__uint64_t"></span><span class="target" id="structzes__device__page__info__ext__t_1aa9a3c9cfb1147f8d19412a456b74888b"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pageAddress</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t11pageAddressE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Address of the memory page </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t8pageSizeE">
+<span id="_CPPv3N26zes_device_page_info_ext_t8pageSizeE"></span><span id="_CPPv2N26zes_device_page_info_ext_t8pageSizeE"></span><span id="zes_device_page_info_ext_t::pageSize__uint64_t"></span><span class="target" id="structzes__device__page__info__ext__t_1a4a8dccf5029afa8f499ffaba1b4bc6a4"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pageSize</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t8pageSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Size of the page in bytes </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t10pageStatusE">
+<span id="_CPPv3N26zes_device_page_info_ext_t10pageStatusE"></span><span id="_CPPv2N26zes_device_page_info_ext_t10pageStatusE"></span><span id="zes_device_page_info_ext_t::pageStatus__zes_device_page_status_ext_t"></span><span class="target" id="structzes__device__page__info__ext__t_1a6539e7a5039bb08f806f9a15a08bc3e6"></span><a class="reference internal" href="data_types.html#zes-device-page-status-ext-t" title="zes_device_page_status_ext_t"><span class="n"><span class="pre">zes_device_page_status_ext_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pageStatus</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t10pageStatusE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Offline status of the memory page. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_device_page_info_ext_t16pageOfflineCauseE">
+<span id="_CPPv3N26zes_device_page_info_ext_t16pageOfflineCauseE"></span><span id="_CPPv2N26zes_device_page_info_ext_t16pageOfflineCauseE"></span><span id="zes_device_page_info_ext_t::pageOfflineCause__zes_device_page_offline_cause_ext_t"></span><span class="target" id="structzes__device__page__info__ext__t_1abf1ef194468bb212b1d80254223c691d"></span><a class="reference internal" href="data_types.html#zes-device-page-offline-cause-ext-t" title="zes_device_page_offline_cause_ext_t"><span class="n"><span class="pre">zes_device_page_offline_cause_ext_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pageOfflineCause</span></span></span><a class="headerlink" href="#_CPPv4N26zes_device_page_info_ext_t16pageOfflineCauseE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Cause for which the memory page was offlined. <a class="reference internal" href="data_types.html#zes__api_8h_1a151eb23677c382d969640938784900a2a06add0513bbb8d94e45784e1d42bd04d"><span class="std std-ref">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWN</span></a> indicates that the cause could not be determined. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-device-page-offline-ext-properties-t">
+<span id="id23"></span><h3>zes_device_page_offline_ext_properties_t<a class="headerlink" href="#zes-device-page-offline-ext-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/device-2.html#zes-device-properties-t"><span class="std std-ref">zes_device_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv440zes_device_page_offline_ext_properties_t">
+<span id="_CPPv340zes_device_page_offline_ext_properties_t"></span><span id="_CPPv240zes_device_page_offline_ext_properties_t"></span><span id="zes_device_page_offline_ext_properties_t"></span><span class="target" id="structzes__device__page__offline__ext__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_page_offline_ext_properties_t</span></span></span><a class="headerlink" href="#_CPPv440zes_device_page_offline_ext_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Page Offline Properties structure. </p>
+<p><ul class="simple">
+<li><p>This structure can be passed as an extension structure to <a class="reference internal" href="../apis/device.html#zesdevicegetproperties"><span class="std std-ref">zesDeviceGetProperties</span></a> via pNext member</p></li>
+<li><p>Returns properties related to memory page offline feature </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_page_offline_ext_properties_t5stypeE">
+<span id="_CPPv3N40zes_device_page_offline_ext_properties_t5stypeE"></span><span id="_CPPv2N40zes_device_page_offline_ext_properties_t5stypeE"></span><span id="zes_device_page_offline_ext_properties_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__device__page__offline__ext__properties__t_1a8620b3aadefae455a588d9477a419dc8"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_page_offline_ext_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_page_offline_ext_properties_t5pNextE">
+<span id="_CPPv3N40zes_device_page_offline_ext_properties_t5pNextE"></span><span id="_CPPv2N40zes_device_page_offline_ext_properties_t5pNextE"></span><span id="zes_device_page_offline_ext_properties_t::pNext__voidP"></span><span class="target" id="structzes__device__page__offline__ext__properties__t_1a05f9094e08aebebaef6a7c1929d9e9ed"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_page_offline_ext_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE">
+<span id="_CPPv3N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE"></span><span id="_CPPv2N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE"></span><span id="zes_device_page_offline_ext_properties_t::maxLimitOfflinePages__uint64_t"></span><span class="target" id="structzes__device__page__offline__ext__properties__t_1aee1f49559b3b1ec5307e89e60efb7b6c"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maxLimitOfflinePages</span></span></span><a class="headerlink" href="#_CPPv4N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Maximum number of pages that can be offlined. Returns 0 if page offline is not supported. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-pci-config-ext-state-t">
+<span id="id24"></span><h3>zes_pci_config_ext_state_t<a class="headerlink" href="#zes-pci-config-ext-state-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/device-2.html#zes-pci-state-t"><span class="std std-ref">zes_pci_state_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv426zes_pci_config_ext_state_t">
+<span id="_CPPv326zes_pci_config_ext_state_t"></span><span id="_CPPv226zes_pci_config_ext_state_t"></span><span id="zes_pci_config_ext_state_t"></span><span class="target" id="structzes__pci__config__ext__state__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_pci_config_ext_state_t</span></span></span><a class="headerlink" href="#_CPPv426zes_pci_config_ext_state_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>PCI Express parity error counters and link training state of the device. </p>
+<p><ul class="simple">
+<li><p>This structure may be passed to <a class="reference internal" href="../apis/device.html#zesdevicepcigetstate"><span class="std std-ref">zesDevicePciGetState</span></a> via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/device-2.html#zes-pci-state-t"><span class="std std-ref">zes_pci_state_t</span></a>.</p></li>
+<li><p>If the driver does not report ZES_PCI_CONFIG_EXT_NAME, the structure is not modified. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t5stypeE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t5stypeE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t5stypeE"></span><span id="zes_pci_config_ext_state_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1ab633464aeaf50f589865bfc0c7a653b1"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t5pNextE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t5pNextE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t5pNextE"></span><span id="zes_pci_config_ext_state_t::pNext__voidCP"></span><span class="target" id="structzes__pci__config__ext__state__t_1aaeda3b4b7d4d7d654d50e1e1e8184a00"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t21dsCommandParityErrorsE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t21dsCommandParityErrorsE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t21dsCommandParityErrorsE"></span><span id="zes_pci_config_ext_state_t::dsCommandParityErrors__uint32_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1a74ac3ebeb970d5afd38e9679a845b4c4"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dsCommandParityErrors</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t21dsCommandParityErrorsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] The number of command parity errors detected in the downstream direction. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t18dsDataParityErrorsE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t18dsDataParityErrorsE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t18dsDataParityErrorsE"></span><span id="zes_pci_config_ext_state_t::dsDataParityErrors__uint32_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1a71446de61b10c8b4923ac02ea21cf119"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dsDataParityErrors</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t18dsDataParityErrorsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] The number of data parity errors detected in the downstream direction. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t21usCommandParityErrorsE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t21usCommandParityErrorsE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t21usCommandParityErrorsE"></span><span id="zes_pci_config_ext_state_t::usCommandParityErrors__uint32_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1ae3c2a9dccd4b067b08773e614d14ef41"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usCommandParityErrors</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t21usCommandParityErrorsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] The number of command parity errors detected in the upstream direction. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t18usDataParityErrorsE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t18usDataParityErrorsE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t18usDataParityErrorsE"></span><span id="zes_pci_config_ext_state_t::usDataParityErrors__uint32_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1a3a211b534aec4195202d5513d09d7772"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">usDataParityErrors</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t18usDataParityErrorsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] The number of data parity errors detected in the upstream direction. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N26zes_pci_config_ext_state_t16linkPresentStateE">
+<span id="_CPPv3N26zes_pci_config_ext_state_t16linkPresentStateE"></span><span id="_CPPv2N26zes_pci_config_ext_state_t16linkPresentStateE"></span><span id="zes_pci_config_ext_state_t::linkPresentState__uint32_t"></span><span class="target" id="structzes__pci__config__ext__state__t_1abbb513b0437478818ee0f112d9310c43"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">linkPresentState</span></span></span><a class="headerlink" href="#_CPPv4N26zes_pci_config_ext_state_t16linkPresentStateE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] The current LTSSM (Link Training and Status State Machine) state of the link. </p>
 </dd></dl>
 
 </div>
@@ -1442,7 +1992,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">4</span></summary><div class="ctoc-prefix">zesDevice</div><ul class="ctoc-list"><li><a href="device.html#zesdeviceresetext">&hellip;ResetExt</a></li><li><a href="device.html#zesdevicepcilinkspeedupdateext">&hellip;PciLinkSpeedUpdateExt</a></li><li><a href="device.html#zesdevicegethealthstatusext">&hellip;GetHealthStatusExt</a></li><li><a href="device.html#zesdevicesethealthstatusext">&hellip;SetHealthStatusExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">2</span></summary><ul class="ctoc-list"><li><a href="device.html#zes-device-state-ext-flags-t">zes_device_state_ext_flags_t</a></li><li><a href="device.html#zes-device-health-status-ext-t">zes_device_health_status_ext_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">9</span></summary><ul class="ctoc-list"><li><a href="device.html#zes-device-ext-properties-t">zes_device_ext_properties_t</a></li><li><a href="device.html#zes-device-index-ext-properties-t">zes_device_index_ext_properties_t</a></li><li><a href="device.html#zes-device-ecc-default-properties-ext-t">zes_device_ecc_default_properties_ext_t</a></li><li><a href="device.html#zes-pci-link-speed-downgrade-ext-state-t">zes_pci_link_speed_downgrade_ext_state_t</a></li><li><a href="device.html#zes-pci-link-speed-downgrade-ext-properties-t">zes_pci_link_speed_downgrade_ext_properties_t</a></li><li><a href="device.html#zes-device-ext-state-t">zes_device_ext_state_t</a></li><li><a href="device.html#zes-oem-serial-id-ext-properties-t">zes_oem_serial_id_ext_properties_t</a></li><li><a href="device.html#zes-device-gpu-topology-ext-properties-t">zes_device_gpu_topology_ext_properties_t</a></li><li><a href="device.html#zes-device-soc-uid-ext-properties-t">zes_device_soc_uid_ext_properties_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">8</span></summary><div class="ctoc-prefix">zesDevice</div><ul class="ctoc-list"><li><a href="device.html#zesdeviceresetext">&hellip;ResetExt</a></li><li><a href="device.html#zesdevicepcilinkspeedupdateext">&hellip;PciLinkSpeedUpdateExt</a></li><li><a href="device.html#zesdevicegethealthstatusext">&hellip;GetHealthStatusExt</a></li><li><a href="device.html#zesdevicesethealthstatusext">&hellip;SetHealthStatusExt</a></li><li><a href="device.html#zesdevicegetpowereventreasonext">&hellip;GetPowerEventReasonExt</a></li><li><a href="device.html#zesdevicegetmemorypageofflinestateext">&hellip;GetMemoryPageOfflineStateExt</a></li><li><a href="device.html#zesdevicerasgetcperonqueryext">&hellip;RasGetCperOnQueryExt</a></li><li><a href="device.html#zesdevicerassetcperonqueryext">&hellip;RasSetCperOnQueryExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="device.html#zes-device-state-ext-flags-t">zes_device_state_ext_flags_t</a></li><li><a href="device.html#zes-device-power-event-reason-ext-flags-t">zes_device_power_event_reason_ext_flags_t</a></li><li><a href="device.html#zes-device-health-status-ext-t">zes_device_health_status_ext_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">13</span></summary><ul class="ctoc-list"><li><a href="device.html#zes-device-ext-properties-t">zes_device_ext_properties_t</a></li><li><a href="device.html#zes-device-index-ext-properties-t">zes_device_index_ext_properties_t</a></li><li><a href="device.html#zes-device-ecc-default-properties-ext-t">zes_device_ecc_default_properties_ext_t</a></li><li><a href="device.html#zes-pci-link-speed-downgrade-ext-state-t">zes_pci_link_speed_downgrade_ext_state_t</a></li><li><a href="device.html#zes-pci-link-speed-downgrade-ext-properties-t">zes_pci_link_speed_downgrade_ext_properties_t</a></li><li><a href="device.html#zes-device-ext-state-t">zes_device_ext_state_t</a></li><li><a href="device.html#zes-device-power-event-reason-ext-t">zes_device_power_event_reason_ext_t</a></li><li><a href="device.html#zes-oem-serial-id-ext-properties-t">zes_oem_serial_id_ext_properties_t</a></li><li><a href="device.html#zes-device-gpu-topology-ext-properties-t">zes_device_gpu_topology_ext_properties_t</a></li><li><a href="device.html#zes-device-soc-uid-ext-properties-t">zes_device_soc_uid_ext_properties_t</a></li><li><a href="device.html#zes-device-page-info-ext-t">zes_device_page_info_ext_t</a></li><li><a href="device.html#zes-device-page-offline-ext-properties-t">zes_device_page_offline_ext_properties_t</a></li><li><a href="device.html#zes-pci-config-ext-state-t">zes_pci_config_ext_state_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

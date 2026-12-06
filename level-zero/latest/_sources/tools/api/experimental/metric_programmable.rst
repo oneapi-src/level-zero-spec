@@ -1,7 +1,7 @@
 ============================================================
 Metric Programmable - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Programmable - Experimental Handles
@@ -105,6 +105,7 @@ zet_metric_programmable_param_type_exp_t
 
 .. doxygenenum:: zet_metric_programmable_param_type_exp_t
     :project: LevelZero
+
 
 
  

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Level Zero Specification v1.21.26</title>
+    <title>Index &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -48,7 +48,7 @@
     <link rel="search" title="Search" href="search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -125,7 +125,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -478,6 +478,8 @@
 </li>
       <li><a href="core/api/apis/driver.html#_CPPv4N16ze_api_version_t19ZE_API_VERSION_1_21E">ze_api_version_t::ZE_API_VERSION_1_21 (C++ enumerator)</a>
 </li>
+      <li><a href="core/api/apis/driver.html#_CPPv4N16ze_api_version_t19ZE_API_VERSION_1_22E">ze_api_version_t::ZE_API_VERSION_1_22 (C++ enumerator)</a>
+</li>
       <li><a href="core/api/apis/driver.html#_CPPv4N16ze_api_version_t18ZE_API_VERSION_1_3E">ze_api_version_t::ZE_API_VERSION_1_3 (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/driver.html#_CPPv4N16ze_api_version_t18ZE_API_VERSION_1_4E">ze_api_version_t::ZE_API_VERSION_1_4 (C++ enumerator)</a>
@@ -779,6 +781,8 @@
       <li><a href="core/api/extensions/data_types.html#_CPPv4N43ze_command_queue_set_priority_ext_version_t49ZE_COMMAND_QUEUE_SET_PRIORITY_EXT_VERSION_CURRENTE">ze_command_queue_set_priority_ext_version_t::ZE_COMMAND_QUEUE_SET_PRIORITY_EXT_VERSION_CURRENT (C++ enumerator)</a>
 </li>
       <li><a href="core/api/extensions/data_types.html#_CPPv4N43ze_command_queue_set_priority_ext_version_t54ZE_COMMAND_QUEUE_SET_PRIORITY_EXT_VERSION_FORCE_UINT32E">ze_command_queue_set_priority_ext_version_t::ZE_COMMAND_QUEUE_SET_PRIORITY_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv442ze_command_visit_ext_default_op_callback_t">ze_command_visit_ext_default_op_callback_t (C++ type)</a>
 </li>
       <li><a href="core/api/extensions/data_types.html#_CPPv433ze_command_visit_ext_default_op_t">ze_command_visit_ext_default_op_t (C++ enum)</a>
 </li>
@@ -1101,6 +1105,16 @@
       <li><a href="core/api/apis/device.html#_CPPv420ze_device_fp_flags_t">ze_device_fp_flags_t (C++ type)</a>
 </li>
       <li><a href="core/api/apis/device.html#_CPPv418ze_device_handle_t">ze_device_handle_t (C++ type)</a>
+</li>
+      <li><a href="core/api/extensions/device.html#_CPPv438ze_device_igca_target_ext_properties_t">ze_device_igca_target_ext_properties_t (C++ struct)</a>
+</li>
+      <li><a href="core/api/extensions/device.html#_CPPv4N38ze_device_igca_target_ext_properties_t11featureSetsE">ze_device_igca_target_ext_properties_t::featureSets (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/device.html#_CPPv4N38ze_device_igca_target_ext_properties_t5pNextE">ze_device_igca_target_ext_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/device.html#_CPPv4N38ze_device_igca_target_ext_properties_t5stypeE">ze_device_igca_target_ext_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/device.html#_CPPv4N38ze_device_igca_target_ext_properties_t6targetE">ze_device_igca_target_ext_properties_t::target (C++ member)</a>
 </li>
       <li><a href="core/api/apis/device.html#_CPPv428ze_device_image_properties_t">ze_device_image_properties_t (C++ struct)</a>
 </li>
@@ -2280,6 +2294,8 @@
 </li>
       <li><a href="core/api/apis/command_list-2.html#_CPPv4N15ze_group_size_t10groupSizeZE">ze_group_size_t::groupSizeZ (C++ member)</a>
 </li>
+      <li><a href="core/api/apis/data_types.html#_CPPv427ze_host_function_callback_t">ze_host_function_callback_t (C++ type)</a>
+</li>
       <li><a href="core/api/apis/mem.html#_CPPv424ze_host_mem_alloc_desc_t">ze_host_mem_alloc_desc_t (C++ struct)</a>
 </li>
       <li><a href="core/api/apis/mem.html#_CPPv4N24ze_host_mem_alloc_desc_t5flagsE">ze_host_mem_alloc_desc_t::flags (C++ member)</a>
@@ -2303,6 +2319,26 @@
       <li><a href="core/api/apis/mem.html#_CPPv4N24ze_host_mem_alloc_flag_t36ZE_HOST_MEM_ALLOC_FLAG_MEM_READ_ONLYE">ze_host_mem_alloc_flag_t::ZE_HOST_MEM_ALLOC_FLAG_MEM_READ_ONLY (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/mem.html#_CPPv425ze_host_mem_alloc_flags_t">ze_host_mem_alloc_flags_t (C++ type)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv430ze_igca_feature_set_ext_flag_t">ze_igca_feature_set_ext_flag_t (C++ enum)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N30ze_igca_feature_set_ext_flag_t36ZE_IGCA_FEATURE_SET_EXT_FLAG_COMPUTEE">ze_igca_feature_set_ext_flag_t::ZE_IGCA_FEATURE_SET_EXT_FLAG_COMPUTE (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N30ze_igca_feature_set_ext_flag_t34ZE_IGCA_FEATURE_SET_EXT_FLAG_EXACTE">ze_igca_feature_set_ext_flag_t::ZE_IGCA_FEATURE_SET_EXT_FLAG_EXACT (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N30ze_igca_feature_set_ext_flag_t41ZE_IGCA_FEATURE_SET_EXT_FLAG_FORCE_UINT32E">ze_igca_feature_set_ext_flag_t::ZE_IGCA_FEATURE_SET_EXT_FLAG_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N30ze_igca_feature_set_ext_flag_t35ZE_IGCA_FEATURE_SET_EXT_FLAG_RENDERE">ze_igca_feature_set_ext_flag_t::ZE_IGCA_FEATURE_SET_EXT_FLAG_RENDER (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv431ze_igca_feature_set_ext_flags_t">ze_igca_feature_set_ext_flags_t (C++ type)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv428ze_igca_target_ext_version_t">ze_igca_target_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N28ze_igca_target_ext_version_t30ZE_IGCA_TARGET_EXT_VERSION_1_0E">ze_igca_target_ext_version_t::ZE_IGCA_TARGET_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N28ze_igca_target_ext_version_t34ZE_IGCA_TARGET_EXT_VERSION_CURRENTE">ze_igca_target_ext_version_t::ZE_IGCA_TARGET_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv4N28ze_igca_target_ext_version_t39ZE_IGCA_TARGET_EXT_VERSION_FORCE_UINT32E">ze_igca_target_ext_version_t::ZE_IGCA_TARGET_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
 </li>
       <li><a href="core/api/extensions/image.html#_CPPv436ze_image_allocation_ext_properties_t">ze_image_allocation_ext_properties_t (C++ struct)</a>
 </li>
@@ -3160,6 +3196,22 @@
 </li>
       <li><a href="core/api/apis/module_build_log.html#_CPPv428ze_module_build_log_handle_t">ze_module_build_log_handle_t (C++ type)</a>
 </li>
+      <li><a href="core/api/apis/module.html#_CPPv436ze_module_compatibility_properties_t">ze_module_compatibility_properties_t (C++ struct)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N36ze_module_compatibility_properties_t5pNextE">ze_module_compatibility_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N36ze_module_compatibility_properties_t6resultE">ze_module_compatibility_properties_t::result (C++ member)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N36ze_module_compatibility_properties_t5stypeE">ze_module_compatibility_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv432ze_module_compatibility_result_t">ze_module_compatibility_result_t (C++ enum)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE">ze_module_compatibility_result_t::ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E">ze_module_compatibility_result_t::ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="core/api/apis/module.html#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE">ze_module_compatibility_result_t::ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE (C++ enumerator)</a>
+</li>
       <li><a href="core/api/apis/module.html#_CPPv421ze_module_constants_t">ze_module_constants_t (C++ struct)</a>
 </li>
       <li><a href="core/api/apis/module.html#_CPPv4N21ze_module_constants_t12numConstantsE">ze_module_constants_t::numConstants (C++ member)</a>
@@ -3197,6 +3249,16 @@
       <li><a href="core/api/apis/module.html#_CPPv4N18ze_module_format_t21ZE_MODULE_FORMAT_PISAE">ze_module_format_t::ZE_MODULE_FORMAT_PISA (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/module.html#_CPPv418ze_module_handle_t">ze_module_handle_t (C++ type)</a>
+</li>
+      <li><a href="core/api/extensions/module.html#_CPPv438ze_module_igca_target_ext_properties_t">ze_module_igca_target_ext_properties_t (C++ struct)</a>
+</li>
+      <li><a href="core/api/extensions/module.html#_CPPv4N38ze_module_igca_target_ext_properties_t11featureSetsE">ze_module_igca_target_ext_properties_t::featureSets (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/module.html#_CPPv4N38ze_module_igca_target_ext_properties_t5pNextE">ze_module_igca_target_ext_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/module.html#_CPPv4N38ze_module_igca_target_ext_properties_t5stypeE">ze_module_igca_target_ext_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="core/api/extensions/module.html#_CPPv4N38ze_module_igca_target_ext_properties_t6targetE">ze_module_igca_target_ext_properties_t::target (C++ member)</a>
 </li>
       <li><a href="core/api/experimental/module.html#_CPPv428ze_module_program_exp_desc_t">ze_module_program_exp_desc_t (C++ struct)</a>
 </li>
@@ -4406,6 +4468,10 @@
 </li>
       <li><a href="core/api/extensions/device.html#_CPPv4N20ze_rtas_format_ext_t22ZE_RTAS_FORMAT_EXT_MAXE">ze_rtas_format_ext_t::ZE_RTAS_FORMAT_EXT_MAX (C++ enumerator)</a>
 </li>
+      <li><a href="core/api/deprecated/data_types.html#_CPPv431ze_rtas_geometry_aabbs_cb_exp_t">ze_rtas_geometry_aabbs_cb_exp_t (C++ type)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv431ze_rtas_geometry_aabbs_cb_ext_t">ze_rtas_geometry_aabbs_cb_ext_t (C++ type)</a>
+</li>
       <li><a href="core/api/deprecated/data_types.html#_CPPv438ze_rtas_geometry_aabbs_exp_cb_params_t">ze_rtas_geometry_aabbs_exp_cb_params_t (C++ struct)</a>
 </li>
       <li><a href="core/api/deprecated/data_types.html#_CPPv4N38ze_rtas_geometry_aabbs_exp_cb_params_t10pBoundsOutE">ze_rtas_geometry_aabbs_exp_cb_params_t::pBoundsOut (C++ member)</a>
@@ -4832,6 +4898,8 @@
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_EXTERNAL_MEMORY_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_DEVICE_EXTERNAL_MEMORY_PROPERTIES (C++ enumerator)</a>
 </li>
+      <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_DEVICE_IGCA_TARGET_EXT_PROPERTIES (C++ enumerator)</a>
+</li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t41ZE_STRUCTURE_TYPE_DEVICE_IMAGE_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_DEVICE_IMAGE_PROPERTIES (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t39ZE_STRUCTURE_TYPE_DEVICE_IP_VERSION_EXTE">ze_structure_type_t::ZE_STRUCTURE_TYPE_DEVICE_IP_VERSION_EXT (C++ enumerator)</a>
@@ -4908,8 +4976,6 @@
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t45ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_EXT_DESCE">ze_structure_type_t::ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_EXT_DESC (C++ enumerator)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t48ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_FD_EXT_DESCE">ze_structure_type_t::ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_FD_EXT_DESC (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t54ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_SIGNAL_PARAMS_EXTE">ze_structure_type_t::ZE_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_SIGNAL_PARAMS_EXT (C++ enumerator)</a>
@@ -4974,8 +5040,14 @@
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t55ZE_STRUCTURE_TYPE_MEMORY_SUB_ALLOCATIONS_EXP_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MEMORY_SUB_ALLOCATIONS_EXP_PROPERTIES (C++ enumerator)</a>
 </li>
+      <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t49ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES (C++ enumerator)</a>
+</li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t29ZE_STRUCTURE_TYPE_MODULE_DESCE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MODULE_DESC (C++ enumerator)</a>
 </li>
+      <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t51ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MODULE_IGCA_TARGET_EXT_PROPERTIES (C++ enumerator)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t41ZE_STRUCTURE_TYPE_MODULE_PROGRAM_EXP_DESCE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MODULE_PROGRAM_EXP_DESC (C++ enumerator)</a>
 </li>
       <li><a href="core/api/apis/data_types.html#_CPPv4N19ze_structure_type_t35ZE_STRUCTURE_TYPE_MODULE_PROPERTIESE">ze_structure_type_t::ZE_STRUCTURE_TYPE_MODULE_PROPERTIES (C++ enumerator)</a>
@@ -5610,6 +5682,8 @@
 </li>
       <li><a href="core/api/apis/module_build_log.html#_CPPv425zeModuleBuildLogGetString28ze_module_build_log_handle_tP6size_tPc">zeModuleBuildLogGetString (C++ function)</a>
 </li>
+      <li><a href="core/api/apis/module.html#_CPPv426zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t">zeModuleCheckCompatibility (C++ function)</a>
+</li>
       <li><a href="core/api/apis/module.html#_CPPv414zeModuleCreate19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP18ze_module_handle_tP28ze_module_build_log_handle_t">zeModuleCreate (C++ function)</a>
 </li>
       <li><a href="core/api/apis/module.html#_CPPv415zeModuleDestroy18ze_module_handle_t">zeModuleDestroy (C++ function)</a>
@@ -5709,6 +5783,8 @@
       <li><a href="sysman/api/apis/driver.html#_CPPv4N17zes_api_version_t20ZES_API_VERSION_1_20E">zes_api_version_t::ZES_API_VERSION_1_20 (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/driver.html#_CPPv4N17zes_api_version_t20ZES_API_VERSION_1_21E">zes_api_version_t::ZES_API_VERSION_1_21 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/driver.html#_CPPv4N17zes_api_version_t20ZES_API_VERSION_1_22E">zes_api_version_t::ZES_API_VERSION_1_22 (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/driver.html#_CPPv4N17zes_api_version_t19ZES_API_VERSION_1_3E">zes_api_version_t::ZES_API_VERSION_1_3 (C++ enumerator)</a>
 </li>
@@ -5862,6 +5938,8 @@
 </li>
       <li><a href="sysman/api/extensions/data_types.html#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E">zes_device_ext_state_version_t::ZES_DEVICE_EXT_STATE_VERSION_1_0 (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E">zes_device_ext_state_version_t::ZES_DEVICE_EXT_STATE_VERSION_1_1 (C++ enumerator)</a>
+</li>
       <li><a href="sysman/api/extensions/data_types.html#_CPPv4N30zes_device_ext_state_version_t36ZES_DEVICE_EXT_STATE_VERSION_CURRENTE">zes_device_ext_state_version_t::ZES_DEVICE_EXT_STATE_VERSION_CURRENT (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/extensions/data_types.html#_CPPv4N30zes_device_ext_state_version_t41ZES_DEVICE_EXT_STATE_VERSION_FORCE_UINT32E">zes_device_ext_state_version_t::ZES_DEVICE_EXT_STATE_VERSION_FORCE_UINT32 (C++ enumerator)</a>
@@ -5930,6 +6008,82 @@
 </li>
       <li><a href="sysman/api/extensions/data_types.html#_CPPv4N30zes_device_index_ext_version_t41ZES_DEVICE_INDEX_EXT_VERSION_FORCE_UINT32E">zes_device_index_ext_version_t::ZES_DEVICE_INDEX_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv426zes_device_page_info_ext_t">zes_device_page_info_ext_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t11pageAddressE">zes_device_page_info_ext_t::pageAddress (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t16pageOfflineCauseE">zes_device_page_info_ext_t::pageOfflineCause (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t8pageSizeE">zes_device_page_info_ext_t::pageSize (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t10pageStatusE">zes_device_page_info_ext_t::pageStatus (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t5pNextE">zes_device_page_info_ext_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_device_page_info_ext_t5stypeE">zes_device_page_info_ext_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv435zes_device_page_offline_cause_ext_t">zes_device_page_offline_cause_ext_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE">zes_device_page_offline_cause_ext_t::ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERROR (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E">zes_device_page_offline_cause_ext_t::ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE">zes_device_page_offline_cause_ext_t::ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERROR (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE">zes_device_page_offline_cause_ext_t::ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWN (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv440zes_device_page_offline_ext_properties_t">zes_device_page_offline_ext_properties_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_page_offline_ext_properties_t20maxLimitOfflinePagesE">zes_device_page_offline_ext_properties_t::maxLimitOfflinePages (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_page_offline_ext_properties_t5pNextE">zes_device_page_offline_ext_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_page_offline_ext_properties_t5stypeE">zes_device_page_offline_ext_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv437zes_device_page_offline_ext_version_t">zes_device_page_offline_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E">zes_device_page_offline_ext_version_t::ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE">zes_device_page_offline_ext_version_t::ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E">zes_device_page_offline_ext_version_t::ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv428zes_device_page_status_ext_t">zes_device_page_status_ext_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE">zes_device_page_status_ext_t::ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINE (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E">zes_device_page_status_ext_t::ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE">zes_device_page_status_ext_t::ZES_DEVICE_PAGE_STATUS_EXT_OFFLINE (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE">zes_device_page_status_ext_t::ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINE (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE">zes_device_page_status_ext_t::ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWN (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv440zes_device_power_event_reason_ext_flag_t">zes_device_power_event_reason_ext_flag_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t57ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERRORE">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_CATASTROPHIC_ERROR (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t56ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOADE">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FIRMWARE_DOWNLOAD (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32E">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_FORCE_UINT32 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t50ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUESTE">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_REQUEST (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t48ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESETE">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_OOB_RESET (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N40zes_device_power_event_reason_ext_flag_t51ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIPE">zes_device_power_event_reason_ext_flag_t::ZES_DEVICE_POWER_EVENT_REASON_EXT_FLAG_THERMAL_TRIP (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv441zes_device_power_event_reason_ext_flags_t">zes_device_power_event_reason_ext_flags_t (C++ type)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv435zes_device_power_event_reason_ext_t">zes_device_power_event_reason_ext_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N35zes_device_power_event_reason_ext_t5pNextE">zes_device_power_event_reason_ext_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N35zes_device_power_event_reason_ext_t7reasonsE">zes_device_power_event_reason_ext_t::reasons (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N35zes_device_power_event_reason_ext_t5stypeE">zes_device_power_event_reason_ext_t::stype (C++ member)</a>
+</li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv423zes_device_properties_t">zes_device_properties_t (C++ struct)</a>
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv4N23zes_device_properties_t11boardNumberE">zes_device_properties_t::boardNumber (C++ member)</a>
@@ -5966,6 +6120,14 @@
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv427zes_device_property_flags_t">zes_device_property_flags_t (C++ type)</a>
 </li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv442zes_device_ras_cper_on_query_ext_version_t">zes_device_ras_cper_on_query_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E">zes_device_ras_cper_on_query_ext_version_t::ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE">zes_device_ras_cper_on_query_ext_version_t::ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E">zes_device_ras_cper_on_query_ext_version_t::ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
+</li>
       <li><a href="sysman/api/extensions/device.html#_CPPv435zes_device_soc_uid_ext_properties_t">zes_device_soc_uid_ext_properties_t (C++ struct)</a>
 </li>
       <li><a href="sysman/api/extensions/device.html#_CPPv4N35zes_device_soc_uid_ext_properties_t5pNextE">zes_device_soc_uid_ext_properties_t::pNext (C++ member)</a>
@@ -5993,6 +6155,8 @@
       <li><a href="sysman/api/extensions/device.html#_CPPv4N27zes_device_state_ext_flag_t34ZES_DEVICE_STATE_EXT_FLAG_GPU_LOSTE">zes_device_state_ext_flag_t::ZES_DEVICE_STATE_EXT_FLAG_GPU_LOST (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/extensions/device.html#_CPPv4N27zes_device_state_ext_flag_t32ZES_DEVICE_STATE_EXT_FLAG_NORMALE">zes_device_state_ext_flag_t::ZES_DEVICE_STATE_EXT_FLAG_NORMAL (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N27zes_device_state_ext_flag_t45ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDINGE">zes_device_state_ext_flag_t::ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/extensions/device.html#_CPPv4N27zes_device_state_ext_flag_t39ZES_DEVICE_STATE_EXT_FLAG_SURVIVABILITYE">zes_device_state_ext_flag_t::ZES_DEVICE_STATE_EXT_FLAG_SURVIVABILITY (C++ enumerator)</a>
 </li>
@@ -6191,6 +6355,8 @@
       <li><a href="sysman/api/apis/driver.html#_CPPv4N21zes_event_type_flag_t33ZES_EVENT_TYPE_FLAG_DEVICE_ATTACHE">zes_event_type_flag_t::ZES_EVENT_TYPE_FLAG_DEVICE_ATTACH (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/driver.html#_CPPv4N21zes_event_type_flag_t33ZES_EVENT_TYPE_FLAG_DEVICE_DETACHE">zes_event_type_flag_t::ZES_EVENT_TYPE_FLAG_DEVICE_DETACH (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/driver.html#_CPPv4N21zes_event_type_flag_t50ZES_EVENT_TYPE_FLAG_DEVICE_POWER_EVENT_PENDING_EXTE">zes_event_type_flag_t::ZES_EVENT_TYPE_FLAG_DEVICE_POWER_EVENT_PENDING_EXT (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/driver.html#_CPPv4N21zes_event_type_flag_t41ZES_EVENT_TYPE_FLAG_DEVICE_RESET_REQUIREDE">zes_event_type_flag_t::ZES_EVENT_TYPE_FLAG_DEVICE_RESET_REQUIRED (C++ enumerator)</a>
 </li>
@@ -6734,6 +6900,30 @@
 </li>
       <li><a href="sysman/api/experimental/data_types.html#_CPPv4N44zes_mem_bandwidth_counter_bits_exp_version_t55ZES_MEM_BANDWIDTH_COUNTER_BITS_EXP_VERSION_FORCE_UINT32E">zes_mem_bandwidth_counter_bits_exp_version_t::ZES_MEM_BANDWIDTH_COUNTER_BITS_EXP_VERSION_FORCE_UINT32 (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv437zes_mem_bandwidth_sample_properties_t">zes_mem_bandwidth_sample_properties_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE">zes_mem_bandwidth_sample_properties_t::maxSampleIntervalUs (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE">zes_mem_bandwidth_sample_properties_t::minSampleIntervalUs (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N37zes_mem_bandwidth_sample_properties_t5pNextE">zes_mem_bandwidth_sample_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N37zes_mem_bandwidth_sample_properties_t10sampleSizeE">zes_mem_bandwidth_sample_properties_t::sampleSize (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N37zes_mem_bandwidth_sample_properties_t5stypeE">zes_mem_bandwidth_sample_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv433zes_mem_bandwidth_sample_result_t">zes_mem_bandwidth_sample_result_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N33zes_mem_bandwidth_sample_result_t10intervalUsE">zes_mem_bandwidth_sample_result_t::intervalUs (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N33zes_mem_bandwidth_sample_result_t5pNextE">zes_mem_bandwidth_sample_result_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N33zes_mem_bandwidth_sample_result_t13readBandwidthE">zes_mem_bandwidth_sample_result_t::readBandwidth (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N33zes_mem_bandwidth_sample_result_t5stypeE">zes_mem_bandwidth_sample_result_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv4N33zes_mem_bandwidth_sample_result_t14writeBandwidthE">zes_mem_bandwidth_sample_result_t::writeBandwidth (C++ member)</a>
+</li>
       <li><a href="sysman/api/apis/memory.html#_CPPv419zes_mem_bandwidth_t">zes_mem_bandwidth_t (C++ struct)</a>
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv4N19zes_mem_bandwidth_t12maxBandwidthE">zes_mem_bandwidth_t::maxBandwidth (C++ member)</a>
@@ -6743,6 +6933,22 @@
       <li><a href="sysman/api/apis/memory.html#_CPPv4N19zes_mem_bandwidth_t9timestampE">zes_mem_bandwidth_t::timestamp (C++ member)</a>
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv4N19zes_mem_bandwidth_t12writeCounterE">zes_mem_bandwidth_t::writeCounter (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv438zes_mem_critical_temp_ext_properties_t">zes_mem_critical_temp_ext_properties_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE">zes_mem_critical_temp_ext_properties_t::criticalTemperature (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N38zes_mem_critical_temp_ext_properties_t5pNextE">zes_mem_critical_temp_ext_properties_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N38zes_mem_critical_temp_ext_properties_t5stypeE">zes_mem_critical_temp_ext_properties_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv435zes_mem_critical_temp_ext_version_t">zes_mem_critical_temp_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E">zes_mem_critical_temp_ext_version_t::ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE">zes_mem_critical_temp_ext_version_t::ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E">zes_mem_critical_temp_ext_version_t::ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/deprecated/memory.html#_CPPv423zes_mem_ext_bandwidth_t">zes_mem_ext_bandwidth_t (C++ struct)</a>
 </li>
@@ -6764,6 +6970,24 @@
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv4N16zes_mem_health_t22ZES_MEM_HEALTH_UNKNOWNE">zes_mem_health_t::ZES_MEM_HEALTH_UNKNOWN (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv432zes_mem_host_visible_ext_state_t">zes_mem_host_visible_ext_state_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE">zes_mem_host_visible_ext_state_t::hostVisibleSize (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE">zes_mem_host_visible_ext_state_t::hostVisibleUsed (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N32zes_mem_host_visible_ext_state_t5pNextE">zes_mem_host_visible_ext_state_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/memory.html#_CPPv4N32zes_mem_host_visible_ext_state_t5stypeE">zes_mem_host_visible_ext_state_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv440zes_mem_host_visible_state_ext_version_t">zes_mem_host_visible_state_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E">zes_mem_host_visible_state_ext_version_t::ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE">zes_mem_host_visible_state_ext_version_t::ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E">zes_mem_host_visible_state_ext_version_t::ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
+</li>
       <li><a href="sysman/api/apis/memory.html#_CPPv413zes_mem_loc_t">zes_mem_loc_t (C++ enum)</a>
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv4N13zes_mem_loc_t18ZES_MEM_LOC_DEVICEE">zes_mem_loc_t::ZES_MEM_LOC_DEVICE (C++ enumerator)</a>
@@ -6772,15 +6996,15 @@
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv4N13zes_mem_loc_t18ZES_MEM_LOC_SYSTEME">zes_mem_loc_t::ZES_MEM_LOC_SYSTEM (C++ enumerator)</a>
 </li>
-      <li><a href="sysman/api/experimental/memory.html#_CPPv432zes_mem_page_offline_state_exp_t">zes_mem_page_offline_state_exp_t (C++ struct)</a>
+      <li><a href="sysman/api/deprecated/memory.html#_CPPv432zes_mem_page_offline_state_exp_t">zes_mem_page_offline_state_exp_t (C++ struct)</a>
 </li>
-      <li><a href="sysman/api/experimental/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t20maxMemoryPageOfflineE">zes_mem_page_offline_state_exp_t::maxMemoryPageOffline (C++ member)</a>
+      <li><a href="sysman/api/deprecated/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t20maxMemoryPageOfflineE">zes_mem_page_offline_state_exp_t::maxMemoryPageOffline (C++ member)</a>
 </li>
-      <li><a href="sysman/api/experimental/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t17memoryPageOfflineE">zes_mem_page_offline_state_exp_t::memoryPageOffline (C++ member)</a>
+      <li><a href="sysman/api/deprecated/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t17memoryPageOfflineE">zes_mem_page_offline_state_exp_t::memoryPageOffline (C++ member)</a>
 </li>
-      <li><a href="sysman/api/experimental/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t5pNextE">zes_mem_page_offline_state_exp_t::pNext (C++ member)</a>
+      <li><a href="sysman/api/deprecated/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t5pNextE">zes_mem_page_offline_state_exp_t::pNext (C++ member)</a>
 </li>
-      <li><a href="sysman/api/experimental/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t5stypeE">zes_mem_page_offline_state_exp_t::stype (C++ member)</a>
+      <li><a href="sysman/api/deprecated/memory.html#_CPPv4N32zes_mem_page_offline_state_exp_t5stypeE">zes_mem_page_offline_state_exp_t::stype (C++ member)</a>
 </li>
       <li><a href="sysman/api/experimental/data_types.html#_CPPv440zes_mem_page_offline_state_exp_version_t">zes_mem_page_offline_state_exp_version_t (C++ enum)</a>
 </li>
@@ -7095,6 +7319,30 @@
       <li><a href="sysman/api/apis/device-2.html#_CPPv4N18zes_pci_bar_type_t21ZES_PCI_BAR_TYPE_MMIOE">zes_pci_bar_type_t::ZES_PCI_BAR_TYPE_MMIO (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv4N18zes_pci_bar_type_t20ZES_PCI_BAR_TYPE_ROME">zes_pci_bar_type_t::ZES_PCI_BAR_TYPE_ROM (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv426zes_pci_config_ext_state_t">zes_pci_config_ext_state_t (C++ struct)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t21dsCommandParityErrorsE">zes_pci_config_ext_state_t::dsCommandParityErrors (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t18dsDataParityErrorsE">zes_pci_config_ext_state_t::dsDataParityErrors (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t16linkPresentStateE">zes_pci_config_ext_state_t::linkPresentState (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t5pNextE">zes_pci_config_ext_state_t::pNext (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t5stypeE">zes_pci_config_ext_state_t::stype (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t21usCommandParityErrorsE">zes_pci_config_ext_state_t::usCommandParityErrors (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv4N26zes_pci_config_ext_state_t18usDataParityErrorsE">zes_pci_config_ext_state_t::usDataParityErrors (C++ member)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv428zes_pci_config_ext_version_t">zes_pci_config_ext_version_t (C++ enum)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E">zes_pci_config_ext_version_t::ZES_PCI_CONFIG_EXT_VERSION_1_0 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE">zes_pci_config_ext_version_t::ZES_PCI_CONFIG_EXT_VERSION_CURRENT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/extensions/data_types.html#_CPPv4N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E">zes_pci_config_ext_version_t::ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32 (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv427zes_pci_config_properties_t">zes_pci_config_properties_t (C++ struct)</a>
 </li>
@@ -7730,6 +7978,12 @@
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_DEVICE_INDEX_EXT_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_INDEX_EXT_PROPERTIES (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXTE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_PAGE_INFO_EXT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t53ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_PAGE_OFFLINE_EXT_PROPERTIES (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXTE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT (C++ enumerator)</a>
+</li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t36ZES_STRUCTURE_TYPE_DEVICE_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_PROPERTIES (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t48ZES_STRUCTURE_TYPE_DEVICE_SOC_UID_EXT_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_DEVICE_SOC_UID_EXT_PROPERTIES (C++ enumerator)</a>
@@ -7784,6 +8038,14 @@
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t60ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_COUNTER_BITS_EXP_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_COUNTER_BITS_EXP_PROPERTIES (C++ enumerator)</a>
 </li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t50ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t46ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULTE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t51ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_CRITICAL_TEMP_EXT_PROPERTIES (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t45ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATEE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_HOST_VISIBLE_EXT_STATE (C++ enumerator)</a>
+</li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t33ZES_STRUCTURE_TYPE_MEM_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_PROPERTIES (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t28ZES_STRUCTURE_TYPE_MEM_STATEE">zes_structure_type_t::ZES_STRUCTURE_TYPE_MEM_STATE (C++ enumerator)</a>
@@ -7801,6 +8063,8 @@
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t37ZES_STRUCTURE_TYPE_PCI_BAR_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_PCI_BAR_PROPERTIES (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t41ZES_STRUCTURE_TYPE_PCI_BAR_PROPERTIES_1_2E">zes_structure_type_t::ZES_STRUCTURE_TYPE_PCI_BAR_PROPERTIES_1_2 (C++ enumerator)</a>
+</li>
+      <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t39ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATEE">zes_structure_type_t::ZES_STRUCTURE_TYPE_PCI_CONFIG_EXT_STATE (C++ enumerator)</a>
 </li>
       <li><a href="sysman/api/apis/data_types.html#_CPPv4N20zes_structure_type_t40ZES_STRUCTURE_TYPE_PCI_CONFIG_PROPERTIESE">zes_structure_type_t::ZES_STRUCTURE_TYPE_PCI_CONFIG_PROPERTIES (C++ enumerator)</a>
 </li>
@@ -8180,9 +8444,13 @@
 </li>
       <li><a href="sysman/api/extensions/device.html#_CPPv427zesDeviceGetHealthStatusExt19zes_device_handle_tP30zes_device_health_status_ext_t">zesDeviceGetHealthStatusExt (C++ function)</a>
 </li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv437zesDeviceGetMemoryPageOfflineStateExt19zes_device_handle_tP8uint64_tP26zes_device_page_info_ext_t">zesDeviceGetMemoryPageOfflineStateExt (C++ function)</a>
+</li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv429zesDeviceGetOverclockControls19zes_device_handle_t22zes_overclock_domain_tP8uint32_t">zesDeviceGetOverclockControls (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv428zesDeviceGetOverclockDomains19zes_device_handle_tP8uint32_t">zesDeviceGetOverclockDomains (C++ function)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv431zesDeviceGetPowerEventReasonExt19zes_device_handle_tP35zes_device_power_event_reason_ext_t">zesDeviceGetPowerEventReasonExt (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/device.html#_CPPv422zesDeviceGetProperties19zes_device_handle_tP23zes_device_properties_t">zesDeviceGetProperties (C++ function)</a>
 </li>
@@ -8201,6 +8469,10 @@
       <li><a href="sysman/api/extensions/device.html#_CPPv430zesDevicePciLinkSpeedUpdateExt19zes_device_handle_t9ze_bool_tP19zes_device_action_t">zesDevicePciLinkSpeedUpdateExt (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/device.html#_CPPv426zesDeviceProcessesGetState19zes_device_handle_tP8uint32_tP19zes_process_state_t">zesDeviceProcessesGetState (C++ function)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv429zesDeviceRasGetCperOnQueryExt19zes_device_handle_tP9ze_bool_t">zesDeviceRasGetCperOnQueryExt (C++ function)</a>
+</li>
+      <li><a href="sysman/api/extensions/device.html#_CPPv429zesDeviceRasSetCperOnQueryExt19zes_device_handle_t9ze_bool_t">zesDeviceRasSetCperOnQueryExt (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/device-2.html#_CPPv427zesDeviceReadOverclockState19zes_device_handle_tP20zes_overclock_mode_tP9ze_bool_tP9ze_bool_tP20zes_pending_action_tP9ze_bool_t">zesDeviceReadOverclockState (C++ function)</a>
 </li>
@@ -8357,6 +8629,10 @@
       <li><a href="sysman/api/apis/led.html#_CPPv414zesLedSetColor16zes_led_handle_tPK15zes_led_color_t">zesLedSetColor (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/led.html#_CPPv414zesLedSetState16zes_led_handle_t9ze_bool_t">zesLedSetState (C++ function)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv433zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t">zesMemoryBandwidthSampleCalculate (C++ function)</a>
+</li>
+      <li><a href="sysman/api/apis/memory.html#_CPPv427zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv">zesMemoryBandwidthSampleGet (C++ function)</a>
 </li>
       <li><a href="sysman/api/apis/memory.html#_CPPv421zesMemoryGetBandwidth16zes_mem_handle_tP19zes_mem_bandwidth_t">zesMemoryGetBandwidth (C++ function)</a>
 </li>
@@ -9371,6 +9647,8 @@
       <li><a href="core/api/apis/virtual_mem.html#_CPPv430zeVirtualMemSetAccessAttribute19ze_context_handle_tPKv6size_t28ze_memory_access_attribute_t">zeVirtualMemSetAccessAttribute (C++ function)</a>
 </li>
       <li><a href="core/api/apis/virtual_mem.html#_CPPv417zeVirtualMemUnmap19ze_context_handle_tPKv6size_t">zeVirtualMemUnmap (C++ function)</a>
+</li>
+      <li><a href="core/api/extensions/data_types.html#_CPPv432zex_mem_graph_free_callback_fn_t">zex_mem_graph_free_callback_fn_t (C++ type)</a>
 </li>
   </ul></td>
 </tr></table>

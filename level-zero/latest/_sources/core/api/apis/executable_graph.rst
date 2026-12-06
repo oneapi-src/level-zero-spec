@@ -1,7 +1,7 @@
 ============================================================
 Executable Graph
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Executable Graph Handles
@@ -25,6 +25,7 @@ ze_executable_graph_handle_t
 .. cpp:type:: ze_executable_graph_handle_t
 
     Handle of an executable graph object.
+
 
 
 

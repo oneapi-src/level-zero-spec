@@ -1,7 +1,7 @@
 ============================================================
 Tracer Exp - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Tracer Exp - Deprecated Handles
@@ -146,6 +146,7 @@ zet_core_callbacks_t
 
 .. doxygentypedef:: zet_core_callbacks_t
     :project: LevelZero
+
 
  
 Tracer Exp - Deprecated Structures

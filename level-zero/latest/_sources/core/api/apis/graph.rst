@@ -1,7 +1,7 @@
 ============================================================
 Graph
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Graph Handles
@@ -26,6 +26,7 @@ ze_graph_handle_t
 .. cpp:type:: ze_graph_handle_t
 
     Handle of driver's graph object.
+
 
 
 

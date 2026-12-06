@@ -1,7 +1,7 @@
 ============================================================
 Data Types - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -202,6 +202,31 @@ ze_power_saving_hint_exp_version_t
     :project: LevelZero
 
 
+
+Data Types - Deprecated Callbacks
+=================================
+
+
+.. _ze-rtas-geometry-aabbs-cb-exp-t:
+
+ze_rtas_geometry_aabbs_cb_exp_t
+-------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.7*
+
+.. rst-class:: api-deprecated
+
+**Deprecated** since 1.13. Use :ref:`ZE_extension_rtas <ZE_extension_rtas>` instead.
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`ze-rtas-builder-procedural-geometry-info-exp-t`
+
+.. doxygentypedef:: ze_rtas_geometry_aabbs_cb_exp_t
+    :project: LevelZero
+
  
 Data Types - Deprecated Structures
 ==================================
@@ -392,6 +417,7 @@ ze_rtas_geometry_aabbs_exp_cb_params_t
 
 .. container:: api-usage
 
+   | **Used by:** :ref:`ze-rtas-geometry-aabbs-cb-exp-t`
    | **Passed to callback in:** :ref:`ze-rtas-builder-procedural-geometry-info-exp-t`
 
 .. doxygenstruct:: ze_rtas_geometry_aabbs_exp_cb_params_t

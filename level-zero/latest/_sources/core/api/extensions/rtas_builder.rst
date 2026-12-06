@@ -1,7 +1,7 @@
 ============================================================
 RTAS Builder - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 RTAS Builder - Extension Handles
@@ -308,6 +308,7 @@ ze_rtas_builder_packed_input_data_format_ext_t
 
 .. doxygentypedef:: ze_rtas_builder_packed_input_data_format_ext_t
     :project: LevelZero
+
 
  
 RTAS Builder - Extension Structures

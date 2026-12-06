@@ -1,7 +1,7 @@
 ============================================================
 Metric Query
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Query Handles
@@ -83,6 +83,7 @@ zetMetricQueryGetData
 
 .. doxygenfunction:: zetMetricQueryGetData
     :project: LevelZero
+
 
 
 

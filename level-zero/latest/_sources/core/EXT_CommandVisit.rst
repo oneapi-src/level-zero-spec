@@ -26,7 +26,7 @@ API
 
 * Callback Functions
 
-    * ze_command_visit_ext_default_op_callback_t
+    * :ref:`ze-command-visit-ext-default-op-callback-t`
 
 * Structures
 

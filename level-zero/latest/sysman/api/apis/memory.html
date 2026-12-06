@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Memory &#8212; Level Zero Specification v1.21.26</title>
+    <title>Memory &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Firmware" href="firmware.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -503,6 +503,14 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv421zesMemoryGetBandwidth16zes_mem_handle_tP19zes_mem_bandwidth_t"><code class="docutils literal notranslate"><span class="pre">zesMemoryGetBandwidth()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesmemorybandwidthsampleget">zesMemoryBandwidthSampleGet</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv427zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv"><code class="docutils literal notranslate"><span class="pre">zesMemoryBandwidthSampleGet()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zesmemorybandwidthsamplecalculate">zesMemoryBandwidthSampleCalculate</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t"><code class="docutils literal notranslate"><span class="pre">zesMemoryBandwidthSampleCalculate()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-enums">Memory Enums</a><ul class="nav section-nav flex-column">
@@ -601,6 +609,28 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-bandwidth-sample-properties-t">zes_mem_bandwidth_sample_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv437zes_mem_bandwidth_sample_properties_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_bandwidth_sample_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t10sampleSizeE"><code class="docutils literal notranslate"><span class="pre">sampleSize</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE"><code class="docutils literal notranslate"><span class="pre">minSampleIntervalUs</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE"><code class="docutils literal notranslate"><span class="pre">maxSampleIntervalUs</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-bandwidth-sample-result-t">zes_mem_bandwidth_sample_result_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv433zes_mem_bandwidth_sample_result_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_bandwidth_sample_result_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t13readBandwidthE"><code class="docutils literal notranslate"><span class="pre">readBandwidth</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t14writeBandwidthE"><code class="docutils literal notranslate"><span class="pre">writeBandwidth</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t10intervalUsE"><code class="docutils literal notranslate"><span class="pre">intervalUs</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -616,7 +646,7 @@
                   
   <section id="memory">
 <h1>Memory<a class="headerlink" href="#memory" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="memory-handles">
 <h2>Memory Handles<a class="headerlink" href="#memory-handles" title="Link to this heading">#</a></h2>
 <section id="zes-mem-handle-t">
@@ -625,7 +655,7 @@
 <div class="api-usage docutils container">
 <div class="line-block">
 <div class="line"><strong>Obtained from:</strong> <a class="reference internal" href="device.html#zesdeviceenummemorymodules"><span class="std std-ref">zesDeviceEnumMemoryModules</span></a></div>
-<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a>, <a class="reference internal" href="#zesmemorygetstate"><span class="std std-ref">zesMemoryGetState</span></a>, <a class="reference internal" href="#zesmemorygetbandwidth"><span class="std std-ref">zesMemoryGetBandwidth</span></a></div>
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a>, <a class="reference internal" href="#zesmemorygetstate"><span class="std std-ref">zesMemoryGetState</span></a>, <a class="reference internal" href="#zesmemorygetbandwidth"><span class="std std-ref">zesMemoryGetBandwidth</span></a>, <a class="reference internal" href="#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>, <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a></div>
 <div class="line"><strong>See also:</strong> <a class="reference internal" href="../../PROG.html#memory"><span class="std std-ref">Querying Memory Modules (Programming Guide)</span></a></div>
 </div>
 </div>
@@ -789,11 +819,143 @@
 </dd></dl>
 
 </section>
+<section id="zesmemorybandwidthsampleget">
+<span id="id5"></span><h3>zesMemoryBandwidthSampleGet<a class="headerlink" href="#zesmemorybandwidthsampleget" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv">
+<span id="_CPPv327zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv"></span><span id="_CPPv227zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv"></span><span id="zesMemoryBandwidthSampleGet__zes_mem_handle_t.s.voidP"></span><span class="target" id="zes__api_8h_1a83c3ae358242fa0ed1c88cd46f9ea500"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesMemoryBandwidthSampleGet</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#zes-mem-handle-t" title="zes_mem_handle_t"><span class="n"><span class="pre">zes_mem_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hMemory</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sampleSize</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pSample</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427zesMemoryBandwidthSampleGet16zes_mem_handle_t6size_tPv" title="Link to this definition">#</a><br /></dt>
+<dd><p>Take a memory bandwidth sample of a memory module. </p>
+<p><ul class="simple">
+<li><p>The sample holds the raw bandwidth counters of the memory module and the time at which they were read. Its content is opaque to the application.</p></li>
+<li><p>Pass two samples to <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a> to get the bandwidth between them.</p></li>
+<li><p>The application may call this function from simultaneous threads.</p></li>
+<li><p>The implementation of this function should be lock-free.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hMemory</strong> – [in] Handle for the component. </p></li>
+<li><p><strong>sampleSize</strong> – [in] size in bytes of the buffer pointed to by <code class="docutils literal notranslate"><span class="pre">pSample</span></code>. </p></li>
+<li><p><strong>pSample</strong> – [in,out][range(0, sampleSize)] buffer which will contain the sample. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hMemory</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pSample</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a><ul>
+<li><p>The memory module does not support memory bandwidth samples.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a><ul>
+<li><p>The bandwidth counters could not be read.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a><ul>
+<li><p>User does not have permissions to query this telemetry.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a743b17f38be52772c5f67c4101638193"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_SIZE</span></a><ul>
+<li><p>The buffer size passed in <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> is smaller than the <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> member of <a class="reference internal" href="#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a>. </p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="zesmemorybandwidthsamplecalculate">
+<span id="id6"></span><h3>zesMemoryBandwidthSampleCalculate<a class="headerlink" href="#zesmemorybandwidthsamplecalculate" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t">
+<span id="_CPPv333zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t"></span><span id="_CPPv233zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t"></span><span id="zesMemoryBandwidthSampleCalculate__zes_mem_handle_t.s.voidCP.voidCP.zes_mem_bandwidth_sample_result_tP"></span><span class="target" id="zes__api_8h_1a9716d6530df46a3c6d1d4063a30e0f00"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="../../../core/api/apis/data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zesMemoryBandwidthSampleCalculate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#zes-mem-handle-t" title="zes_mem_handle_t"><span class="n"><span class="pre">zes_mem_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hMemory</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">sampleSize</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pSampleStart</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pSampleEnd</span></span>, <a class="reference internal" href="#zes-mem-bandwidth-sample-result-t" title="zes_mem_bandwidth_sample_result_t"><span class="n"><span class="pre">zes_mem_bandwidth_sample_result_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pBandwidth</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433zesMemoryBandwidthSampleCalculate16zes_mem_handle_t6size_tPKvPKvP33zes_mem_bandwidth_sample_result_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Compute the memory bandwidth between two memory bandwidth samples. </p>
+<p><ul class="simple">
+<li><p>Both samples must be taken with <a class="reference internal" href="#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a> from the same memory module, <code class="docutils literal notranslate"><span class="pre">pSampleStart</span></code> before <code class="docutils literal notranslate"><span class="pre">pSampleEnd</span></code>.</p></li>
+<li><p>The samples must be taken no more than <code class="docutils literal notranslate"><span class="pre">maxSampleIntervalUs</span></code> apart, and should be taken at least <code class="docutils literal notranslate"><span class="pre">minSampleIntervalUs</span></code> apart, see <a class="reference internal" href="#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a>.</p></li>
+<li><p>The application may call this function from simultaneous threads.</p></li>
+<li><p>The implementation of this function should be lock-free.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hMemory</strong> – [in] Handle for the component. </p></li>
+<li><p><strong>sampleSize</strong> – [in] size in bytes of each of the two samples. </p></li>
+<li><p><strong>pSampleStart</strong> – [in][range(0, sampleSize)] sample taken at the start of the interval. </p></li>
+<li><p><strong>pSampleEnd</strong> – [in][range(0, sampleSize)] sample taken at the end of the interval. </p></li>
+<li><p><strong>pBandwidth</strong> – [in,out] will contain the bandwidth between the samples. </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hMemory</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pSampleStart</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pSampleEnd</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pBandwidth</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a><ul>
+<li><p>The memory module does not support memory bandwidth samples.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a><ul>
+<li><p>A sample was not taken with <a class="reference internal" href="#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a> for this memory module, or <code class="docutils literal notranslate"><span class="pre">pSampleEnd</span></code> was not taken after <code class="docutils literal notranslate"><span class="pre">pSampleStart</span></code>.</p></li>
+<li><p>The samples were taken more than <code class="docutils literal notranslate"><span class="pre">maxSampleIntervalUs</span></code> apart.</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="../../../core/api/apis/data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a743b17f38be52772c5f67c4101638193"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_SIZE</span></a><ul>
+<li><p>The buffer size passed in <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> is smaller than the <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> member of <a class="reference internal" href="#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a>. </p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 <section id="memory-enums">
 <h2>Memory Enums<a class="headerlink" href="#memory-enums" title="Link to this heading">#</a></h2>
 <section id="zes-mem-type-t">
-<span id="id5"></span><h3>zes_mem_type_t<a class="headerlink" href="#zes-mem-type-t" title="Link to this heading">#</a></h3>
+<span id="id7"></span><h3>zes_mem_type_t<a class="headerlink" href="#zes-mem-type-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -983,7 +1145,7 @@
 
 </section>
 <section id="zes-mem-loc-t">
-<span id="id6"></span><h3>zes_mem_loc_t<a class="headerlink" href="#zes-mem-loc-t" title="Link to this heading">#</a></h3>
+<span id="id8"></span><h3>zes_mem_loc_t<a class="headerlink" href="#zes-mem-loc-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1017,7 +1179,7 @@
 
 </section>
 <section id="zes-mem-health-t">
-<span id="id7"></span><h3>zes_mem_health_t<a class="headerlink" href="#zes-mem-health-t" title="Link to this heading">#</a></h3>
+<span id="id9"></span><h3>zes_mem_health_t<a class="headerlink" href="#zes-mem-health-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1072,12 +1234,12 @@
 <section id="memory-structures">
 <h2>Memory Structures<a class="headerlink" href="#memory-structures" title="Link to this heading">#</a></h2>
 <section id="zes-mem-properties-t">
-<span id="id8"></span><h3>zes_mem_properties_t<a class="headerlink" href="#zes-mem-properties-t" title="Link to this heading">#</a></h3>
+<span id="id10"></span><h3>zes_mem_properties_t<a class="headerlink" href="#zes-mem-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
 <div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a></div>
-<div class="line"><strong>pNext may point to:</strong> <a class="reference internal" href="../extensions/memory.html#zes-memory-vendor-info-ext-properties-t"><span class="std std-ref">zes_memory_vendor_info_ext_properties_t</span></a>, <a class="reference internal" href="../experimental/memory.html#zes-mem-bandwidth-counter-bits-exp-properties-t"><span class="std std-ref">zes_mem_bandwidth_counter_bits_exp_properties_t</span></a></div>
+<div class="line"><strong>pNext may point to:</strong> <a class="reference internal" href="../extensions/memory.html#zes-memory-vendor-info-ext-properties-t"><span class="std std-ref">zes_memory_vendor_info_ext_properties_t</span></a>, <a class="reference internal" href="#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a>, <a class="reference internal" href="../experimental/memory.html#zes-mem-bandwidth-counter-bits-exp-properties-t"><span class="std std-ref">zes_mem_bandwidth_counter_bits_exp_properties_t</span></a>, <a class="reference internal" href="../extensions/memory.html#zes-mem-critical-temp-ext-properties-t"><span class="std std-ref">zes_mem_critical_temp_ext_properties_t</span></a></div>
 </div>
 </div>
 <dl class="cpp struct">
@@ -1145,12 +1307,12 @@
 
 </section>
 <section id="zes-mem-state-t">
-<span id="id9"></span><h3>zes_mem_state_t<a class="headerlink" href="#zes-mem-state-t" title="Link to this heading">#</a></h3>
+<span id="id11"></span><h3>zes_mem_state_t<a class="headerlink" href="#zes-mem-state-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
 <div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesmemorygetstate"><span class="std std-ref">zesMemoryGetState</span></a></div>
-<div class="line"><strong>pNext may point to:</strong> <a class="reference internal" href="../experimental/memory.html#zes-mem-page-offline-state-exp-t"><span class="std std-ref">zes_mem_page_offline_state_exp_t</span></a></div>
+<div class="line"><strong>pNext may point to:</strong> <a class="reference internal" href="../deprecated/memory.html#zes-mem-page-offline-state-exp-t"><span class="std std-ref">zes_mem_page_offline_state_exp_t</span></a>, <a class="reference internal" href="../extensions/memory.html#zes-mem-host-visible-ext-state-t"><span class="std std-ref">zes_mem_host_visible_ext_state_t</span></a></div>
 </div>
 </div>
 <dl class="cpp struct">
@@ -1198,7 +1360,7 @@
 
 </section>
 <section id="zes-mem-bandwidth-t">
-<span id="id10"></span><h3>zes_mem_bandwidth_t<a class="headerlink" href="#zes-mem-bandwidth-t" title="Link to this heading">#</a></h3>
+<span id="id12"></span><h3>zes_mem_bandwidth_t<a class="headerlink" href="#zes-mem-bandwidth-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1239,6 +1401,112 @@
 <dt class="sig sig-object cpp" id="_CPPv4N19zes_mem_bandwidth_t9timestampE">
 <span id="_CPPv3N19zes_mem_bandwidth_t9timestampE"></span><span id="_CPPv2N19zes_mem_bandwidth_t9timestampE"></span><span id="zes_mem_bandwidth_t::timestamp__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__t_1a1a4b5259179edfb4fa575f969aa34231"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">timestamp</span></span></span><a class="headerlink" href="#_CPPv4N19zes_mem_bandwidth_t9timestampE" title="Link to this definition">#</a><br /></dt>
 <dd><p>[out] The timestamp in microseconds when these measurements were sampled. This timestamp should only be used to calculate delta time between snapshots of this structure. Never take the delta of this timestamp with the timestamp from a different structure since they are not guaranteed to have the same base. The absolute value of the timestamp is only valid during within the application and may be different on the next execution. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-mem-bandwidth-sample-properties-t">
+<span id="id13"></span><h3>zes_mem_bandwidth_sample_properties_t<a class="headerlink" href="#zes-mem-bandwidth-sample-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv437zes_mem_bandwidth_sample_properties_t">
+<span id="_CPPv337zes_mem_bandwidth_sample_properties_t"></span><span id="_CPPv237zes_mem_bandwidth_sample_properties_t"></span><span id="zes_mem_bandwidth_sample_properties_t"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_bandwidth_sample_properties_t</span></span></span><a class="headerlink" href="#_CPPv437zes_mem_bandwidth_sample_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Properties of the memory bandwidth samples of a memory module. </p>
+<p><ul class="simple">
+<li><p>This structure may be returned from <a class="reference internal" href="#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a> via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a>.</p></li>
+<li><p>The application allocates the buffers which <a class="reference internal" href="#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a> fills, using <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> is 0 if the memory module does not support memory bandwidth samples. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_mem_bandwidth_sample_properties_t5stypeE">
+<span id="_CPPv3N37zes_mem_bandwidth_sample_properties_t5stypeE"></span><span id="_CPPv2N37zes_mem_bandwidth_sample_properties_t5stypeE"></span><span id="zes_mem_bandwidth_sample_properties_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t_1aafe0992243f153194300a1f03fc6f0a5"></span><a class="reference internal" href="data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_mem_bandwidth_sample_properties_t5pNextE">
+<span id="_CPPv3N37zes_mem_bandwidth_sample_properties_t5pNextE"></span><span id="_CPPv2N37zes_mem_bandwidth_sample_properties_t5pNextE"></span><span id="zes_mem_bandwidth_sample_properties_t::pNext__voidP"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t_1a86ec8a967cbd829b81c2b629106ec1ca"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_mem_bandwidth_sample_properties_t10sampleSizeE">
+<span id="_CPPv3N37zes_mem_bandwidth_sample_properties_t10sampleSizeE"></span><span id="_CPPv2N37zes_mem_bandwidth_sample_properties_t10sampleSizeE"></span><span id="zes_mem_bandwidth_sample_properties_t::sampleSize__s"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t_1af174e64289d41fb4306afa5c1e136686"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sampleSize</span></span></span><a class="headerlink" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t10sampleSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] size in bytes of the buffer that the application must allocate for each sample passed to <a class="reference internal" href="#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE">
+<span id="_CPPv3N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE"></span><span id="_CPPv2N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE"></span><span id="zes_mem_bandwidth_sample_properties_t::minSampleIntervalUs__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t_1aef5e173253e341db190f9540c5e96412"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">minSampleIntervalUs</span></span></span><a class="headerlink" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t19minSampleIntervalUsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] minimum time in microseconds between the two samples passed to <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a> for which the result is accurate. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE">
+<span id="_CPPv3N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE"></span><span id="_CPPv2N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE"></span><span id="zes_mem_bandwidth_sample_properties_t::maxSampleIntervalUs__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__sample__properties__t_1a58aa359bf205af46c552f9017a285a12"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">maxSampleIntervalUs</span></span></span><a class="headerlink" href="#_CPPv4N37zes_mem_bandwidth_sample_properties_t19maxSampleIntervalUsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] maximum time in microseconds between the two samples passed to <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a> for which the result is valid. The bandwidth counters of the device wrap around, and a longer interval can hide a wrap around and give a wrong result. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-mem-bandwidth-sample-result-t">
+<span id="id14"></span><h3>zes_mem_bandwidth_sample_result_t<a class="headerlink" href="#zes-mem-bandwidth-sample-result-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv433zes_mem_bandwidth_sample_result_t">
+<span id="_CPPv333zes_mem_bandwidth_sample_result_t"></span><span id="_CPPv233zes_mem_bandwidth_sample_result_t"></span><span id="zes_mem_bandwidth_sample_result_t"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_bandwidth_sample_result_t</span></span></span><a class="headerlink" href="#_CPPv433zes_mem_bandwidth_sample_result_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory bandwidth computed from two memory bandwidth samples. </p>
+<p><ul class="simple">
+<li><p>This structure is returned from <a class="reference internal" href="#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a>. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N33zes_mem_bandwidth_sample_result_t5stypeE">
+<span id="_CPPv3N33zes_mem_bandwidth_sample_result_t5stypeE"></span><span id="_CPPv2N33zes_mem_bandwidth_sample_result_t5stypeE"></span><span id="zes_mem_bandwidth_sample_result_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t_1acabda18c9f1da53b8ca7479314aded76"></span><a class="reference internal" href="data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N33zes_mem_bandwidth_sample_result_t5pNextE">
+<span id="_CPPv3N33zes_mem_bandwidth_sample_result_t5pNextE"></span><span id="_CPPv2N33zes_mem_bandwidth_sample_result_t5pNextE"></span><span id="zes_mem_bandwidth_sample_result_t::pNext__voidP"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t_1a59a4a1f363ea4e1e8dfa3bd11388bed1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N33zes_mem_bandwidth_sample_result_t13readBandwidthE">
+<span id="_CPPv3N33zes_mem_bandwidth_sample_result_t13readBandwidthE"></span><span id="_CPPv2N33zes_mem_bandwidth_sample_result_t13readBandwidthE"></span><span id="zes_mem_bandwidth_sample_result_t::readBandwidth__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t_1ade80af4f20ebd3d5fea6178660201dad"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">readBandwidth</span></span></span><a class="headerlink" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t13readBandwidthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] read bandwidth between the two samples, in bytes per second. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N33zes_mem_bandwidth_sample_result_t14writeBandwidthE">
+<span id="_CPPv3N33zes_mem_bandwidth_sample_result_t14writeBandwidthE"></span><span id="_CPPv2N33zes_mem_bandwidth_sample_result_t14writeBandwidthE"></span><span id="zes_mem_bandwidth_sample_result_t::writeBandwidth__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t_1a990b6fba8ed36ecf6100a0e9ca80b71a"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">writeBandwidth</span></span></span><a class="headerlink" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t14writeBandwidthE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] write bandwidth between the two samples, in bytes per second. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N33zes_mem_bandwidth_sample_result_t10intervalUsE">
+<span id="_CPPv3N33zes_mem_bandwidth_sample_result_t10intervalUsE"></span><span id="_CPPv2N33zes_mem_bandwidth_sample_result_t10intervalUsE"></span><span id="zes_mem_bandwidth_sample_result_t::intervalUs__uint64_t"></span><span class="target" id="structzes__mem__bandwidth__sample__result__t_1a7640db2194bdf459b9d13760ac1fe7a1"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">intervalUs</span></span></span><a class="headerlink" href="#_CPPv4N33zes_mem_bandwidth_sample_result_t10intervalUsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] time in microseconds between the two samples. </p>
 </dd></dl>
 
 </div>
@@ -1293,7 +1561,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Handles <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-handle-t">zes_mem_handle_t</a></li></ul></details><details class="ctoc-group" open><summary>Functions <span class="ctoc-count">3</span></summary><div class="ctoc-prefix">zesMemoryGet</div><ul class="ctoc-list"><li><a href="memory.html#zesmemorygetproperties">&hellip;Properties</a></li><li><a href="memory.html#zesmemorygetstate">&hellip;State</a></li><li><a href="memory.html#zesmemorygetbandwidth">&hellip;Bandwidth</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-type-t">zes_mem_type_t</a></li><li><a href="memory.html#zes-mem-loc-t">zes_mem_loc_t</a></li><li><a href="memory.html#zes-mem-health-t">zes_mem_health_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-properties-t">zes_mem_properties_t</a></li><li><a href="memory.html#zes-mem-state-t">zes_mem_state_t</a></li><li><a href="memory.html#zes-mem-bandwidth-t">zes_mem_bandwidth_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Handles <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-handle-t">zes_mem_handle_t</a></li></ul></details><details class="ctoc-group" open><summary>Functions <span class="ctoc-count">5</span></summary><div class="ctoc-prefix">zesMemory</div><ul class="ctoc-list"><li><a href="memory.html#zesmemorygetproperties">&hellip;GetProperties</a></li><li><a href="memory.html#zesmemorygetstate">&hellip;GetState</a></li><li><a href="memory.html#zesmemorygetbandwidth">&hellip;GetBandwidth</a></li><li><a href="memory.html#zesmemorybandwidthsampleget">&hellip;BandwidthSampleGet</a></li><li><a href="memory.html#zesmemorybandwidthsamplecalculate">&hellip;BandwidthSampleCalculate</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-type-t">zes_mem_type_t</a></li><li><a href="memory.html#zes-mem-loc-t">zes_mem_loc_t</a></li><li><a href="memory.html#zes-mem-health-t">zes_mem_health_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">5</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-mem-properties-t">zes_mem_properties_t</a></li><li><a href="memory.html#zes-mem-state-t">zes_mem_state_t</a></li><li><a href="memory.html#zes-mem-bandwidth-t">zes_mem_bandwidth_t</a></li><li><a href="memory.html#zes-mem-bandwidth-sample-properties-t">zes_mem_bandwidth_sample_properties_t</a></li><li><a href="memory.html#zes-mem-bandwidth-sample-result-t">zes_mem_bandwidth_sample_result_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

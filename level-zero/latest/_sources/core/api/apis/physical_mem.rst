@@ -1,7 +1,7 @@
 ============================================================
 Physical Mem
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Physical Mem Handles
@@ -95,6 +95,7 @@ ze_physical_mem_flags_t
 
 .. doxygenenum:: ze_physical_mem_flag_t
     :project: LevelZero
+
 
 
  

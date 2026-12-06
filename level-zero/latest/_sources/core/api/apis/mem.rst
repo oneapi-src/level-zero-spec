@@ -1,7 +1,7 @@
 ============================================================
 Mem
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -266,6 +266,7 @@ ze_ipc_mem_handle_type_flags_t
 
 .. doxygenenum:: ze_ipc_mem_handle_type_flag_t
     :project: LevelZero
+
 
 
  

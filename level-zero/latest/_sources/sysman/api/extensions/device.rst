@@ -1,7 +1,7 @@
 ============================================================
 Device - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -62,6 +62,58 @@ zesDeviceSetHealthStatusExt
     :project: LevelZero
 
 
+.. _zesDeviceGetPowerEventReasonExt:
+
+zesDeviceGetPowerEventReasonExt
+-------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. doxygenfunction:: zesDeviceGetPowerEventReasonExt
+    :project: LevelZero
+
+
+.. _zesDeviceGetMemoryPageOfflineStateExt:
+
+zesDeviceGetMemoryPageOfflineStateExt
+-------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. doxygenfunction:: zesDeviceGetMemoryPageOfflineStateExt
+    :project: LevelZero
+
+
+.. _zesDeviceRasGetCperOnQueryExt:
+
+zesDeviceRasGetCperOnQueryExt
+-----------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. doxygenfunction:: zesDeviceRasGetCperOnQueryExt
+    :project: LevelZero
+
+
+.. _zesDeviceRasSetCperOnQueryExt:
+
+zesDeviceRasSetCperOnQueryExt
+-----------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. doxygenfunction:: zesDeviceRasSetCperOnQueryExt
+    :project: LevelZero
+
+
 
 Device - Extension Enums
 ========================
@@ -87,6 +139,26 @@ zes_device_state_ext_flags_t
     :project: LevelZero
 
 
+.. _zes-device-power-event-reason-ext-flags-t:
+
+zes_device_power_event_reason_ext_flags_t
+-----------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`zes-device-power-event-reason-ext-t`
+
+.. doxygentypedef:: zes_device_power_event_reason_ext_flags_t
+    :project: LevelZero
+
+.. doxygenenum:: zes_device_power_event_reason_ext_flag_t
+    :project: LevelZero
+
+
 .. _zes-device-health-status-ext-t:
 
 zes_device_health_status_ext_t
@@ -102,6 +174,7 @@ zes_device_health_status_ext_t
 
 .. doxygenenum:: zes_device_health_status_ext_t
     :project: LevelZero
+
 
 
  
@@ -223,6 +296,25 @@ zes_device_ext_state_t
     :undoc-members:
 
 
+.. _zes-device-power-event-reason-ext-t:
+
+zes_device_power_event_reason_ext_t
+-----------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Used by:** :ref:`zesDeviceGetPowerEventReasonExt`
+
+.. doxygenstruct:: zes_device_power_event_reason_ext_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
 .. _zes-oem-serial-id-ext-properties-t:
 
 zes_oem_serial_id_ext_properties_t
@@ -275,6 +367,63 @@ zes_device_soc_uid_ext_properties_t
    | **Goes in pNext of:** :ref:`zes-device-properties-t`
 
 .. doxygenstruct:: zes_device_soc_uid_ext_properties_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _zes-device-page-info-ext-t:
+
+zes_device_page_info_ext_t
+--------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Used by:** :ref:`zesDeviceGetMemoryPageOfflineStateExt`
+
+.. doxygenstruct:: zes_device_page_info_ext_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _zes-device-page-offline-ext-properties-t:
+
+zes_device_page_offline_ext_properties_t
+----------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Goes in pNext of:** :ref:`zes-device-properties-t`
+
+.. doxygenstruct:: zes_device_page_offline_ext_properties_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _zes-pci-config-ext-state-t:
+
+zes_pci_config_ext_state_t
+--------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Goes in pNext of:** :ref:`zes-pci-state-t`
+
+.. doxygenstruct:: zes_pci_config_ext_state_t
     :project: LevelZero
     :members:
     :undoc-members:

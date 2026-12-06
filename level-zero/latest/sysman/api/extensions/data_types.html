@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Data Types - Extensions &#8212; Level Zero Specification v1.21.26</title>
+    <title>Data Types - Extensions &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Info Log Decoder Context - Extensions" href="info_log_decoder_context.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -532,6 +532,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-ext-state-version-t">zes_device_ext_state_version_t</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv430zes_device_ext_state_version_t"><code class="docutils literal notranslate"><span class="pre">zes_device_ext_state_version_t</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_1_1</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N30zes_device_ext_state_version_t36ZES_DEVICE_EXT_STATE_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_CURRENT</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N30zes_device_ext_state_version_t41ZES_DEVICE_EXT_STATE_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_FORCE_UINT32</span></code></a></li>
 </ul>
@@ -593,6 +594,72 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-page-offline-ext-version-t">zes_device_page_offline_ext_version_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv437zes_device_page_offline_ext_version_t"><code class="docutils literal notranslate"><span class="pre">zes_device_page_offline_ext_version_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-page-status-ext-t">zes_device_page_status_ext_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428zes_device_page_status_ext_t"><code class="docutils literal notranslate"><span class="pre">zes_device_page_status_ext_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWN</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_OFFLINE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-page-offline-cause-ext-t">zes_device_page_offline_cause_ext_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv435zes_device_page_offline_cause_ext_t"><code class="docutils literal notranslate"><span class="pre">zes_device_page_offline_cause_ext_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWN</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERROR</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERROR</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-device-ras-cper-on-query-ext-version-t">zes_device_ras_cper_on_query_ext_version_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv442zes_device_ras_cper_on_query_ext_version_t"><code class="docutils literal notranslate"><span class="pre">zes_device_ras_cper_on_query_ext_version_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-critical-temp-ext-version-t">zes_mem_critical_temp_ext_version_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv435zes_mem_critical_temp_ext_version_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_critical_temp_ext_version_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-host-visible-state-ext-version-t">zes_mem_host_visible_state_ext_version_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv440zes_mem_host_visible_state_ext_version_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_host_visible_state_ext_version_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-pci-config-ext-version-t">zes_pci_config_ext_version_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv428zes_pci_config_ext_version_t"><code class="docutils literal notranslate"><span class="pre">zes_pci_config_ext_version_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E"><code class="docutils literal notranslate"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_1_0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE"><code class="docutils literal notranslate"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_CURRENT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -608,7 +675,7 @@
                   
   <section id="data-types-extensions">
 <h1>Data Types - Extensions<a class="headerlink" href="#data-types-extensions" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="data-types-extension-enums">
 <h2>Data Types - Extension Enums<a class="headerlink" href="#data-types-extension-enums" title="Link to this heading">#</a></h2>
 <section id="zes-device-index-ext-version-t">
@@ -798,6 +865,12 @@
 <dt class="sig sig-object cpp" id="_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E">
 <span id="_CPPv3N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E"></span><span id="_CPPv2N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1a63d4285128d8ee6a96d754baacae415da2cea0fab26bb53573721323836eb8c76"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
 <dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E">
+<span id="_CPPv3N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E"></span><span id="_CPPv2N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E"></span><span class="target" id="zes__api_8h_1a63d4285128d8ee6a96d754baacae415da89fb6333fc557cda5b68f0743ffa1a6c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_EXT_STATE_VERSION_1_1</span></span></span><a class="headerlink" href="#_CPPv4N30zes_device_ext_state_version_t32ZES_DEVICE_EXT_STATE_VERSION_1_1E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.1 <em class="since-note"> (since v1.22)</em></p>
 </dd></dl>
 
 <dl class="cpp enumerator">
@@ -1025,6 +1098,262 @@
 </dd></dl>
 
 </section>
+<section id="zes-device-page-offline-ext-version-t">
+<span id="id13"></span><h3>zes_device_page_offline_ext_version_t<a class="headerlink" href="#zes-device-page-offline-ext-version-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Extension:</strong> <a class="reference internal" href="../../EXT_DeviceMemoryPageOffline.html#zes-extension-device-page-offline"><span class="std std-ref">Device Memory Page Offline Extension</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv437zes_device_page_offline_ext_version_t">
+<span id="_CPPv337zes_device_page_offline_ext_version_t"></span><span id="_CPPv237zes_device_page_offline_ext_version_t"></span><span class="target" id="zes__api_8h_1a4ce4b2a801d717c3f474c1d27438eb1c"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_page_offline_ext_version_t</span></span></span><a class="headerlink" href="#_CPPv437zes_device_page_offline_ext_version_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device Memory Page Offline Extension Version(s) </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E">
+<span id="_CPPv3N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E"></span><span id="_CPPv2N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1a4ce4b2a801d717c3f474c1d27438eb1ca442676e927ff473c53cfc1ca04d12bea"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N37zes_device_page_offline_ext_version_t39ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE">
+<span id="_CPPv3N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE"></span><span id="_CPPv2N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE"></span><span class="target" id="zes__api_8h_1a4ce4b2a801d717c3f474c1d27438eb1ca33edb9d51cab448b3e044a6dd2d113d8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENT</span></span></span><a class="headerlink" href="#_CPPv4N37zes_device_page_offline_ext_version_t43ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_CURRENTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>latest known version </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E">
+<span id="_CPPv3N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E"></span><span id="_CPPv2N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1a4ce4b2a801d717c3f474c1d27438eb1cab080da98b7165d35f065772f9833e58c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N37zes_device_page_offline_ext_version_t48ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_DEVICE_PAGE_OFFLINE_EXT_VERSION_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-device-page-status-ext-t">
+<span id="id14"></span><h3>zes_device_page_status_ext_t<a class="headerlink" href="#zes-device-page-status-ext-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Member of:</strong> <a class="reference internal" href="device.html#zes-device-page-info-ext-t"><span class="std std-ref">zes_device_page_info_ext_t</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv428zes_device_page_status_ext_t">
+<span id="_CPPv328zes_device_page_status_ext_t"></span><span id="_CPPv228zes_device_page_status_ext_t"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_page_status_ext_t</span></span></span><a class="headerlink" href="#_CPPv428zes_device_page_status_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Page status. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE">
+<span id="_CPPv3N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE"></span><span id="_CPPv2N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0a8e436330757879513a8e52e430e5bc43"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWN</span></span></span><a class="headerlink" href="#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_UNKNOWNE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory page status is unknown. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE">
+<span id="_CPPv3N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE"></span><span id="_CPPv2N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0a9937dfead985ee8164ba442549d6d3af"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_OFFLINE</span></span></span><a class="headerlink" href="#_CPPv4N28zes_device_page_status_ext_t34ZES_DEVICE_PAGE_STATUS_EXT_OFFLINEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory page is offline. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE">
+<span id="_CPPv3N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE"></span><span id="_CPPv2N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0aa86a89be4369845102212a8bf6392df6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINE</span></span></span><a class="headerlink" href="#_CPPv4N28zes_device_page_status_ext_t42ZES_DEVICE_PAGE_STATUS_EXT_PENDING_OFFLINEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory page is pending offline. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE">
+<span id="_CPPv3N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE"></span><span id="_CPPv2N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0a5c56b53260ac56711a5e3a052f66ccbe"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINE</span></span></span><a class="headerlink" href="#_CPPv4N28zes_device_page_status_ext_t40ZES_DEVICE_PAGE_STATUS_EXT_ERROR_OFFLINEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory page could not be offlined. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E">
+<span id="_CPPv3N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E"></span><span id="_CPPv2N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1ab392c763bd4e3f6071869d4472dbcee0abea0affbd6c21b7b8cf76d106f5bdd56"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N28zes_device_page_status_ext_t39ZES_DEVICE_PAGE_STATUS_EXT_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_DEVICE_PAGE_STATUS_EXT_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-device-page-offline-cause-ext-t">
+<span id="id15"></span><h3>zes_device_page_offline_cause_ext_t<a class="headerlink" href="#zes-device-page-offline-cause-ext-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Member of:</strong> <a class="reference internal" href="device.html#zes-device-page-info-ext-t"><span class="std std-ref">zes_device_page_info_ext_t</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv435zes_device_page_offline_cause_ext_t">
+<span id="_CPPv335zes_device_page_offline_cause_ext_t"></span><span id="_CPPv235zes_device_page_offline_cause_ext_t"></span><span class="target" id="zes__api_8h_1a151eb23677c382d969640938784900a2"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_page_offline_cause_ext_t</span></span></span><a class="headerlink" href="#_CPPv435zes_device_page_offline_cause_ext_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Page offline cause. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE">
+<span id="_CPPv3N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE"></span><span id="_CPPv2N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE"></span><span class="target" id="zes__api_8h_1a151eb23677c382d969640938784900a2a06add0513bbb8d94e45784e1d42bd04d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWN</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_page_offline_cause_ext_t41ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_UNKNOWNE" title="Link to this definition">#</a><br /></dt>
+<dd><p>The cause for which the page was offlined could not be determined. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE">
+<span id="_CPPv3N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE"></span><span id="_CPPv2N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE"></span><span class="target" id="zes__api_8h_1a151eb23677c382d969640938784900a2aefba236d7d8c7ccd8a1313342f663d96"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_SINGLE_BIT_ECC_ERRORE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Page offlined due to single-bit ECC error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE">
+<span id="_CPPv3N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE"></span><span id="_CPPv2N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE"></span><span class="target" id="zes__api_8h_1a151eb23677c382d969640938784900a2ad1d12bd625b1e4b70426a901292a01b8"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERROR</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_page_offline_cause_ext_t54ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_DOUBLE_BIT_ECC_ERRORE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Page offlined due to double-bit ECC error. </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E">
+<span id="_CPPv3N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E"></span><span id="_CPPv2N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1a151eb23677c382d969640938784900a2a5f4f976f38e6e6b8d23f81b37969cee9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N35zes_device_page_offline_cause_ext_t46ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_DEVICE_PAGE_OFFLINE_CAUSE_EXT_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-device-ras-cper-on-query-ext-version-t">
+<span id="id16"></span><h3>zes_device_ras_cper_on_query_ext_version_t<a class="headerlink" href="#zes-device-ras-cper-on-query-ext-version-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Extension:</strong> <a class="reference internal" href="../../EXT_DeviceRasCperOnQuery.html#zes-extension-device-ras-cper-on-query"><span class="std std-ref">Device RAS CPER On Query Extension</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv442zes_device_ras_cper_on_query_ext_version_t">
+<span id="_CPPv342zes_device_ras_cper_on_query_ext_version_t"></span><span id="_CPPv242zes_device_ras_cper_on_query_ext_version_t"></span><span class="target" id="zes__api_8h_1a1cde6ca4d9ebe38a7de33847b787b763"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_device_ras_cper_on_query_ext_version_t</span></span></span><a class="headerlink" href="#_CPPv442zes_device_ras_cper_on_query_ext_version_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Device RAS CPER On Query Extension Version(s) </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E">
+<span id="_CPPv3N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E"></span><span id="_CPPv2N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1a1cde6ca4d9ebe38a7de33847b787b763a093a0be9da1b18fbc0ea1abf99864f92"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t44ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE">
+<span id="_CPPv3N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE"></span><span id="_CPPv2N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE"></span><span class="target" id="zes__api_8h_1a1cde6ca4d9ebe38a7de33847b787b763aff853d0c23550c4dde86150ff612ed75"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENT</span></span></span><a class="headerlink" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t48ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_CURRENTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>latest known version </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E">
+<span id="_CPPv3N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E"></span><span id="_CPPv2N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1a1cde6ca4d9ebe38a7de33847b787b763abae8d13c8ceb571c06800a35e381d12a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N42zes_device_ras_cper_on_query_ext_version_t53ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_DEVICE_RAS_CPER_ON_QUERY_EXT_VERSION_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-mem-critical-temp-ext-version-t">
+<span id="id17"></span><h3>zes_mem_critical_temp_ext_version_t<a class="headerlink" href="#zes-mem-critical-temp-ext-version-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Extension:</strong> <a class="reference internal" href="../../EXT_MemCriticalTemp.html#zes-extension-mem-critical-temp"><span class="std std-ref">Memory Critical Temperature Extension</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv435zes_mem_critical_temp_ext_version_t">
+<span id="_CPPv335zes_mem_critical_temp_ext_version_t"></span><span id="_CPPv235zes_mem_critical_temp_ext_version_t"></span><span class="target" id="zes__api_8h_1a0adc60556e1988797ea4e3f79c9c277c"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_critical_temp_ext_version_t</span></span></span><a class="headerlink" href="#_CPPv435zes_mem_critical_temp_ext_version_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Critical Temperature Extension Version(s) </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E">
+<span id="_CPPv3N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E"></span><span id="_CPPv2N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1a0adc60556e1988797ea4e3f79c9c277ca3c659a1f5942b2eb4c091bc45be3ac28"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t37ZES_MEM_CRITICAL_TEMP_EXT_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE">
+<span id="_CPPv3N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE"></span><span id="_CPPv2N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE"></span><span class="target" id="zes__api_8h_1a0adc60556e1988797ea4e3f79c9c277caaae4dc55bce020929d84963e2ee88aca"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENT</span></span></span><a class="headerlink" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t41ZES_MEM_CRITICAL_TEMP_EXT_VERSION_CURRENTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>latest known version </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E">
+<span id="_CPPv3N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E"></span><span id="_CPPv2N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1a0adc60556e1988797ea4e3f79c9c277ca6f7e8c26260a5127deffadb5295353cb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N35zes_mem_critical_temp_ext_version_t46ZES_MEM_CRITICAL_TEMP_EXT_VERSION_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_MEM_CRITICAL_TEMP_EXT_VERSION_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-mem-host-visible-state-ext-version-t">
+<span id="id18"></span><h3>zes_mem_host_visible_state_ext_version_t<a class="headerlink" href="#zes-mem-host-visible-state-ext-version-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Extension:</strong> <a class="reference internal" href="../../EXT_MemHostVisibleState.html#zes-extension-mem-host-visible-state"><span class="std std-ref">Memory Host Visible State Extension</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv440zes_mem_host_visible_state_ext_version_t">
+<span id="_CPPv340zes_mem_host_visible_state_ext_version_t"></span><span id="_CPPv240zes_mem_host_visible_state_ext_version_t"></span><span class="target" id="zes__api_8h_1ae269ced9599f80ad4869106d59bb32fe"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_host_visible_state_ext_version_t</span></span></span><a class="headerlink" href="#_CPPv440zes_mem_host_visible_state_ext_version_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Memory Host Visible State Extension Version(s) </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E">
+<span id="_CPPv3N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E"></span><span id="_CPPv2N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1ae269ced9599f80ad4869106d59bb32fea2af8cddff93e112645c4719164c44523"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t42ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE">
+<span id="_CPPv3N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE"></span><span id="_CPPv2N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE"></span><span class="target" id="zes__api_8h_1ae269ced9599f80ad4869106d59bb32feab6a55fafe548a1f4106844fda83c9163"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENT</span></span></span><a class="headerlink" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t46ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_CURRENTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>latest known version </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E">
+<span id="_CPPv3N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E"></span><span id="_CPPv2N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1ae269ced9599f80ad4869106d59bb32fea0779ff6aab0059c86dd789d4b403287d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N40zes_mem_host_visible_state_ext_version_t51ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_MEM_HOST_VISIBLE_STATE_EXT_VERSION_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="zes-pci-config-ext-version-t">
+<span id="id19"></span><h3>zes_pci_config_ext_version_t<a class="headerlink" href="#zes-pci-config-ext-version-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Extension:</strong> <a class="reference internal" href="../../EXT_PciConfigState.html#zes-extension-pci-config"><span class="std std-ref">PCI Configuration State Extension</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv428zes_pci_config_ext_version_t">
+<span id="_CPPv328zes_pci_config_ext_version_t"></span><span id="_CPPv228zes_pci_config_ext_version_t"></span><span class="target" id="zes__api_8h_1a17c3eb0a2fe12ccd2a7bcb0a4b6d1be0"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_pci_config_ext_version_t</span></span></span><a class="headerlink" href="#_CPPv428zes_pci_config_ext_version_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>PCI Configuration State Extension Version(s) </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E">
+<span id="_CPPv3N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E"></span><span id="_CPPv2N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E"></span><span class="target" id="zes__api_8h_1a17c3eb0a2fe12ccd2a7bcb0a4b6d1be0ac34e550b4efda1e0a5c873abda6ce46e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_1_0</span></span></span><a class="headerlink" href="#_CPPv4N28zes_pci_config_ext_version_t30ZES_PCI_CONFIG_EXT_VERSION_1_0E" title="Link to this definition">#</a><br /></dt>
+<dd><p>version 1.0 </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE">
+<span id="_CPPv3N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE"></span><span id="_CPPv2N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE"></span><span class="target" id="zes__api_8h_1a17c3eb0a2fe12ccd2a7bcb0a4b6d1be0afdc9b906f9a4ef81c945324b87407c18"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_CURRENT</span></span></span><a class="headerlink" href="#_CPPv4N28zes_pci_config_ext_version_t34ZES_PCI_CONFIG_EXT_VERSION_CURRENTE" title="Link to this definition">#</a><br /></dt>
+<dd><p>latest known version </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E">
+<span id="_CPPv3N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E"></span><span id="_CPPv2N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E"></span><span class="target" id="zes__api_8h_1a17c3eb0a2fe12ccd2a7bcb0a4b6d1be0a3fe34bd3a38e51119b782b5b2fa6823b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N28zes_pci_config_ext_version_t39ZES_PCI_CONFIG_EXT_VERSION_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZES_PCI_CONFIG_EXT_VERSION_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 </section>
 </section>
 
@@ -1073,7 +1402,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">12</span></summary><ul class="ctoc-list"><li><a href="data_types.html#zes-device-index-ext-version-t">zes_device_index_ext_version_t</a></li><li><a href="data_types.html#zes-power-limits-ext-version-t">zes_power_limits_ext_version_t</a></li><li><a href="data_types.html#zes-engine-activity-ext-version-t">zes_engine_activity_ext_version_t</a></li><li><a href="data_types.html#zes-device-ecc-default-properties-ext-version-t">zes_device_ecc_default_properties_ext_version_t</a></li><li><a href="data_types.html#zes-pci-link-speed-downgrade-ext-version-t">zes_pci_link_speed_downgrade_ext_version_t</a></li><li><a href="data_types.html#zes-device-ext-state-version-t">zes_device_ext_state_version_t</a></li><li><a href="data_types.html#zes-oem-serial-id-ext-version-t">zes_oem_serial_id_ext_version_t</a></li><li><a href="data_types.html#zes-device-health-ext-version-t">zes_device_health_ext_version_t</a></li><li><a href="data_types.html#zes-memory-vendor-info-ext-version-t">zes_memory_vendor_info_ext_version_t</a></li><li><a href="data_types.html#zes-info-logs-ext-version-t">zes_info_logs_ext_version_t</a></li><li><a href="data_types.html#zes-device-gpu-topology-ext-version-t">zes_device_gpu_topology_ext_version_t</a></li><li><a href="data_types.html#zes-device-soc-uid-ext-version-t">zes_device_soc_uid_ext_version_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">19</span></summary><ul class="ctoc-list"><li><a href="data_types.html#zes-device-index-ext-version-t">zes_device_index_ext_version_t</a></li><li><a href="data_types.html#zes-power-limits-ext-version-t">zes_power_limits_ext_version_t</a></li><li><a href="data_types.html#zes-engine-activity-ext-version-t">zes_engine_activity_ext_version_t</a></li><li><a href="data_types.html#zes-device-ecc-default-properties-ext-version-t">zes_device_ecc_default_properties_ext_version_t</a></li><li><a href="data_types.html#zes-pci-link-speed-downgrade-ext-version-t">zes_pci_link_speed_downgrade_ext_version_t</a></li><li><a href="data_types.html#zes-device-ext-state-version-t">zes_device_ext_state_version_t</a></li><li><a href="data_types.html#zes-oem-serial-id-ext-version-t">zes_oem_serial_id_ext_version_t</a></li><li><a href="data_types.html#zes-device-health-ext-version-t">zes_device_health_ext_version_t</a></li><li><a href="data_types.html#zes-memory-vendor-info-ext-version-t">zes_memory_vendor_info_ext_version_t</a></li><li><a href="data_types.html#zes-info-logs-ext-version-t">zes_info_logs_ext_version_t</a></li><li><a href="data_types.html#zes-device-gpu-topology-ext-version-t">zes_device_gpu_topology_ext_version_t</a></li><li><a href="data_types.html#zes-device-soc-uid-ext-version-t">zes_device_soc_uid_ext_version_t</a></li><li><a href="data_types.html#zes-device-page-offline-ext-version-t">zes_device_page_offline_ext_version_t</a></li><li><a href="data_types.html#zes-device-page-status-ext-t">zes_device_page_status_ext_t</a></li><li><a href="data_types.html#zes-device-page-offline-cause-ext-t">zes_device_page_offline_cause_ext_t</a></li><li><a href="data_types.html#zes-device-ras-cper-on-query-ext-version-t">zes_device_ras_cper_on_query_ext_version_t</a></li><li><a href="data_types.html#zes-mem-critical-temp-ext-version-t">zes_mem_critical_temp_ext_version_t</a></li><li><a href="data_types.html#zes-mem-host-visible-state-ext-version-t">zes_mem_host_visible_state_ext_version_t</a></li><li><a href="data_types.html#zes-pci-config-ext-version-t">zes_pci_config_ext_version_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

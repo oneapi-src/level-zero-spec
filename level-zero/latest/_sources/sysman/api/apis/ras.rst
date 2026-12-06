@@ -1,7 +1,7 @@
 ============================================================
 Ras
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Ras Handles
@@ -92,6 +92,7 @@ zes_ras_error_cat_t
 
 .. doxygenenum:: zes_ras_error_cat_t
     :project: LevelZero
+
 
 
  

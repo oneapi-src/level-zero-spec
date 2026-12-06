@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Mem &#8212; Level Zero Specification v1.21.26</title>
+    <title>Mem &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Physical Mem" href="physical_mem.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -697,7 +697,7 @@
                   
   <section id="mem">
 <h1>Mem<a class="headerlink" href="#mem" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="mem-functions">
 <h2>Mem Functions<a class="headerlink" href="#mem-functions" title="Link to this heading">#</a></h2>
 <section id="zememallocshared">
@@ -1139,6 +1139,7 @@
 <li><p>The ‘hDevice’ parameter identifies the device into which the allocation is imported. If this device differs from the one where the memory was originally allocated, it must have P2P access to the exporting device. P2P accessibility can be verified using <a class="reference internal" href="device.html#zedevicegetp2pproperties"><span class="std std-ref">zeDeviceGetP2PProperties</span></a> or <a class="reference internal" href="device.html#zedevicecanaccesspeer"><span class="std std-ref">zeDeviceCanAccessPeer</span></a>.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">hContext</span></code> parameter has no requirement to match the context used during the original allocation in the exporting process. Any context of the importing process may be used.</p></li>
 <li><p>After the handle is successfully opened, the returned pointer may be accessed by <code class="docutils literal notranslate"><span class="pre">hDevice</span></code> and by any other device of the importing process that has P2P connectivity to the exporting device.</p></li>
+<li><p>With implicit residency management, on a device other than <code class="docutils literal notranslate"><span class="pre">hDevice</span></code>, the driver makes the opened memory resident only for pointers passed to an append operation or set by <a class="reference internal" href="../extensions/command_list.html#zecommandlistupdatemutablecommandsext"><span class="std std-ref">zeCommandListUpdateMutableCommandsExt</span></a>, such as a kernel argument or a copy operand. For indirect access from such a device, the application must call <a class="reference internal" href="context.html#zecontextmakememoryresident"><span class="std std-ref">zeContextMakeMemoryResident</span></a> with that device before the access.</p></li>
 <li><p>When the IPC handle was originally created from a physical memory object (directly via a mapped virtual address), opening the handle assigns a new virtual address in the importing process that maps to the underlying physical memory; no prior <a class="reference internal" href="virtual_mem.html#zevirtualmemreserve"><span class="std std-ref">zeVirtualMemReserve</span></a> or <a class="reference internal" href="virtual_mem.html#zevirtualmemmap"><span class="std std-ref">zeVirtualMemMap</span></a> call is required in the importing process.</p></li>
 <li><p>The device pointer in this process should not be freed with <a class="reference internal" href="#zememfree"><span class="std std-ref">zeMemFree</span></a>, but rather with <a class="reference internal" href="#zememcloseipchandle"><span class="std std-ref">zeMemCloseIpcHandle</span></a>.</p></li>
 <li><p>Multiple calls to this function with the same IPC handle will return unique pointers.</p></li>

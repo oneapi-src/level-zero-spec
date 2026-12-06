@@ -1,7 +1,7 @@
 ============================================================
 Fabric Port
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Fabric Port Handles
@@ -197,6 +197,7 @@ zes_fabric_port_failure_flags_t
 
 .. doxygenenum:: zes_fabric_port_failure_flag_t
     :project: LevelZero
+
 
 
  

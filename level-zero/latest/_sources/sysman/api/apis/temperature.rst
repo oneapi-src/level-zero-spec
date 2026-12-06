@@ -1,7 +1,7 @@
 ============================================================
 Temperature
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Temperature Handles
@@ -105,6 +105,7 @@ zes_temp_sensors_t
 
 .. doxygenenum:: zes_temp_sensors_t
     :project: LevelZero
+
 
 
  

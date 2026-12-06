@@ -1,7 +1,7 @@
 ============================================================
 Psu
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Psu Handles
@@ -79,6 +79,7 @@ zes_psu_voltage_status_t
 
 .. doxygenenum:: zes_psu_voltage_status_t
     :project: LevelZero
+
 
 
  

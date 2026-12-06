@@ -1,7 +1,7 @@
 ============================================================
 Module
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Module Handles
@@ -66,6 +66,7 @@ zet_module_debug_info_format_t
 
 .. doxygenenum:: zet_module_debug_info_format_t
     :project: LevelZero
+
 
 
  

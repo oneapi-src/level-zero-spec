@@ -1,7 +1,7 @@
 ============================================================
 Ras - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -109,6 +109,7 @@ zes_ras_error_category_exp_t
 
 .. doxygenenum:: zes_ras_error_category_exp_t
     :project: LevelZero
+
 
 
  

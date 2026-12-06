@@ -1,7 +1,7 @@
 ============================================================
 Global
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -60,6 +60,7 @@ zerGetDefaultContext
 
 .. doxygenfunction:: zerGetDefaultContext
     :project: LevelZero
+
 
 
 

@@ -1,7 +1,7 @@
 ============================================================
 Event Pool
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Event Pool Handles
@@ -161,6 +161,7 @@ ze_event_pool_flags_t
 
 .. doxygenenum:: ze_event_pool_flag_t
     :project: LevelZero
+
 
 
  

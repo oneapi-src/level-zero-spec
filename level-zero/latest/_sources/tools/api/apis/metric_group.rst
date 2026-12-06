@@ -1,7 +1,7 @@
 ============================================================
 Metric Group
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Group Handles
@@ -113,6 +113,7 @@ zet_metric_group_calculation_type_t
 
 .. doxygenenum:: zet_metric_group_calculation_type_t
     :project: LevelZero
+
 
 
  

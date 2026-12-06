@@ -1,7 +1,7 @@
 ============================================================
 Device
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Device Handles
@@ -68,6 +68,7 @@ zet_device_debug_property_flags_t
 
 .. doxygenenum:: zet_device_debug_property_flag_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 Standby
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Standby Handles
@@ -109,6 +109,7 @@ zes_standby_promo_mode_t
 
 .. doxygenenum:: zes_standby_promo_mode_t
     :project: LevelZero
+
 
 
  

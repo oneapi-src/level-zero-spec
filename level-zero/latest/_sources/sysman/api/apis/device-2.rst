@@ -1,7 +1,7 @@
 ============================================================
 Device
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -437,6 +437,7 @@ zes_pci_link_speed_flags_t
     :project: LevelZero
 
 
+
  
 Device Structures
 =================
@@ -513,7 +514,7 @@ zes_device_properties_t
 .. container:: api-usage
 
    | **Used by:** :ref:`zesDeviceGetProperties`
-   | **pNext may point to:** :ref:`zes-device-soc-uid-ext-properties-t`, :ref:`zes-device-ext-properties-t`, :ref:`zes-device-index-ext-properties-t`, :ref:`zes-oem-serial-id-ext-properties-t`, :ref:`zes-device-gpu-topology-ext-properties-t`
+   | **pNext may point to:** :ref:`zes-device-soc-uid-ext-properties-t`, :ref:`zes-device-ext-properties-t`, :ref:`zes-device-index-ext-properties-t`, :ref:`zes-oem-serial-id-ext-properties-t`, :ref:`zes-device-gpu-topology-ext-properties-t`, :ref:`zes-device-page-offline-ext-properties-t`
 
 .. doxygenstruct:: zes_device_properties_t
     :project: LevelZero
@@ -610,7 +611,7 @@ zes_pci_state_t
 .. container:: api-usage
 
    | **Used by:** :ref:`zesDevicePciGetState`
-   | **pNext may point to:** :ref:`zes-pci-link-speed-downgrade-ext-state-t`
+   | **pNext may point to:** :ref:`zes-pci-link-speed-downgrade-ext-state-t`, :ref:`zes-pci-config-ext-state-t`
 
 .. doxygenstruct:: zes_pci_state_t
     :project: LevelZero

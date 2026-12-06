@@ -1,7 +1,7 @@
 ============================================================
 RTAS Parallel Operation - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 RTAS Parallel Operation - Deprecated Handles
@@ -132,6 +132,7 @@ ze_rtas_parallel_operation_exp_flags_t
 
 .. doxygenenum:: ze_rtas_parallel_operation_exp_flag_t
     :project: LevelZero
+
 
 
  

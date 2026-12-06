@@ -1,7 +1,7 @@
 ============================================================
 Command Queue - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -95,6 +95,7 @@ ze_command_queue_qos_ext_t
 
 .. doxygenenum:: ze_command_queue_qos_ext_t
     :project: LevelZero
+
 
 
  

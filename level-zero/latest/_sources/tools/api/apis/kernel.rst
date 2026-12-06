@@ -1,7 +1,7 @@
 ============================================================
 Kernel
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Kernel Handles
@@ -85,6 +85,7 @@ zet_profile_token_type_t
 
 .. doxygenenum:: zet_profile_token_type_t
     :project: LevelZero
+
 
 
  

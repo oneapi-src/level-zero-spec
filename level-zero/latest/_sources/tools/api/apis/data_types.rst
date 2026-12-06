@@ -1,7 +1,7 @@
 ============================================================
 Data Types
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -40,6 +40,7 @@ zet_value_type_t
 
 .. doxygenenum:: zet_value_type_t
     :project: LevelZero
+
 
 
  

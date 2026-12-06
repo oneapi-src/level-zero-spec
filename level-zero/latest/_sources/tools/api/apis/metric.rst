@@ -1,7 +1,7 @@
 ============================================================
 Metric
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Handles
@@ -79,6 +79,7 @@ zet_metric_type_t
 
 .. doxygenenum:: zet_metric_type_t
     :project: LevelZero
+
 
 
  

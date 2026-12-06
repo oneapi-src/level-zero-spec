@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Core Programming Guide &#8212; Level Zero Specification v1.21.26</title>
+    <title>Core Programming Guide &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Introduction" href="INTRO.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -576,6 +576,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-build-log">Module Build Log</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamically-linked-modules">Dynamically Linked Modules</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-caching-with-native-binaries">Module Caching with Native Binaries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-compatibility">Module Compatibility</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-kernels">Built-in Kernels</a></li>
 </ul>
 </li>
@@ -614,6 +615,7 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-to-peer-access-and-queries">Peer-to-Peer Access and Queries</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#residency-of-allocations-of-another-device">Residency of Allocations of Another Device</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-access-to-physical-memory-on-another-device">P2P Access to Physical Memory on Another Device</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-with-multiple-physical-memory-objects-from-different-devices-mapped-to-the-same-va">P2P with Multiple Physical Memory Objects from Different Devices Mapped to the Same VA</a></li>
 </ul>
@@ -2748,6 +2750,41 @@ if (cacheUpdateNeeded)
 <p>Also, note that the native binary will retain all debug information that is associated with the module. This allows debug
 capabilities for modules that are created from native binaries.</p>
 </section>
+<section id="module-compatibility">
+<h4>Module Compatibility<a class="headerlink" href="#module-compatibility" title="Link to this heading">#</a></h4>
+<p>An application or runtime may need to know whether an input module is compatible with a device without
+creating the module, e.g. to select between alternative device binaries. <a class="reference internal" href="api/apis/module.html#zemodulecheckcompatibility"><span class="std std-ref">zeModuleCheckCompatibility</span></a>
+checks the same module descriptor that would be passed to <a class="reference internal" href="api/apis/module.html#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a>, without compiling the module.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="api/apis/data_types.html#ze-result-t"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a> indicates that the check was performed; the result is returned in
+<a class="reference internal" href="api/apis/module.html#ze-module-compatibility-properties-t"><span class="std std-ref">ze_module_compatibility_properties_t</span></a>::result.</p></li>
+<li><p><a class="reference internal" href="api/apis/module.html#ze-module-compatibility-result-t"><span class="std std-ref">ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE</span></a> guarantees that <a class="reference internal" href="api/apis/module.html#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> with the same arguments does not fail
+due to an incompatibility between the module and the device; it may still fail for other reasons.</p></li>
+<li><p><a class="reference internal" href="api/apis/module.html#ze-module-compatibility-result-t"><span class="std std-ref">ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE</span></a> indicates that <a class="reference internal" href="api/apis/module.html#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> with the same arguments fails.</p></li>
+</ul>
+<pre class="literal-block"><a class="reference internal" href="api/apis/module.html#ze-module-desc-t"><span class="std std-ref">ze_module_desc_t</span></a> moduleDesc = {
+    <a class="reference internal" href="api/apis/data_types.html#ze-structure-type-t"><span class="std std-ref">ZE_STRUCTURE_TYPE_MODULE_DESC</span></a>,
+    nullptr,
+    <a class="reference internal" href="api/apis/module.html#ze-module-format-t"><span class="std std-ref">ZE_MODULE_FORMAT_NATIVE</span></a>,
+    binarySize,
+    pBinary,
+    nullptr,
+    nullptr
+};
+
+<a class="reference internal" href="api/apis/module.html#ze-module-compatibility-properties-t"><span class="std std-ref">ze_module_compatibility_properties_t</span></a> compatibilityProperties = {};
+compatibilityProperties.stype = <a class="reference internal" href="api/apis/data_types.html#ze-structure-type-t"><span class="std std-ref">ZE_STRUCTURE_TYPE_MODULE_COMPATIBILITY_PROPERTIES</span></a>;
+compatibilityProperties.pNext = nullptr;
+
+<a class="reference internal" href="api/apis/data_types.html#ze-result-t"><span class="std std-ref">ze_result_t</span></a> result = <a class="reference internal" href="api/apis/module.html#zemodulecheckcompatibility"><span class="std std-ref">zeModuleCheckCompatibility</span></a>(hContext, hDevice, &amp;moduleDesc, &amp;compatibilityProperties);
+if ((<a class="reference internal" href="api/apis/data_types.html#ze-result-t"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a> == result) &amp;&amp;
+    (<a class="reference internal" href="api/apis/module.html#ze-module-compatibility-result-t"><span class="std std-ref">ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE</span></a> == compatibilityProperties.result))
+{
+    <a class="reference internal" href="api/apis/module.html#ze-module-handle-t"><span class="std std-ref">ze_module_handle_t</span></a> hModule;
+    <a class="reference internal" href="api/apis/module.html#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a>(hContext, hDevice, &amp;moduleDesc, &amp;hModule, nullptr);
+    ...
+}</pre>
+</section>
 <section id="built-in-kernels">
 <h4>Built-in Kernels<a class="headerlink" href="#built-in-kernels" title="Link to this heading">#</a></h4>
 <p>Built-in kernels are not supported but can be implemented by an upper level runtime or library using the native binary
@@ -2965,8 +3002,8 @@ To ensure all output has been flushed to the output stream, wait on the event as
 <section id="environment-variables">
 <h3>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h3>
 <p>The following table documents the supported knobs for overriding default functional behavior.</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id15">
-<caption><span class="caption-text">Environment Variables</span><a class="headerlink" href="#id15" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id16">
+<caption><span class="caption-text">Environment Variables</span><a class="headerlink" href="#id16" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 15.0%" />
 <col style="width: 35.0%" />
@@ -3745,7 +3782,7 @@ void* pMemForSubDevice2;
 ...</pre>
 </section>
 <section id="device-residency">
-<h3>Device Residency<a class="headerlink" href="#device-residency" title="Link to this heading">#</a></h3>
+<span id="id12"></span><h3>Device Residency<a class="headerlink" href="#device-residency" title="Link to this heading">#</a></h3>
 <p>For devices that do not support page-faults, the driver must ensure that all pages that will be accessed by the kernel are resident before program execution.
 This can be determined by checking <a class="reference internal" href="api/apis/device.html#ze-device-properties-t"><span class="std std-ref">ze_device_properties_t</span></a>.flags for <a class="reference internal" href="api/apis/device.html#ze-device-property-flags-t"><span class="std std-ref">ZE_DEVICE_PROPERTY_FLAG_ONDEMANDPAGING</span></a>.</p>
 <p>In most cases, the driver implicitly handles residency of allocations for device access.
@@ -3753,7 +3790,7 @@ This can be done by inspecting API parameters, including kernel arguments.
 However, in cases where the devices does <strong>not</strong> support page-faulting <em>and</em> the driver is incapable of determining whether an allocation will be accessed by the device,
 such as multiple levels of indirection, there are two methods available:</p>
 <ol class="arabic">
-<li><p>The application may set the <a class="reference internal" href="api/apis/kernel.html#ze-kernel-flags-t"><span class="std std-ref">ZE_KERNEL_FLAG_FORCE_RESIDENCY</span></a> flag during program creation to force all device allocations to be resident during execution.</p>
+<li><p>The application may set the <a class="reference internal" href="api/apis/kernel.html#ze-kernel-flags-t"><span class="std std-ref">ZE_KERNEL_FLAG_FORCE_RESIDENCY</span></a> flag during program creation to force all device allocations of the device that executes the kernel to be resident during execution.</p>
 <blockquote>
 <div><ul>
 <li><p>The application should specify which allocation types will be indirectly accessed, using <a class="reference internal" href="api/apis/kernel.html#zekernelsetindirectaccess"><span class="std std-ref">zeKernelSetIndirectAccess</span></a> and the following flags, to optimize which allocations are made resident.</p>
@@ -3778,6 +3815,10 @@ such as multiple levels of indirection, there are two methods available:</p>
 </li>
 </ol>
 <p>If the application does not properly manage residency for these cases then the device may experience unrecoverable page-faults.</p>
+<p>Implicit residency does not extend to device and shared allocations of another device, including memory opened with <a class="reference internal" href="api/apis/mem.html#zememopenipchandle"><span class="std std-ref">zeMemOpenIpcHandle</span></a> on another device.
+The driver makes such an allocation resident on the device that executes the command only for pointers passed to an append operation or set by <a class="reference internal" href="api/extensions/command_list.html#zecommandlistupdatemutablecommandsext"><span class="std std-ref">zeCommandListUpdateMutableCommandsExt</span></a>, such as a kernel argument or a copy operand.
+Setting <a class="reference internal" href="api/apis/kernel.html#ze-kernel-flags-t"><span class="std std-ref">ZE_KERNEL_FLAG_FORCE_RESIDENCY</span></a> or the <a class="reference internal" href="api/apis/kernel.html#zekernelsetindirectaccess"><span class="std std-ref">zeKernelSetIndirectAccess</span></a> flags does not make such allocations resident.
+For indirect access to such an allocation, the application must call <a class="reference internal" href="api/apis/context.html#zecontextmakememoryresident"><span class="std std-ref">zeContextMakeMemoryResident</span></a>(hContext, hDevice, ptr, size) with <code class="docutils literal notranslate"><span class="pre">hDevice</span></code> set to the device that executes the kernel.</p>
 <p>The following pseudo-code demonstrates a sequence for using coarse-grain residency control for indirect arguments:</p>
 <pre class="literal-block">struct node {
     node* next;
@@ -3850,7 +3891,7 @@ clGetProgramInfo(cl_program, CL_PROGRAM_BINARIES, clDeviceBinary, &amp;clDeviceB
 <a class="reference internal" href="api/apis/kernel.html#zekernelcreate"><span class="std std-ref">zeKernelCreate</span></a>(hModule, nullptr, hKernel); // same Kernel as OpenCL in Level-Zero</pre>
 </section>
 <section id="inter-process-communication">
-<span id="id12"></span><h3>Inter-Process Communication<a class="headerlink" href="#inter-process-communication" title="Link to this heading">#</a></h3>
+<span id="id13"></span><h3>Inter-Process Communication<a class="headerlink" href="#inter-process-communication" title="Link to this heading">#</a></h3>
 <p>The API allows sharing of memory objects across different device
 processes. Since each process has its own virtual address space, there
 is no guarantee that the same virtual address will be available when the
@@ -3863,7 +3904,7 @@ Level-Zero allocations across processes:</p>
 <li><p><a class="reference internal" href="#events-1"><span class="std std-ref">Events</span></a></p></li>
 </ol>
 <section id="memory-1">
-<span id="id13"></span><h4>Memory<a class="headerlink" href="#memory-1" title="Link to this heading">#</a></h4>
+<span id="id14"></span><h4>Memory<a class="headerlink" href="#memory-1" title="Link to this heading">#</a></h4>
 <p>Physical memory handles (<code class="docutils literal notranslate"><span class="pre">:ref:`ze-physical-mem-handle-t`\</span></code>) may be used as the source for IPC handles
 in both <a class="reference internal" href="api/apis/mem.html#zememgetipchandle"><span class="std std-ref">zeMemGetIpcHandle</span></a> and <a class="reference internal" href="api/apis/mem.html#zememgetipchandlewithproperties"><span class="std std-ref">zeMemGetIpcHandleWithProperties</span></a>. There are two ways to obtain an
 IPC handle backed by physical memory:</p>
@@ -4040,7 +4081,7 @@ void* dptr = nullptr;
 </section>
 </section>
 <section id="events-1">
-<span id="id14"></span><h4>Events<a class="headerlink" href="#events-1" title="Link to this heading">#</a></h4>
+<span id="id15"></span><h4>Events<a class="headerlink" href="#events-1" title="Link to this heading">#</a></h4>
 <p>The following code examples demonstrate how to use the event IPC APIs:</p>
 <ol class="arabic simple">
 <li><p>First, the event pool is created, packaged, and sent on the sending process:</p></li>
@@ -4148,6 +4189,16 @@ the fabric can support remote access, atomics, and data copies.</p>
 <li><p>Copy data between devices over peer-to-peer fabric: <a class="reference internal" href="api/apis/command_list.html#zecommandlistappendmemorycopy"><span class="std std-ref">zeCommandListAppendMemoryCopy</span></a></p></li>
 </ul>
 <p>Both <a class="reference internal" href="api/apis/device.html#zedevicecanaccesspeer"><span class="std std-ref">zeDeviceCanAccessPeer</span></a> &amp; <a class="reference internal" href="api/apis/device.html#zedevicegetp2pproperties"><span class="std std-ref">zeDeviceGetP2PProperties</span></a> return the same information - do two devices support peer-to-peer access? <a class="reference internal" href="api/apis/device.html#zedevicegetp2pproperties"><span class="std std-ref">zeDeviceGetP2PProperties</span></a> provides more detail than <a class="reference internal" href="api/apis/device.html#zedevicecanaccesspeer"><span class="std std-ref">zeDeviceCanAccessPeer</span></a>, such as support for atomics, bandwidths, latencies, etc…</p>
+<section id="residency-of-allocations-of-another-device">
+<h4>Residency of Allocations of Another Device<a class="headerlink" href="#residency-of-allocations-of-another-device" title="Link to this heading">#</a></h4>
+<p>With implicit residency management, a device or shared allocation of another device, including memory opened with <a class="reference internal" href="api/apis/mem.html#zememopenipchandle"><span class="std std-ref">zeMemOpenIpcHandle</span></a> on another device,
+is made resident by the driver on the accessing device only for pointers passed to an append operation or set by <a class="reference internal" href="api/extensions/command_list.html#zecommandlistupdatemutablecommandsext"><span class="std std-ref">zeCommandListUpdateMutableCommandsExt</span></a>,
+such as a kernel argument or a copy operand (e.g., <a class="reference internal" href="api/apis/command_list.html#zecommandlistappendlaunchkernel"><span class="std std-ref">zeCommandListAppendLaunchKernel</span></a>, <a class="reference internal" href="api/apis/command_list.html#zecommandlistappendmemorycopy"><span class="std std-ref">zeCommandListAppendMemoryCopy</span></a>).</p>
+<p>Setting <a class="reference internal" href="api/apis/kernel.html#ze-kernel-flags-t"><span class="std std-ref">ZE_KERNEL_FLAG_FORCE_RESIDENCY</span></a> or the <a class="reference internal" href="api/apis/kernel.html#zekernelsetindirectaccess"><span class="std std-ref">zeKernelSetIndirectAccess</span></a> flags does not make allocations of another device resident.
+For indirect access, for example through a pointer the kernel loads from memory, the application must call
+<a class="reference internal" href="api/apis/context.html#zecontextmakememoryresident"><span class="std std-ref">zeContextMakeMemoryResident</span></a>(hContext, hDevice, ptr, size) with <code class="docutils literal notranslate"><span class="pre">hDevice</span></code> set to the device that executes the kernel,
+before the kernel is executed. See <a class="reference internal" href="#device-residency"><span class="std std-ref">Device Residency</span></a>.</p>
+</section>
 <section id="p2p-access-to-physical-memory-on-another-device">
 <h4>P2P Access to Physical Memory on Another Device<a class="headerlink" href="#p2p-access-to-physical-memory-on-another-device" title="Link to this heading">#</a></h4>
 <p>When a physical memory object resides on one device and needs to be accessed from another device,
@@ -4418,6 +4469,7 @@ void* vaSecondHalf = (uint8_t*)vaBase + segmentSize;
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-build-log">Module Build Log</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamically-linked-modules">Dynamically Linked Modules</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-caching-with-native-binaries">Module Caching with Native Binaries</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#module-compatibility">Module Compatibility</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-kernels">Built-in Kernels</a></li>
 </ul>
 </li>
@@ -4456,6 +4508,7 @@ void* vaSecondHalf = (uint8_t*)vaBase + segmentSize;
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peer-to-peer-access-and-queries">Peer-to-Peer Access and Queries</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#residency-of-allocations-of-another-device">Residency of Allocations of Another Device</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-access-to-physical-memory-on-another-device">P2P Access to Physical Memory on Another Device</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-with-multiple-physical-memory-objects-from-different-devices-mapped-to-the-same-va">P2P with Multiple Physical Memory Objects from Different Devices Mapped to the Same VA</a></li>
 </ul>

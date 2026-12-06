@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Memory - Extensions &#8212; Level Zero Specification v1.21.26</title>
+    <title>Memory - Extensions &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Engine - Extensions" href="engine.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -495,6 +495,25 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-critical-temp-ext-properties-t">zes_mem_critical_temp_ext_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv438zes_mem_critical_temp_ext_properties_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_critical_temp_ext_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE"><code class="docutils literal notranslate"><span class="pre">criticalTemperature</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zes-mem-host-visible-ext-state-t">zes_mem_host_visible_ext_state_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432zes_mem_host_visible_ext_state_t"><code class="docutils literal notranslate"><span class="pre">zes_mem_host_visible_ext_state_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32zes_mem_host_visible_ext_state_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32zes_mem_host_visible_ext_state_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE"><code class="docutils literal notranslate"><span class="pre">hostVisibleSize</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE"><code class="docutils literal notranslate"><span class="pre">hostVisibleUsed</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -510,7 +529,7 @@
                   
   <section id="memory-extensions">
 <h1>Memory - Extensions<a class="headerlink" href="#memory-extensions" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="memory-extension-structures">
 <h2>Memory - Extension Structures<a class="headerlink" href="#memory-extension-structures" title="Link to this heading">#</a></h2>
 <section id="zes-memory-vendor-info-ext-properties-t">
@@ -566,6 +585,96 @@
 </dd></dl>
 
 </section>
+<section id="zes-mem-critical-temp-ext-properties-t">
+<span id="id2"></span><h3>zes_mem_critical_temp_ext_properties_t<a class="headerlink" href="#zes-mem-critical-temp-ext-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/memory.html#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv438zes_mem_critical_temp_ext_properties_t">
+<span id="_CPPv338zes_mem_critical_temp_ext_properties_t"></span><span id="_CPPv238zes_mem_critical_temp_ext_properties_t"></span><span id="zes_mem_critical_temp_ext_properties_t"></span><span class="target" id="structzes__mem__critical__temp__ext__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_critical_temp_ext_properties_t</span></span></span><a class="headerlink" href="#_CPPv438zes_mem_critical_temp_ext_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Critical temperature properties of a memory module. </p>
+<p><ul class="simple">
+<li><p>This structure may be returned from <a class="reference internal" href="../apis/memory.html#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a> via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/memory.html#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a>. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38zes_mem_critical_temp_ext_properties_t5stypeE">
+<span id="_CPPv3N38zes_mem_critical_temp_ext_properties_t5stypeE"></span><span id="_CPPv2N38zes_mem_critical_temp_ext_properties_t5stypeE"></span><span id="zes_mem_critical_temp_ext_properties_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__mem__critical__temp__ext__properties__t_1ad03c5a161d2f0a37724612ba697c75ce"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38zes_mem_critical_temp_ext_properties_t5pNextE">
+<span id="_CPPv3N38zes_mem_critical_temp_ext_properties_t5pNextE"></span><span id="_CPPv2N38zes_mem_critical_temp_ext_properties_t5pNextE"></span><span id="zes_mem_critical_temp_ext_properties_t::pNext__voidP"></span><span class="target" id="structzes__mem__critical__temp__ext__properties__t_1a2d166c158bb862d123ddc6993a683ee1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE">
+<span id="_CPPv3N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE"></span><span id="_CPPv2N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE"></span><span id="zes_mem_critical_temp_ext_properties_t::criticalTemperature__double"></span><span class="target" id="structzes__mem__critical__temp__ext__properties__t_1aaf02032cf7927e8abec0d3a701de05a3"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">criticalTemperature</span></span></span><a class="headerlink" href="#_CPPv4N38zes_mem_critical_temp_ext_properties_t19criticalTemperatureE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Critical temperature of the memory module in degrees Celsius. When the memory temperature reaches this value, the hardware throttles the memory to reduce its temperature. A value of 0 indicates that the critical temperature is not known. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="zes-mem-host-visible-ext-state-t">
+<span id="id3"></span><h3>zes_mem_host_visible_ext_state_t<a class="headerlink" href="#zes-mem-host-visible-ext-state-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/memory.html#zes-mem-state-t"><span class="std std-ref">zes_mem_state_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv432zes_mem_host_visible_ext_state_t">
+<span id="_CPPv332zes_mem_host_visible_ext_state_t"></span><span id="_CPPv232zes_mem_host_visible_ext_state_t"></span><span id="zes_mem_host_visible_ext_state_t"></span><span class="target" id="structzes__mem__host__visible__ext__state__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zes_mem_host_visible_ext_state_t</span></span></span><a class="headerlink" href="#_CPPv432zes_mem_host_visible_ext_state_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Host visible state of a memory module. </p>
+<p><ul class="simple">
+<li><p>This structure may be returned from <a class="reference internal" href="../apis/memory.html#zesmemorygetstate"><span class="std std-ref">zesMemoryGetState</span></a> via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/memory.html#zes-mem-state-t"><span class="std std-ref">zes_mem_state_t</span></a>.</p></li>
+<li><p>The host visible portion of a memory module may be smaller than the <code class="docutils literal notranslate"><span class="pre">physicalSize</span></code> member of <a class="reference internal" href="../apis/memory.html#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a>, for example when the host can map only part of the device local memory.</p></li>
+<li><p>The free host visible memory is <code class="docutils literal notranslate"><span class="pre">hostVisibleSize</span></code> - <code class="docutils literal notranslate"><span class="pre">hostVisibleUsed</span></code>.</p></li>
+<li><p>Both members are 0 for memory modules that are not device local memory, and when the implementation cannot report them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hostVisibleUsed</span></code> is 0 if the implementation can report <code class="docutils literal notranslate"><span class="pre">hostVisibleSize</span></code> but not the memory in use. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32zes_mem_host_visible_ext_state_t5stypeE">
+<span id="_CPPv3N32zes_mem_host_visible_ext_state_t5stypeE"></span><span id="_CPPv2N32zes_mem_host_visible_ext_state_t5stypeE"></span><span id="zes_mem_host_visible_ext_state_t::stype__zes_structure_type_t"></span><span class="target" id="structzes__mem__host__visible__ext__state__t_1a66e4dd7f763e14852db97effc04bf194"></span><a class="reference internal" href="../apis/data_types.html#zes-structure-type-t" title="zes_structure_type_t"><span class="n"><span class="pre">zes_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N32zes_mem_host_visible_ext_state_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32zes_mem_host_visible_ext_state_t5pNextE">
+<span id="_CPPv3N32zes_mem_host_visible_ext_state_t5pNextE"></span><span id="_CPPv2N32zes_mem_host_visible_ext_state_t5pNextE"></span><span id="zes_mem_host_visible_ext_state_t::pNext__voidCP"></span><span class="target" id="structzes__mem__host__visible__ext__state__t_1a967542166a6fb4b65063234fa6a0f092"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N32zes_mem_host_visible_ext_state_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE">
+<span id="_CPPv3N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE"></span><span id="_CPPv2N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE"></span><span id="zes_mem_host_visible_ext_state_t::hostVisibleSize__uint64_t"></span><span class="target" id="structzes__mem__host__visible__ext__state__t_1ad650745366e809d21dd5e5abe6fb9f12"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hostVisibleSize</span></span></span><a class="headerlink" href="#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleSizeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] size in bytes of the portion of the memory module that the host can access directly. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE">
+<span id="_CPPv3N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE"></span><span id="_CPPv2N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE"></span><span id="zes_mem_host_visible_ext_state_t::hostVisibleUsed__uint64_t"></span><span class="target" id="structzes__mem__host__visible__ext__state__t_1aaabda4e302c809a9cd94b0f38eafed39"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hostVisibleUsed</span></span></span><a class="headerlink" href="#_CPPv4N32zes_mem_host_visible_ext_state_t15hostVisibleUsedE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] estimate in bytes of the host visible portion of the memory module that is currently in use. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
 </section>
 </section>
 
@@ -614,7 +723,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Structures <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-memory-vendor-info-ext-properties-t">zes_memory_vendor_info_ext_properties_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Structures <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="memory.html#zes-memory-vendor-info-ext-properties-t">zes_memory_vendor_info_ext_properties_t</a></li><li><a href="memory.html#zes-mem-critical-temp-ext-properties-t">zes_mem_critical_temp_ext_properties_t</a></li><li><a href="memory.html#zes-mem-host-visible-ext-state-t">zes_mem_host_visible_ext_state_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

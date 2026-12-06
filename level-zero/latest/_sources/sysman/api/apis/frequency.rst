@@ -1,7 +1,7 @@
 ============================================================
 Frequency
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Frequency Handles
@@ -134,6 +134,7 @@ zes_freq_throttle_reason_flags_t
 
 .. doxygenenum:: zes_freq_throttle_reason_flag_t
     :project: LevelZero
+
 
 
  

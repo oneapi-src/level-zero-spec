@@ -1,7 +1,7 @@
 ============================================================
 Event - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -66,6 +66,7 @@ ze_event_query_kernel_timestamps_ext_flags_t
 
 .. doxygenenum:: ze_event_query_kernel_timestamps_ext_flag_t
     :project: LevelZero
+
 
 
  

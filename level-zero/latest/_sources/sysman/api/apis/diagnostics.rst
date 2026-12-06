@@ -1,7 +1,7 @@
 ============================================================
 Diagnostics
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Diagnostics Handles
@@ -92,6 +92,7 @@ zes_diag_result_t
 
 .. doxygenenum:: zes_diag_result_t
     :project: LevelZero
+
 
 
  

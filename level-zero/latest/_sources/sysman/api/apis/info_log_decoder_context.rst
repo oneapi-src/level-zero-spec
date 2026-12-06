@@ -1,7 +1,7 @@
 ============================================================
 Info Log Decoder Context
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Info Log Decoder Context Handles
@@ -26,6 +26,7 @@ zes_info_log_decoder_context_handle_t
 .. cpp:type:: zes_info_log_decoder_context_handle_t
 
     Handle for a Sysman info log decoder context.
+
 
 
 

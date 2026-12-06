@@ -1,7 +1,7 @@
 ============================================================
 Command List - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -214,6 +214,7 @@ ze_mutable_command_list_exp_flags_t
 
 .. doxygenenum:: ze_mutable_command_list_exp_flag_t
     :project: LevelZero
+
 
 
  

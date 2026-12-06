@@ -1,7 +1,7 @@
 ============================================================
 Overclock
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Overclock Handles
@@ -272,6 +272,7 @@ zes_vf_array_type_t
 
 .. doxygenenum:: zes_vf_array_type_t
     :project: LevelZero
+
 
 
  

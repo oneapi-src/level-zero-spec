@@ -1,7 +1,7 @@
 ============================================================
 Driver
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Driver Handles
@@ -167,6 +167,7 @@ ze_ipc_property_flags_t
 
 .. doxygenenum:: ze_ipc_property_flag_t
     :project: LevelZero
+
 
 
  

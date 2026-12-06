@@ -1,7 +1,7 @@
 ============================================================
 Command Queue
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Command Queue Handles
@@ -210,6 +210,7 @@ ze_command_queue_priority_t
 
 .. doxygenenum:: ze_command_queue_priority_t
     :project: LevelZero
+
 
 
  

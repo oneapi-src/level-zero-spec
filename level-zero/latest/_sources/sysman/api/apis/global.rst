@@ -1,7 +1,7 @@
 ============================================================
 Global
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -46,6 +46,7 @@ zes_init_flags_t
 
 .. doxygenenum:: zes_init_flag_t
     :project: LevelZero
+
 
 
  

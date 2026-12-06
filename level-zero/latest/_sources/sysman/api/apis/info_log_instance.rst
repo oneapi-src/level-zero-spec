@@ -1,7 +1,7 @@
 ============================================================
 Info Log Instance
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Info Log Instance Handles
@@ -26,6 +26,7 @@ zes_info_log_instance_handle_t
 .. cpp:type:: zes_info_log_instance_handle_t
 
     Handle for a Sysman info log collection instance.
+
 
 
 

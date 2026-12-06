@@ -1,7 +1,7 @@
 ============================================================
 Fabric Vertex - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -82,6 +82,7 @@ ze_fabric_vertex_exp_type_t
 
 .. doxygenenum:: ze_fabric_vertex_exp_type_t
     :project: LevelZero
+
 
 
  

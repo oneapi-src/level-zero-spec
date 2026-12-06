@@ -1,7 +1,7 @@
 ============================================================
 Command List
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -298,6 +298,7 @@ ze_memory_advice_t
 
 .. doxygenenum:: ze_memory_advice_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 RTAS Parallel Operation - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 RTAS Parallel Operation - Extension Handles
@@ -108,6 +108,7 @@ ze_rtas_parallel_operation_ext_flags_t
 
 .. doxygenenum:: ze_rtas_parallel_operation_ext_flag_t
     :project: LevelZero
+
 
 
  

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Module &#8212; Level Zero Specification v1.21.26</title>
+    <title>Module &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Image" href="image.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -527,6 +527,10 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv423zeModuleGetDeviceHandle18ze_module_handle_tP18ze_device_handle_t"><code class="docutils literal notranslate"><span class="pre">zeModuleGetDeviceHandle()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zemodulecheckcompatibility">zeModuleCheckCompatibility</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv426zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t"><code class="docutils literal notranslate"><span class="pre">zeModuleCheckCompatibility()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-enums">Module Enums</a><ul class="nav section-nav flex-column">
@@ -546,6 +550,15 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv425ze_module_property_flag_t"><code class="docutils literal notranslate"><span class="pre">ze_module_property_flag_t</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N25ze_module_property_flag_t31ZE_MODULE_PROPERTY_FLAG_IMPORTSE"><code class="docutils literal notranslate"><span class="pre">ZE_MODULE_PROPERTY_FLAG_IMPORTS</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N25ze_module_property_flag_t36ZE_MODULE_PROPERTY_FLAG_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZE_MODULE_PROPERTY_FLAG_FORCE_UINT32</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-module-compatibility-result-t">ze_module_compatibility_result_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv432ze_module_compatibility_result_t"><code class="docutils literal notranslate"><span class="pre">ze_module_compatibility_result_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE"><code class="docutils literal notranslate"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE"><code class="docutils literal notranslate"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E"><code class="docutils literal notranslate"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -584,6 +597,15 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-module-compatibility-properties-t">ze_module_compatibility_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv436ze_module_compatibility_properties_t"><code class="docutils literal notranslate"><span class="pre">ze_module_compatibility_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N36ze_module_compatibility_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N36ze_module_compatibility_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N36ze_module_compatibility_properties_t6resultE"><code class="docutils literal notranslate"><span class="pre">result</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -599,7 +621,7 @@
                   
   <section id="module">
 <h1>Module<a class="headerlink" href="#module" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="module-handles">
 <h2>Module Handles<a class="headerlink" href="#module-handles" title="Link to this heading">#</a></h2>
 <section id="ze-module-handle-t">
@@ -1108,11 +1130,92 @@
 </dd></dl>
 
 </section>
+<section id="zemodulecheckcompatibility">
+<span id="id11"></span><h3>zeModuleCheckCompatibility<a class="headerlink" href="#zemodulecheckcompatibility" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t">
+<span id="_CPPv326zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t"></span><span id="_CPPv226zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t"></span><span id="zeModuleCheckCompatibility__ze_context_handle_t.ze_device_handle_t.ze_module_desc_tCP.ze_module_compatibility_properties_tP"></span><span class="target" id="ze__api_8h_1abae1c7ea2f417a21b4e8104bed8d8731"></span><span class="pre">ZE_APIEXPORT</span><span class="w"> </span><a class="reference internal" href="data_types.html#ze-result-t" title="ze_result_t"><span class="n"><span class="pre">ze_result_t</span></span></a><span class="w"> </span><span class="pre">ZE_APICALL</span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">zeModuleCheckCompatibility</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="context.html#ze-context-handle-t" title="ze_context_handle_t"><span class="n"><span class="pre">ze_context_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hContext</span></span>, <a class="reference internal" href="device.html#ze-device-handle-t" title="ze_device_handle_t"><span class="n"><span class="pre">ze_device_handle_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">hDevice</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#ze-module-desc-t" title="ze_module_desc_t"><span class="n"><span class="pre">ze_module_desc_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">desc</span></span>, <a class="reference internal" href="#ze-module-compatibility-properties-t" title="ze_module_compatibility_properties_t"><span class="n"><span class="pre">ze_module_compatibility_properties_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pCompatibilityProperties</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426zeModuleCheckCompatibility19ze_context_handle_t18ze_device_handle_tPK16ze_module_desc_tP36ze_module_compatibility_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Checks whether a module is compatible with a device, without creating the module. </p>
+<p><ul class="simple">
+<li><p>Checks whether a module created by <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> with the same hContext, hDevice and desc would be compatible with the device.</p></li>
+<li><p>The module is neither compiled nor created.</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a> indicates that the compatibility check was performed; the result of the check is returned in pCompatibilityProperties-&gt;result.</p></li>
+<li><p>If pCompatibilityProperties-&gt;result is <a class="reference internal" href="#ze__api_8h_1a4022f6212bdbaeef115fcafb75480735a90c52996bfa0e01e65612c40dcb3a31d"><span class="std std-ref">ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE</span></a>, <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> with the same arguments shall not fail due to an incompatibility between the module and the device. <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> may still fail for other reasons, e.g. a module build failure or insufficient memory.</p></li>
+<li><p>If pCompatibilityProperties-&gt;result is <a class="reference internal" href="#ze__api_8h_1a4022f6212bdbaeef115fcafb75480735a39710d6d6118aa64fa9c7a6eb878ec70"><span class="std std-ref">ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE</span></a>, <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a> with the same arguments shall fail.</p></li>
+<li><p>desc-&gt;pBuildFlags is ignored.</p></li>
+<li><p>desc-&gt;pConstants must be nullptr; the check describes the module without specialization constants.</p></li>
+<li><p>If <a class="reference internal" href="../experimental/module.html#ze-module-program-exp-desc-t"><span class="std std-ref">ze_module_program_exp_desc_t</span></a> is chained to desc, the module is compatible only if all of its inputs are compatible with the device. Linking between the inputs is not checked.</p></li>
+<li><p>The application may call this function from simultaneous threads.</p></li>
+<li><p>The implementation of this function must be thread-safe.</p></li>
+</ul>
+</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>hContext</strong> – [in] handle of the context object </p></li>
+<li><p><strong>hDevice</strong> – [in] handle of the device </p></li>
+<li><p><strong>desc</strong> – [in] pointer to module descriptor, as passed to <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a></p></li>
+<li><p><strong>pCompatibilityProperties</strong> – [in,out] pointer to module compatibility properties </p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767ae892446ebfef04994eaa45d020c528cd"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aed109126c34c65188f22b5bdb6c4c37f"><span class="std std-ref">ZE_RESULT_ERROR_UNINITIALIZED</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1068b875393bd04173ce6d2810189890"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_LOST</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a92f42c5377d848e194d8c5cf37726c48"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_HOST_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a5bab92487a6c32ddc14770ca229ed6e5"><span class="std std-ref">ZE_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a42c974b1c60eb3e9860c74dd61d915b1"><span class="std std-ref">ZE_RESULT_ERROR_DEPENDENCY_UNAVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1b995cf7bdf9294d54b496f4957dbf5c"><span class="std std-ref">ZE_RESULT_ERROR_INSUFFICIENT_PERMISSIONS</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767aa5ffefdd605ca01b9bb98fb54b0d289f"><span class="std std-ref">ZE_RESULT_ERROR_NOT_AVAILABLE</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8da51b2d5ba4b6a3847a0a4b310ee7ef"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_REQUIRES_RESET</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8a2441426a3f9c8af1190f0636552206"><span class="std std-ref">ZE_RESULT_ERROR_DEVICE_IN_LOW_POWER_STATE</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a1c36e23d54f606922dbfa1e51c507e99"><span class="std std-ref">ZE_RESULT_ERROR_UNKNOWN</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a21376db55e4a4577d2b527dfcd6bb381"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_HANDLE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hContext</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">hDevice</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a90dc7f955a711ba2377da3125672400f"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NULL_POINTER</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">desc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">desc-&gt;pInputModule</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">==</span> <span class="pre">pCompatibilityProperties</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767af36d7426d6ba8735c9966ceef575d087"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ENUMERATION</span></a><ul>
+<li><p><code class="docutils literal notranslate"><a class="reference internal" href="#ze__api_8h_1ada45cd6433ed2ff26cb9b349fe6f5b3aa9d6a0e792b38389a1f48744c08cf4057"><span class="std std-ref"><span class="pre">ZE_MODULE_FORMAT_OCLC</span></span></a> <span class="pre">&lt;</span> <span class="pre">desc-&gt;format</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a3f4c6fa3cb126a9b3578793b06b8d390"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_ENUMERATION</span></a></p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767abd44c7f0e529e6d4c761342c71d84b29"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_NATIVE_BINARY</span></a><ul>
+<li><p>the input module is malformed or of an unrecognized format</p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a743b17f38be52772c5f67c4101638193"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_SIZE</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">==</span> <span class="pre">desc-&gt;inputSize</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a8cd1b74592e87a5e23410e3424de7f05"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span> <span class="pre">!=</span> <span class="pre">desc-&gt;pConstants</span></code></p></li>
+</ul>
+</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1a3ea791bcf22ddfc1d413579b12c22767a0a804d6947134bd553649e7787b72c14"><span class="std std-ref">ZE_RESULT_ERROR_UNSUPPORTED_FEATURE</span></a><ul>
+<li><p>an extension structure chained to pCompatibilityProperties is not supported </p></li>
+</ul>
+</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 <section id="module-enums">
 <h2>Module Enums<a class="headerlink" href="#module-enums" title="Link to this heading">#</a></h2>
 <section id="ze-module-format-t">
-<span id="id11"></span><h3>ze_module_format_t<a class="headerlink" href="#ze-module-format-t" title="Link to this heading">#</a></h3>
+<span id="id12"></span><h3>ze_module_format_t<a class="headerlink" href="#ze-module-format-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1158,7 +1261,7 @@
 
 </section>
 <section id="ze-module-property-flags-t">
-<span id="id12"></span><h3>ze_module_property_flags_t<a class="headerlink" href="#ze-module-property-flags-t" title="Link to this heading">#</a></h3>
+<span id="id13"></span><h3>ze_module_property_flags_t<a class="headerlink" href="#ze-module-property-flags-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1190,11 +1293,45 @@
 </dd></dl>
 
 </section>
+<section id="ze-module-compatibility-result-t">
+<span id="id14"></span><h3>ze_module_compatibility_result_t<a class="headerlink" href="#ze-module-compatibility-result-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Member of:</strong> <a class="reference internal" href="#ze-module-compatibility-properties-t"><span class="std std-ref">ze_module_compatibility_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv432ze_module_compatibility_result_t">
+<span id="_CPPv332ze_module_compatibility_result_t"></span><span id="_CPPv232ze_module_compatibility_result_t"></span><span class="target" id="ze__api_8h_1a4022f6212bdbaeef115fcafb75480735"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ze_module_compatibility_result_t</span></span></span><a class="headerlink" href="#_CPPv432ze_module_compatibility_result_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Result of module compatibility check. </p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE">
+<span id="_CPPv3N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE"></span><span id="_CPPv2N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE"></span><span class="target" id="ze__api_8h_1a4022f6212bdbaeef115fcafb75480735a90c52996bfa0e01e65612c40dcb3a31d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLE</span></span></span><a class="headerlink" href="#_CPPv4N32ze_module_compatibility_result_t41ZE_MODULE_COMPATIBILITY_RESULT_COMPATIBLEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>module is compatible with the device </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE">
+<span id="_CPPv3N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE"></span><span id="_CPPv2N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE"></span><span class="target" id="ze__api_8h_1a4022f6212bdbaeef115fcafb75480735a39710d6d6118aa64fa9c7a6eb878ec70"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLE</span></span></span><a class="headerlink" href="#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_INCOMPATIBLEE" title="Link to this definition">#</a><br /></dt>
+<dd><p>module is not compatible with the device </p>
+</dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E">
+<span id="_CPPv3N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E"></span><span id="_CPPv2N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E"></span><span class="target" id="ze__api_8h_1a4022f6212bdbaeef115fcafb75480735afefbc7e9e1ff242eb79aaaf6bcfe1a03"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32</span></span></span><a class="headerlink" href="#_CPPv4N32ze_module_compatibility_result_t43ZE_MODULE_COMPATIBILITY_RESULT_FORCE_UINT32E" title="Link to this definition">#</a><br /></dt>
+<dd><p>Value marking end of ZE_MODULE_COMPATIBILITY_RESULT_* ENUMs. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 </section>
 <section id="module-structures">
 <h2>Module Structures<a class="headerlink" href="#module-structures" title="Link to this heading">#</a></h2>
 <section id="ze-module-constants-t">
-<span id="id13"></span><h3>ze_module_constants_t<a class="headerlink" href="#ze-module-constants-t" title="Link to this heading">#</a></h3>
+<span id="id15"></span><h3>ze_module_constants_t<a class="headerlink" href="#ze-module-constants-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
@@ -1230,11 +1367,11 @@
 
 </section>
 <section id="ze-module-desc-t">
-<span id="id14"></span><h3>ze_module_desc_t<a class="headerlink" href="#ze-module-desc-t" title="Link to this heading">#</a></h3>
+<span id="id16"></span><h3>ze_module_desc_t<a class="headerlink" href="#ze-module-desc-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
-<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a></div>
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zemodulecreate"><span class="std std-ref">zeModuleCreate</span></a>, <a class="reference internal" href="#zemodulecheckcompatibility"><span class="std std-ref">zeModuleCheckCompatibility</span></a></div>
 </div>
 </div>
 <dl class="cpp struct">
@@ -1321,11 +1458,12 @@
 
 </section>
 <section id="ze-module-properties-t">
-<span id="id15"></span><h3>ze_module_properties_t<a class="headerlink" href="#ze-module-properties-t" title="Link to this heading">#</a></h3>
+<span id="id17"></span><h3>ze_module_properties_t<a class="headerlink" href="#ze-module-properties-t" title="Link to this heading">#</a></h3>
 <p class="api-version"><em>Added in version 1.0</em></p>
 <div class="api-usage docutils container">
 <div class="line-block">
 <div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zemodulegetproperties"><span class="std std-ref">zeModuleGetProperties</span></a></div>
+<div class="line"><strong>pNext may point to:</strong> <a class="reference internal" href="../extensions/module.html#ze-module-igca-target-ext-properties-t"><span class="std std-ref">ze_module_igca_target_ext_properties_t</span></a></div>
 </div>
 </div>
 <dl class="cpp struct">
@@ -1350,6 +1488,47 @@
 <dt class="sig sig-object cpp" id="_CPPv4N22ze_module_properties_t5flagsE">
 <span id="_CPPv3N22ze_module_properties_t5flagsE"></span><span id="_CPPv2N22ze_module_properties_t5flagsE"></span><span id="ze_module_properties_t::flags__ze_module_property_flags_t"></span><span class="target" id="structze__module__properties__t_1a4e110d0f5e75876fb634f3514fc4e1ec"></span><a class="reference internal" href="#ze-module-property-flags-t" title="ze_module_property_flags_t"><span class="n"><span class="pre">ze_module_property_flags_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#_CPPv4N22ze_module_properties_t5flagsE" title="Link to this definition">#</a><br /></dt>
 <dd><p>[out] 0 (none) or a valid combination of <a class="reference internal" href="#ze__api_8h_1a60e368622444eeb9aee94699daa51bd0"><span class="std std-ref">ze_module_property_flag_t</span></a></p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="ze-module-compatibility-properties-t">
+<span id="id18"></span><h3>ze_module_compatibility_properties_t<a class="headerlink" href="#ze-module-compatibility-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Used by:</strong> <a class="reference internal" href="#zemodulecheckcompatibility"><span class="std std-ref">zeModuleCheckCompatibility</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv436ze_module_compatibility_properties_t">
+<span id="_CPPv336ze_module_compatibility_properties_t"></span><span id="_CPPv236ze_module_compatibility_properties_t"></span><span id="ze_module_compatibility_properties_t"></span><span class="target" id="structze__module__compatibility__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ze_module_compatibility_properties_t</span></span></span><a class="headerlink" href="#_CPPv436ze_module_compatibility_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Module compatibility properties. </p>
+<p><ul class="simple">
+<li><p>This structure is returned from <a class="reference internal" href="#zemodulecheckcompatibility"><span class="std std-ref">zeModuleCheckCompatibility</span></a>.</p></li>
+<li><p>Extension structures may be chained via <code class="docutils literal notranslate"><span class="pre">pNext</span></code> to return additional properties of the module. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36ze_module_compatibility_properties_t5stypeE">
+<span id="_CPPv3N36ze_module_compatibility_properties_t5stypeE"></span><span id="_CPPv2N36ze_module_compatibility_properties_t5stypeE"></span><span id="ze_module_compatibility_properties_t::stype__ze_structure_type_t"></span><span class="target" id="structze__module__compatibility__properties__t_1a247db3f11898dbaa9deb32d071632f33"></span><a class="reference internal" href="data_types.html#ze-structure-type-t" title="ze_structure_type_t"><span class="n"><span class="pre">ze_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N36ze_module_compatibility_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36ze_module_compatibility_properties_t5pNextE">
+<span id="_CPPv3N36ze_module_compatibility_properties_t5pNextE"></span><span id="_CPPv2N36ze_module_compatibility_properties_t5pNextE"></span><span id="ze_module_compatibility_properties_t::pNext__voidP"></span><span class="target" id="structze__module__compatibility__properties__t_1a5d6767bea278682be437088f90e65967"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N36ze_module_compatibility_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36ze_module_compatibility_properties_t6resultE">
+<span id="_CPPv3N36ze_module_compatibility_properties_t6resultE"></span><span id="_CPPv2N36ze_module_compatibility_properties_t6resultE"></span><span id="ze_module_compatibility_properties_t::result__ze_module_compatibility_result_t"></span><span class="target" id="structze__module__compatibility__properties__t_1a4bcc751c25b66dce471ee5f3ffa152aa"></span><a class="reference internal" href="#ze-module-compatibility-result-t" title="ze_module_compatibility_result_t"><span class="n"><span class="pre">ze_module_compatibility_result_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">result</span></span></span><a class="headerlink" href="#_CPPv4N36ze_module_compatibility_properties_t6resultE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] result of the compatibility check </p>
 </dd></dl>
 
 </div>
@@ -1404,7 +1583,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Handles <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-handle-t">ze_module_handle_t</a></li></ul></details><details class="ctoc-group" open><summary>Functions <span class="ctoc-count">9</span></summary><div class="ctoc-prefix">zeModule</div><ul class="ctoc-list"><li><a href="module.html#zemodulecreate">&hellip;Create</a></li><li><a href="module.html#zemoduledestroy">&hellip;Destroy</a></li><li><a href="module.html#zemoduledynamiclink">&hellip;DynamicLink</a></li><li><a href="module.html#zemodulegetnativebinary">&hellip;GetNativeBinary</a></li><li><a href="module.html#zemodulegetglobalpointer">&hellip;GetGlobalPointer</a></li><li><a href="module.html#zemodulegetkernelnames">&hellip;GetKernelNames</a></li><li><a href="module.html#zemodulegetproperties">&hellip;GetProperties</a></li><li><a href="module.html#zemodulegetfunctionpointer">&hellip;GetFunctionPointer</a></li><li><a href="module.html#zemodulegetdevicehandle">&hellip;GetDeviceHandle</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">2</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-format-t">ze_module_format_t</a></li><li><a href="module.html#ze-module-property-flags-t">ze_module_property_flags_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-constants-t">ze_module_constants_t</a></li><li><a href="module.html#ze-module-desc-t">ze_module_desc_t</a></li><li><a href="module.html#ze-module-properties-t">ze_module_properties_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Handles <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-handle-t">ze_module_handle_t</a></li></ul></details><details class="ctoc-group" open><summary>Functions <span class="ctoc-count">10</span></summary><div class="ctoc-prefix">zeModule</div><ul class="ctoc-list"><li><a href="module.html#zemodulecreate">&hellip;Create</a></li><li><a href="module.html#zemoduledestroy">&hellip;Destroy</a></li><li><a href="module.html#zemoduledynamiclink">&hellip;DynamicLink</a></li><li><a href="module.html#zemodulegetnativebinary">&hellip;GetNativeBinary</a></li><li><a href="module.html#zemodulegetglobalpointer">&hellip;GetGlobalPointer</a></li><li><a href="module.html#zemodulegetkernelnames">&hellip;GetKernelNames</a></li><li><a href="module.html#zemodulegetproperties">&hellip;GetProperties</a></li><li><a href="module.html#zemodulegetfunctionpointer">&hellip;GetFunctionPointer</a></li><li><a href="module.html#zemodulegetdevicehandle">&hellip;GetDeviceHandle</a></li><li><a href="module.html#zemodulecheckcompatibility">&hellip;CheckCompatibility</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">3</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-format-t">ze_module_format_t</a></li><li><a href="module.html#ze-module-property-flags-t">ze_module_property_flags_t</a></li><li><a href="module.html#ze-module-compatibility-result-t">ze_module_compatibility_result_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">4</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-module-constants-t">ze_module_constants_t</a></li><li><a href="module.html#ze-module-desc-t">ze_module_desc_t</a></li><li><a href="module.html#ze-module-properties-t">ze_module_properties_t</a></li><li><a href="module.html#ze-module-compatibility-properties-t">ze_module_compatibility_properties_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

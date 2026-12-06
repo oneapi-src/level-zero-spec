@@ -1,7 +1,7 @@
 ============================================================
 Metric Query Pool
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Query Pool Handles
@@ -79,6 +79,7 @@ zet_metric_query_pool_type_t
 
 .. doxygenenum:: zet_metric_query_pool_type_t
     :project: LevelZero
+
 
 
  

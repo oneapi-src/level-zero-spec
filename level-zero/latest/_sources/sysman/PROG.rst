@@ -1460,22 +1460,98 @@ When the health state of a memory module changes, the event
 The following functions provide access to information about the device
 memory modules:
 
-+--------------------------------------+-----------------------------------+
-| Function                             | Description                       |
-+======================================+===================================+
-| :ref:`zesDeviceEnumMemoryModules`\() | Enumerate the memory modules.     |
-+--------------------------------------+-----------------------------------+
-| :ref:`zesMemoryGetProperties`\()     | Find out the type of memory and   |
-|                                      | maximum physical memory of a      |
-|                                      | module.                           |
-+--------------------------------------+-----------------------------------+
-| :ref:`zesMemoryGetBandwidth`\()      | Returns memory bandwidth counters |
-|                                      | for a module.                     |
-+--------------------------------------+-----------------------------------+
-| :ref:`zesMemoryGetState`\()          | Returns the currently health free |
-|                                      | memory and total physical memory  |
-|                                      | for a memory module.              |
-+--------------------------------------+-----------------------------------+
++---------------------------------------------+-----------------------------------+
+| Function                                    | Description                       |
++=============================================+===================================+
+| :ref:`zesDeviceEnumMemoryModules`\()        | Enumerate the memory modules.     |
++---------------------------------------------+-----------------------------------+
+| :ref:`zesMemoryGetProperties`\()            | Find out the type of memory and   |
+|                                             | maximum physical memory of a      |
+|                                             | module.                           |
++---------------------------------------------+-----------------------------------+
+| :ref:`zesMemoryGetBandwidth`\()             | Returns memory bandwidth counters |
+|                                             | for a module.                     |
++---------------------------------------------+-----------------------------------+
+| :ref:`zesMemoryGetState`\()                 | Returns the currently health free |
+|                                             | memory and total physical memory  |
+|                                             | for a memory module.              |
++---------------------------------------------+-----------------------------------+
+| :ref:`zesMemoryBandwidthSampleGet`\()       | Take a memory bandwidth sample of |
+|                                             | a module.                         |
++---------------------------------------------+-----------------------------------+
+| :ref:`zesMemoryBandwidthSampleCalculate`\() | Compute the memory bandwidth      |
+|                                             | between two samples.              |
++---------------------------------------------+-----------------------------------+
+
+Memory Bandwidth Samples
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The application can get the read and write bandwidth of a memory module over an
+interval of its choice. It takes a sample at the start and at the end of the interval
+with :ref:`zesMemoryBandwidthSampleGet`\. A sample holds the raw bandwidth counters of the
+memory module and the time at which they were read. Its content is opaque to the
+application. The application then passes both samples to
+:ref:`zesMemoryBandwidthSampleCalculate`\, which returns the read and write bandwidth between
+them in :ref:`zes-mem-bandwidth-sample-result-t`\.
+
+The bandwidth counters of the device wrap around. The result is valid only if the two
+samples are taken no more than ``maxSampleIntervalUs`` microseconds apart, and it is
+accurate if they are taken at least ``minSampleIntervalUs`` microseconds apart, as
+reported in :ref:`zes-mem-bandwidth-sample-properties-t`\.
+
+To get the size of a sample and the minimum and maximum interval between two samples, pass
+:ref:`zes-mem-bandwidth-sample-properties-t` to :ref:`zesMemoryGetProperties` as the ``pNext``
+member of :ref:`zes-mem-properties-t`\. Then allocate two buffers of ``sampleSize`` bytes, take a
+sample at the start and at the end of the interval, and pass both samples to
+:ref:`zesMemoryBandwidthSampleCalculate`\.
+
+.. parsed-literal::
+
+    :ref:`zes-mem-bandwidth-sample-properties-t` sampleProps = {};
+    sampleProps.stype = :ref:`ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES <zes-structure-type-t>`\;
+    sampleProps.pNext = nullptr;
+
+    :ref:`zes-mem-properties-t` memProps = {};
+    memProps.stype = :ref:`ZES_STRUCTURE_TYPE_MEM_PROPERTIES <zes-structure-type-t>`\;
+    memProps.pNext = &sampleProps;
+
+    if (:ref:`zesMemoryGetProperties`\(hMemory, &memProps) != :ref:`ZE_RESULT_SUCCESS <ze-result-t>` ||
+        sampleProps.sampleSize == 0) {
+        // memory bandwidth samples are not supported on this memory module
+        return;
+    }
+
+    size_t sampleSize = sampleProps.sampleSize;
+    void* pSampleStart = malloc(sampleSize);
+    void* pSampleEnd = malloc(sampleSize);
+
+    :ref:`zesMemoryBandwidthSampleGet`\(hMemory, sampleSize, pSampleStart);
+
+    // ... run the workload; take the end sample at least minSampleIntervalUs
+    // and no more than maxSampleIntervalUs microseconds after the start sample ...
+
+    :ref:`zesMemoryBandwidthSampleGet`\(hMemory, sampleSize, pSampleEnd);
+
+    :ref:`zes-mem-bandwidth-sample-result-t` bandwidth = {};
+    bandwidth.stype = :ref:`ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT <zes-structure-type-t>`\;
+    bandwidth.pNext = nullptr;
+
+    :ref:`ze-result-t` result = :ref:`zesMemoryBandwidthSampleCalculate`\(hMemory, sampleSize,
+            pSampleStart, pSampleEnd, &bandwidth);
+    if (result == :ref:`ZE_RESULT_SUCCESS <ze-result-t>`\) {
+        output("    Interval:          %" PRIu64 " us\\n", bandwidth.intervalUs);
+        output("    Read bandwidth:    %" PRIu64 " bytes/s\\n", bandwidth.readBandwidth);
+        output("    Write bandwidth:   %" PRIu64 " bytes/s\\n", bandwidth.writeBandwidth);
+    } else if (result == :ref:`ZE_RESULT_ERROR_INVALID_ARGUMENT <ze-result-t>`\) {
+        // the samples were taken more than maxSampleIntervalUs microseconds apart
+        // and the counters may have wrapped around; take new samples
+    }
+
+    free(pSampleStart);
+    free(pSampleEnd);
+
+To keep measuring, the application can reuse the end sample of one interval as the start
+sample of the next interval.
 
 .. _Fabric-Port:
 

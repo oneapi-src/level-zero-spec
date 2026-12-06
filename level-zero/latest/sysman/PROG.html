@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Sysman Programming Guide &#8212; Level Zero Specification v1.21.26</title>
+    <title>Sysman Programming Guide &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Tools Programming Guide" href="../tools/PROG.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -515,7 +515,10 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-engine-groups">Operations on engine groups</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-standby-domains">Operations on standby domains</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-firmwares">Operations on firmwares</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-memory-modules">Querying Memory Modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-memory-modules">Querying Memory Modules</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-bandwidth-samples">Memory Bandwidth Samples</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-fabric-ports">Operations on Fabric ports</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-temperature">Querying temperature</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-power-supplies">Operations on power supplies</a></li>
@@ -2128,9 +2131,80 @@ for a module.</p></td>
 memory and total physical memory
 for a memory module.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>()</p></td>
+<td><p>Take a memory bandwidth sample of
+a module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a>()</p></td>
+<td><p>Compute the memory bandwidth
+between two samples.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+<section id="memory-bandwidth-samples">
+<h4>Memory Bandwidth Samples<a class="headerlink" href="#memory-bandwidth-samples" title="Link to this heading">#</a></h4>
+<p>The application can get the read and write bandwidth of a memory module over an
+interval of its choice. It takes a sample at the start and at the end of the interval
+with <a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>. A sample holds the raw bandwidth counters of the
+memory module and the time at which they were read. Its content is opaque to the
+application. The application then passes both samples to
+<a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a>, which returns the read and write bandwidth between
+them in <a class="reference internal" href="api/apis/memory.html#zes-mem-bandwidth-sample-result-t"><span class="std std-ref">zes_mem_bandwidth_sample_result_t</span></a>.</p>
+<p>The bandwidth counters of the device wrap around. The result is valid only if the two
+samples are taken no more than <code class="docutils literal notranslate"><span class="pre">maxSampleIntervalUs</span></code> microseconds apart, and it is
+accurate if they are taken at least <code class="docutils literal notranslate"><span class="pre">minSampleIntervalUs</span></code> microseconds apart, as
+reported in <a class="reference internal" href="api/apis/memory.html#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a>.</p>
+<p>To get the size of a sample and the minimum and maximum interval between two samples, pass
+<a class="reference internal" href="api/apis/memory.html#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a> to <a class="reference internal" href="api/apis/memory.html#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a> as the <code class="docutils literal notranslate"><span class="pre">pNext</span></code>
+member of <a class="reference internal" href="api/apis/memory.html#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a>. Then allocate two buffers of <code class="docutils literal notranslate"><span class="pre">sampleSize</span></code> bytes, take a
+sample at the start and at the end of the interval, and pass both samples to
+<a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a>.</p>
+<pre class="literal-block"><a class="reference internal" href="api/apis/memory.html#zes-mem-bandwidth-sample-properties-t"><span class="std std-ref">zes_mem_bandwidth_sample_properties_t</span></a> sampleProps = {};
+sampleProps.stype = <a class="reference internal" href="api/apis/data_types.html#zes-structure-type-t"><span class="std std-ref">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_PROPERTIES</span></a>;
+sampleProps.pNext = nullptr;
+
+<a class="reference internal" href="api/apis/memory.html#zes-mem-properties-t"><span class="std std-ref">zes_mem_properties_t</span></a> memProps = {};
+memProps.stype = <a class="reference internal" href="api/apis/data_types.html#zes-structure-type-t"><span class="std std-ref">ZES_STRUCTURE_TYPE_MEM_PROPERTIES</span></a>;
+memProps.pNext = &amp;sampleProps;
+
+if (<a class="reference internal" href="api/apis/memory.html#zesmemorygetproperties"><span class="std std-ref">zesMemoryGetProperties</span></a>(hMemory, &amp;memProps) != <a class="reference internal" href="../core/api/apis/data_types.html#ze-result-t"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a> ||
+    sampleProps.sampleSize == 0) {
+    // memory bandwidth samples are not supported on this memory module
+    return;
+}
+
+size_t sampleSize = sampleProps.sampleSize;
+void* pSampleStart = malloc(sampleSize);
+void* pSampleEnd = malloc(sampleSize);
+
+<a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>(hMemory, sampleSize, pSampleStart);
+
+// ... run the workload; take the end sample at least minSampleIntervalUs
+// and no more than maxSampleIntervalUs microseconds after the start sample ...
+
+<a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsampleget"><span class="std std-ref">zesMemoryBandwidthSampleGet</span></a>(hMemory, sampleSize, pSampleEnd);
+
+<a class="reference internal" href="api/apis/memory.html#zes-mem-bandwidth-sample-result-t"><span class="std std-ref">zes_mem_bandwidth_sample_result_t</span></a> bandwidth = {};
+bandwidth.stype = <a class="reference internal" href="api/apis/data_types.html#zes-structure-type-t"><span class="std std-ref">ZES_STRUCTURE_TYPE_MEM_BANDWIDTH_SAMPLE_RESULT</span></a>;
+bandwidth.pNext = nullptr;
+
+<a class="reference internal" href="../core/api/apis/data_types.html#ze-result-t"><span class="std std-ref">ze_result_t</span></a> result = <a class="reference internal" href="api/apis/memory.html#zesmemorybandwidthsamplecalculate"><span class="std std-ref">zesMemoryBandwidthSampleCalculate</span></a>(hMemory, sampleSize,
+        pSampleStart, pSampleEnd, &amp;bandwidth);
+if (result == <a class="reference internal" href="../core/api/apis/data_types.html#ze-result-t"><span class="std std-ref">ZE_RESULT_SUCCESS</span></a>) {
+    output(&quot;    Interval:          %&quot; PRIu64 &quot; us\n&quot;, bandwidth.intervalUs);
+    output(&quot;    Read bandwidth:    %&quot; PRIu64 &quot; bytes/s\n&quot;, bandwidth.readBandwidth);
+    output(&quot;    Write bandwidth:   %&quot; PRIu64 &quot; bytes/s\n&quot;, bandwidth.writeBandwidth);
+} else if (result == <a class="reference internal" href="../core/api/apis/data_types.html#ze-result-t"><span class="std std-ref">ZE_RESULT_ERROR_INVALID_ARGUMENT</span></a>) {
+    // the samples were taken more than maxSampleIntervalUs microseconds apart
+    // and the counters may have wrapped around; take new samples
+}
+
+free(pSampleStart);
+free(pSampleEnd);</pre>
+<p>To keep measuring, the application can reuse the end sample of one interval as the start
+sample of the next interval.</p>
+</section>
 </section>
 <section id="operations-on-fabric-ports">
 <span id="fabric-port"></span><h3>Operations on Fabric ports<a class="headerlink" href="#operations-on-fabric-ports" title="Link to this heading">#</a></h3>
@@ -3380,7 +3454,10 @@ fail.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-engine-groups">Operations on engine groups</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-standby-domains">Operations on standby domains</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-firmwares">Operations on firmwares</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-memory-modules">Querying Memory Modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-memory-modules">Querying Memory Modules</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-bandwidth-samples">Memory Bandwidth Samples</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-fabric-ports">Operations on Fabric ports</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-temperature">Querying temperature</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operations-on-power-supplies">Operations on power supplies</a></li>

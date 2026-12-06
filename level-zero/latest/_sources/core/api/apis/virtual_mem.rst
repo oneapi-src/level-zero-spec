@@ -1,7 +1,7 @@
 ============================================================
 Virtual Mem
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -121,6 +121,7 @@ ze_memory_access_attribute_t
 
 .. doxygenenum:: ze_memory_access_attribute_t
     :project: LevelZero
+
 
 
  

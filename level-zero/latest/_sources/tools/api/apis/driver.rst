@@ -1,7 +1,7 @@
 ============================================================
 Driver
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Driver Handles
@@ -24,6 +24,7 @@ zet_driver_handle_t
 .. cpp:type:: zet_driver_handle_t
 
     Handle to a driver instance.
+
 
 
 

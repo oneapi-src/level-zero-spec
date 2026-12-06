@@ -1,7 +1,7 @@
 ============================================================
 Data Types - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -129,6 +129,7 @@ zes_vf_management_exp_version_t
 
 .. doxygenenum:: zes_vf_management_exp_version_t
     :project: LevelZero
+
 
 
  

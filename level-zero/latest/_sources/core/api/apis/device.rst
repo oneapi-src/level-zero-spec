@@ -1,7 +1,7 @@
 ============================================================
 Device
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Device Handles
@@ -20,7 +20,7 @@ ze_device_handle_t
 .. container:: api-usage
 
    | **Obtained from:** :ref:`zeDeviceGet`, :ref:`zeDeviceGetRootDevice`, :ref:`zeDeviceGetSubDevices`, :ref:`zeCommandListGetDeviceHandle`, :ref:`zeMemGetAllocProperties`, :ref:`zeModuleGetDeviceHandle`, :ref:`zeFabricVertexGetDeviceExp`
-   | **Used by:** :raw-html:`<span class="api-usage-fold"><input type="checkbox" id="usage-ze-device-handle-t-3"><span class="api-usage-links">` :ref:`zeDeviceGetRootDevice`, :ref:`zeDeviceGetSubDevices`, :ref:`zeDeviceGetProperties`, :ref:`zeDeviceGetComputeProperties`, :ref:`zeDeviceGetModuleProperties`, :ref:`zeDeviceGetCommandQueueGroupProperties`, :ref:`zeDeviceGetMemoryProperties`, :ref:`zeDeviceGetMemoryAccessProperties`, :ref:`zeDeviceGetCacheProperties`, :ref:`zeDeviceGetImageProperties`, :ref:`zeDeviceGetExternalMemoryProperties`, :ref:`zeDeviceGetP2PProperties`, :ref:`zeDeviceCanAccessPeer`, :ref:`zeDeviceGetStatus`, :ref:`zeDeviceGetGlobalTimestamps`, :ref:`zeDeviceSynchronize`, :ref:`zeDeviceGetAggregatedCopyOffloadIncrementValue`, :ref:`zeDeviceGetCounterBasedEventMaxValue`, :ref:`zeDeviceGetRuntimeRequirements`, :ref:`zeDeviceGetRuntimeRequirementsKey`, :ref:`zeDeviceValidateRuntimeRequirements`, :ref:`zeContextCreateEx`, :ref:`zeCommandQueueCreate`, :ref:`zeCommandListCreate`, :ref:`zeCommandListCreateImmediate`, :ref:`zeContextSystemBarrier`, :ref:`zeCommandListAppendMemAdvise`, :ref:`zeEventPoolCreate`, :ref:`zeEventCounterBasedCreate`, :ref:`zeImageGetProperties`, :ref:`zeImageCreate`, :ref:`zeMemAllocShared`, :ref:`zeMemAllocDevice`, :ref:`zeMemOpenIpcHandle`, :ref:`zeMemSetAtomicAccessAttributeExp`, :ref:`zeMemGetAtomicAccessAttributeExp`, :ref:`zeModuleCreate`, :ref:`zeContextMakeMemoryResident`, :ref:`zeContextEvictMemory`, :ref:`zeContextMakeImageResident`, :ref:`zeContextEvictImage`, :ref:`zeSamplerCreate`, :ref:`zeVirtualMemQueryPageSize`, :ref:`zePhysicalMemCreate`, :ref:`zeDeviceReserveCacheExt`, :ref:`zeDeviceSetCacheAdviceExt`, :ref:`zeEventQueryTimestampsExp`, :ref:`zeImageViewCreateExt`, :ref:`zeImageViewCreateExp`, :ref:`zeDevicePciGetPropertiesExt`, :ref:`zeDeviceGetFabricVertexExp`, :ref:`zeEventQueryKernelTimestampsExt`, :ref:`zeMemGetPitchFor2dImage`, :ref:`zeDeviceImportExternalSemaphoreExt`, :ref:`zeDeviceGetVectorWidthPropertiesExt`, :ref:`zeDeviceGetCompilerInfo`, :ref:`zeDeviceGetCompilerInfoSupported` :raw-html:`</span><label for="usage-ze-device-handle-t-3"><span class="more">Show all 57</span><span class="less">Show less</span></label></span>`
+   | **Used by:** :raw-html:`<span class="api-usage-fold"><input type="checkbox" id="usage-ze-device-handle-t-3"><span class="api-usage-links">` :ref:`zeDeviceGetRootDevice`, :ref:`zeDeviceGetSubDevices`, :ref:`zeDeviceGetProperties`, :ref:`zeDeviceGetComputeProperties`, :ref:`zeDeviceGetModuleProperties`, :ref:`zeDeviceGetCommandQueueGroupProperties`, :ref:`zeDeviceGetMemoryProperties`, :ref:`zeDeviceGetMemoryAccessProperties`, :ref:`zeDeviceGetCacheProperties`, :ref:`zeDeviceGetImageProperties`, :ref:`zeDeviceGetExternalMemoryProperties`, :ref:`zeDeviceGetP2PProperties`, :ref:`zeDeviceCanAccessPeer`, :ref:`zeDeviceGetStatus`, :ref:`zeDeviceGetGlobalTimestamps`, :ref:`zeDeviceSynchronize`, :ref:`zeDeviceGetAggregatedCopyOffloadIncrementValue`, :ref:`zeDeviceGetCounterBasedEventMaxValue`, :ref:`zeDeviceGetRuntimeRequirements`, :ref:`zeDeviceGetRuntimeRequirementsKey`, :ref:`zeDeviceValidateRuntimeRequirements`, :ref:`zeContextCreateEx`, :ref:`zeCommandQueueCreate`, :ref:`zeCommandListCreate`, :ref:`zeCommandListCreateImmediate`, :ref:`zeContextSystemBarrier`, :ref:`zeCommandListAppendMemAdvise`, :ref:`zeEventPoolCreate`, :ref:`zeEventCounterBasedCreate`, :ref:`zeImageGetProperties`, :ref:`zeImageCreate`, :ref:`zeMemAllocShared`, :ref:`zeMemAllocDevice`, :ref:`zeMemOpenIpcHandle`, :ref:`zeMemSetAtomicAccessAttributeExp`, :ref:`zeMemGetAtomicAccessAttributeExp`, :ref:`zeModuleCreate`, :ref:`zeModuleCheckCompatibility`, :ref:`zeContextMakeMemoryResident`, :ref:`zeContextEvictMemory`, :ref:`zeContextMakeImageResident`, :ref:`zeContextEvictImage`, :ref:`zeSamplerCreate`, :ref:`zeVirtualMemQueryPageSize`, :ref:`zePhysicalMemCreate`, :ref:`zeDeviceReserveCacheExt`, :ref:`zeDeviceSetCacheAdviceExt`, :ref:`zeEventQueryTimestampsExp`, :ref:`zeImageViewCreateExt`, :ref:`zeImageViewCreateExp`, :ref:`zeDevicePciGetPropertiesExt`, :ref:`zeDeviceGetFabricVertexExp`, :ref:`zeEventQueryKernelTimestampsExt`, :ref:`zeMemGetPitchFor2dImage`, :ref:`zeDeviceImportExternalSemaphoreExt`, :ref:`zeDeviceGetVectorWidthPropertiesExt`, :ref:`zeDeviceGetCompilerInfo`, :ref:`zeDeviceGetCompilerInfoSupported` :raw-html:`</span><label for="usage-ze-device-handle-t-3"><span class="more">Show all 58</span><span class="less">Show less</span></label></span>`
    | **See also:** `Device (Programming Guide) <../../PROG.html#device>`__
 
 .. cpp:type:: ze_device_handle_t
@@ -641,6 +641,7 @@ ze_device_readonly_memory_capability_t
     :project: LevelZero
 
 
+
  
 Device Structures
 =================
@@ -737,7 +738,7 @@ ze_device_module_properties_t
 .. container:: api-usage
 
    | **Used by:** :ref:`zeDeviceGetModuleProperties`
-   | **pNext may point to:** :ref:`ze-device-raytracing-ext-properties-t`, :ref:`ze-float-atomic-ext-properties-t`, :ref:`ze-scheduling-hint-exp-properties-t`
+   | **pNext may point to:** :ref:`ze-device-raytracing-ext-properties-t`, :ref:`ze-float-atomic-ext-properties-t`, :ref:`ze-scheduling-hint-exp-properties-t`, :ref:`ze-device-igca-target-ext-properties-t`
 
 .. doxygenstruct:: ze_device_module_properties_t
     :project: LevelZero

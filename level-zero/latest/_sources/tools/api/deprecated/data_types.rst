@@ -1,7 +1,7 @@
 ============================================================
 Data Types - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -31,6 +31,7 @@ zet_api_tracing_exp_version_t
 
 .. doxygenenum:: zet_api_tracing_exp_version_t
     :project: LevelZero
+
 
 
  

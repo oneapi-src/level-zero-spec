@@ -1,7 +1,7 @@
 ============================================================
 Debug
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Debug Handles
@@ -300,6 +300,7 @@ zet_debug_regset_flags_t
 
 .. doxygenenum:: zet_debug_regset_flag_t
     :project: LevelZero
+
 
 
  

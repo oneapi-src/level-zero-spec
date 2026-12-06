@@ -1,7 +1,7 @@
 ============================================================
 Driver
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Driver Handles
@@ -176,6 +176,7 @@ zes_event_type_flags_t
 
 .. doxygenenum:: zes_event_type_flag_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 Metric Decoder - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Metric Decoder - Experimental Handles
@@ -70,6 +70,7 @@ zetMetricDecoderGetDecodableMetricsExp
 
 .. doxygenfunction:: zetMetricDecoderGetDecodableMetricsExp
     :project: LevelZero
+
 
 
 

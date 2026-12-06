@@ -1,7 +1,7 @@
 ============================================================
 Event Pool - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -34,6 +34,7 @@ ze_event_pool_counter_based_exp_flags_t
 
 .. doxygenenum:: ze_event_pool_counter_based_exp_flag_t
     :project: LevelZero
+
 
 
  

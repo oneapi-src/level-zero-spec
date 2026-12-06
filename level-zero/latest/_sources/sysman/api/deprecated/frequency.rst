@@ -1,7 +1,7 @@
 ============================================================
 Frequency - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -221,6 +221,7 @@ zes_oc_mode_t
 
 .. doxygenenum:: zes_oc_mode_t
     :project: LevelZero
+
 
 
  

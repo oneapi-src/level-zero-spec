@@ -1,7 +1,7 @@
 ============================================================
 Device - Deprecated
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -56,6 +56,7 @@ ze_rtas_format_exp_t
 
 .. doxygenenum:: ze_rtas_format_exp_t
     :project: LevelZero
+
 
 
  

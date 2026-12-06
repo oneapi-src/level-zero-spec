@@ -1,7 +1,7 @@
 ============================================================
 Power
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Power Handles
@@ -195,6 +195,7 @@ zes_limit_unit_t
 
 .. doxygenenum:: zes_limit_unit_t
     :project: LevelZero
+
 
 
  

@@ -1,7 +1,7 @@
 ============================================================
 Metric Group - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -137,6 +137,7 @@ zet_metric_group_type_exp_flags_t
 
 .. doxygenenum:: zet_metric_group_type_exp_flag_t
     :project: LevelZero
+
 
 
  

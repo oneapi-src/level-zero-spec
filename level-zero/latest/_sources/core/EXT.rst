@@ -173,6 +173,7 @@ List of Standard Core Extensions
     - :ref:`"ZE_extension_external_memmap_sysmem" <ZE_extension_external_memmap_sysmem>`
     - :ref:`"ZE_extension_float_atomics" <ZE_extension_float_atomics>`
     - :ref:`"ZE_extension_record_replay_graph" <ZE_extension_record_replay_graph>`
+    - :ref:`"ZE_extension_igca_target" <ZE_extension_igca_target>`
     - :ref:`"ZE_extension_image_copy" <ZE_extension_image_copy>`
     - :ref:`"ZE_extension_image_format_support" <ZE_extension_image_format_support>`
     - :ref:`"ZE_extension_image_query_alloc_properties" <ZE_extension_image_query_alloc_properties>`
@@ -204,12 +205,17 @@ List of Standard Sysman Extensions
     - :ref:`"ZES_extension_device_index" <ZES_extension_device_index>`
     - :ref:`"ZES_extension_device_gpu_topology" <ZES_extension_device_gpu_topology>`
     - :ref:`"ZES_extension_device_health" <ZES_extension_device_health>`
+    - :ref:`"ZES_extension_device_page_offline" <ZES_extension_device_page_offline>`
+    - :ref:`"ZES_extension_device_ras_cper_on_query" <ZES_extension_device_ras_cper_on_query>`
     - :ref:`"ZES_extension_device_soc_uid" <ZES_extension_device_soc_uid>`
     - :ref:`"ZES_extension_device_ecc_default_properties" <ZES_extension_device_ecc_default_properties>`
     - :ref:`"ZES_extension_engine_activity" <ZES_extension_engine_activity>`
     - :ref:`"ZES_extension_info_logs" <ZES_extension_info_logs>`
+    - :ref:`"ZES_extension_mem_critical_temp" <ZES_extension_mem_critical_temp>`
+    - :ref:`"ZES_extension_mem_host_visible_state" <ZES_extension_mem_host_visible_state>`
     - :ref:`"ZES_extension_memory_vendor_info" <ZES_extension_memory_vendor_info>`
     - :ref:`"ZES_extension_oem_serial_id" <ZES_extension_oem_serial_id>`
+    - :ref:`"ZES_extension_pci_config" <ZES_extension_pci_config>`
     - :ref:`"ZES_extension_pci_link_speed_downgrade" <ZES_extension_pci_link_speed_downgrade>`
     - :ref:`"ZES_extension_power_limits" <ZES_extension_power_limits>`
 

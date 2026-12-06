@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Module - Extensions &#8212; Level Zero Specification v1.21.26</title>
+    <title>Module - Extensions &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Image - Extensions" href="image.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -514,6 +514,16 @@
 </li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ze-module-igca-target-ext-properties-t">ze_module_igca_target_ext_properties_t</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv438ze_module_igca_target_ext_properties_t"><code class="docutils literal notranslate"><span class="pre">ze_module_igca_target_ext_properties_t</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_module_igca_target_ext_properties_t5stypeE"><code class="docutils literal notranslate"><span class="pre">stype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_module_igca_target_ext_properties_t5pNextE"><code class="docutils literal notranslate"><span class="pre">pNext</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_module_igca_target_ext_properties_t6targetE"><code class="docutils literal notranslate"><span class="pre">target</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N38ze_module_igca_target_ext_properties_t11featureSetsE"><code class="docutils literal notranslate"><span class="pre">featureSets</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -529,7 +539,7 @@
                   
   <section id="module-extensions">
 <h1>Module - Extensions<a class="headerlink" href="#module-extensions" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="module-extension-functions">
 <h2>Module - Extension Functions<a class="headerlink" href="#module-extension-functions" title="Link to this heading">#</a></h2>
 <section id="zemoduleinspectlinkageext">
@@ -684,6 +694,56 @@
 </dd></dl>
 
 </section>
+<section id="ze-module-igca-target-ext-properties-t">
+<span id="id4"></span><h3>ze_module_igca_target_ext_properties_t<a class="headerlink" href="#ze-module-igca-target-ext-properties-t" title="Link to this heading">#</a></h3>
+<p class="api-version"><em>Added in version 1.22</em></p>
+<div class="api-usage docutils container">
+<div class="line-block">
+<div class="line"><strong>Goes in pNext of:</strong> <a class="reference internal" href="../apis/module.html#ze-module-properties-t"><span class="std std-ref">ze_module_properties_t</span></a></div>
+</div>
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv438ze_module_igca_target_ext_properties_t">
+<span id="_CPPv338ze_module_igca_target_ext_properties_t"></span><span id="_CPPv238ze_module_igca_target_ext_properties_t"></span><span id="ze_module_igca_target_ext_properties_t"></span><span class="target" id="structze__module__igca__target__ext__properties__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ze_module_igca_target_ext_properties_t</span></span></span><a class="headerlink" href="#_CPPv438ze_module_igca_target_ext_properties_t" title="Link to this definition">#</a><br /></dt>
+<dd><p>Module IGCA target properties queried using <a class="reference internal" href="../apis/module.html#zemodulegetproperties"><span class="std std-ref">zeModuleGetProperties</span></a>. </p>
+<p><ul class="simple">
+<li><p>This structure may be returned from <a class="reference internal" href="../apis/module.html#zemodulegetproperties"><span class="std std-ref">zeModuleGetProperties</span></a>, via the <code class="docutils literal notranslate"><span class="pre">pNext</span></code> member of <a class="reference internal" href="../apis/module.html#ze-module-properties-t"><span class="std std-ref">ze_module_properties_t</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">featureSets</span></code> report the IGCA target of the compiled binary.</p></li>
+<li><p>The reported IGCA target may differ from the IGCA target of the device reported by <a class="reference internal" href="device.html#ze-device-igca-target-ext-properties-t"><span class="std std-ref">ze_device_igca_target_ext_properties_t</span></a>, since the driver may compile the module from an IL module with a compatible but not identical IGCA target.</p></li>
+<li><p><a class="reference internal" href="data_types.html#ze__api_8h_1ac17d13660c2691f1410dbd9565749535af296e23689a1427f86b114a1a9c344a0"><span class="std std-ref">ZE_IGCA_FEATURE_SET_EXT_FLAG_EXACT</span></a> is set in <code class="docutils literal notranslate"><span class="pre">featureSets</span></code> if the module uses features specific to its IGCA target.</p></li>
+<li><p>If the module has no IGCA target, both <code class="docutils literal notranslate"><span class="pre">target</span></code> and <code class="docutils literal notranslate"><span class="pre">featureSets</span></code> are set to 0. </p></li>
+</ul>
+</p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_module_igca_target_ext_properties_t5stypeE">
+<span id="_CPPv3N38ze_module_igca_target_ext_properties_t5stypeE"></span><span id="_CPPv2N38ze_module_igca_target_ext_properties_t5stypeE"></span><span id="ze_module_igca_target_ext_properties_t::stype__ze_structure_type_t"></span><span class="target" id="structze__module__igca__target__ext__properties__t_1a482714ad6aef5d4c8d470dd07e6db92f"></span><a class="reference internal" href="../apis/data_types.html#ze-structure-type-t" title="ze_structure_type_t"><span class="n"><span class="pre">ze_structure_type_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stype</span></span></span><a class="headerlink" href="#_CPPv4N38ze_module_igca_target_ext_properties_t5stypeE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in] type of this structure </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_module_igca_target_ext_properties_t5pNextE">
+<span id="_CPPv3N38ze_module_igca_target_ext_properties_t5pNextE"></span><span id="_CPPv2N38ze_module_igca_target_ext_properties_t5pNextE"></span><span id="ze_module_igca_target_ext_properties_t::pNext__voidP"></span><span class="target" id="structze__module__igca__target__ext__properties__t_1afc7edf20d1d7305d1353ce95b18f035c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">pNext</span></span></span><a class="headerlink" href="#_CPPv4N38ze_module_igca_target_ext_properties_t5pNextE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[in,out][optional] must be null or a pointer to an extension-specific structure (i.e. contains stype and pNext). </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_module_igca_target_ext_properties_t6targetE">
+<span id="_CPPv3N38ze_module_igca_target_ext_properties_t6targetE"></span><span id="_CPPv2N38ze_module_igca_target_ext_properties_t6targetE"></span><span id="ze_module_igca_target_ext_properties_t::target__uint32_t"></span><span class="target" id="structze__module__igca__target__ext__properties__t_1a799e2f34c48b3318b48a70b36d71b278"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">target</span></span></span><a class="headerlink" href="#_CPPv4N38ze_module_igca_target_ext_properties_t6targetE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] Numeric IGCA target of the module </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N38ze_module_igca_target_ext_properties_t11featureSetsE">
+<span id="_CPPv3N38ze_module_igca_target_ext_properties_t11featureSetsE"></span><span id="_CPPv2N38ze_module_igca_target_ext_properties_t11featureSetsE"></span><span id="ze_module_igca_target_ext_properties_t::featureSets__ze_igca_feature_set_ext_flags_t"></span><span class="target" id="structze__module__igca__target__ext__properties__t_1af10f7c1ce3a4b0d0c73467110520e829"></span><a class="reference internal" href="data_types.html#ze-igca-feature-set-ext-flags-t" title="ze_igca_feature_set_ext_flags_t"><span class="n"><span class="pre">ze_igca_feature_set_ext_flags_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">featureSets</span></span></span><a class="headerlink" href="#_CPPv4N38ze_module_igca_target_ext_properties_t11featureSetsE" title="Link to this definition">#</a><br /></dt>
+<dd><p>[out] 0 (none) or a valid combination of <a class="reference internal" href="data_types.html#ze__api_8h_1ac17d13660c2691f1410dbd9565749535"><span class="std std-ref">ze_igca_feature_set_ext_flag_t</span></a> indicating the IGCA feature sets of the module’s IGCA target </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
 </section>
 </section>
 
@@ -732,7 +792,7 @@
     <i class="fa-solid fa-list"></i> In this class
   </div>
   <nav class="class-toc" aria-labelledby="pst-class-toc-heading-2">
-    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#zemoduleinspectlinkageext">zeModuleInspectLinkageExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-linkage-inspection-ext-flags-t">ze_linkage_inspection_ext_flags_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-linkage-inspection-ext-desc-t">ze_linkage_inspection_ext_desc_t</a></li></ul></details>
+    <details class="ctoc-group" open><summary>Functions <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#zemoduleinspectlinkageext">zeModuleInspectLinkageExt</a></li></ul></details><details class="ctoc-group" open><summary>Enumerations <span class="ctoc-count">1</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-linkage-inspection-ext-flags-t">ze_linkage_inspection_ext_flags_t</a></li></ul></details><details class="ctoc-group" open><summary>Structures <span class="ctoc-count">2</span></summary><ul class="ctoc-list"><li><a href="module.html#ze-linkage-inspection-ext-desc-t">ze_linkage_inspection_ext_desc_t</a></li><li><a href="module.html#ze-module-igca-target-ext-properties-t">ze_module_igca_target_ext_properties_t</a></li></ul></details>
   </nav></div>
 
 </div></div>

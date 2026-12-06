@@ -1,7 +1,7 @@
 ============================================================
 Image
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Image Handles
@@ -183,6 +183,7 @@ ze_image_sampler_filter_flags_t
 
 .. doxygenenum:: ze_image_sampler_filter_flag_t
     :project: LevelZero
+
 
 
  

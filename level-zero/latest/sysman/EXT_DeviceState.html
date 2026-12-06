@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Device State Extension &#8212; Level Zero Specification v1.21.26</title>
+    <title>Device State Extension &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -49,7 +49,7 @@
     <link rel="search" title="Search" href="../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -509,6 +509,7 @@
 <dt>Enumerations</dt><dd><ul class="simple">
 <li><p><a class="reference internal" href="api/extensions/data_types.html#zes-device-ext-state-version-t"><span class="std std-ref">zes_device_ext_state_version_t</span></a></p></li>
 <li><p><a class="reference internal" href="api/extensions/device.html#zes-device-state-ext-flags-t"><span class="std std-ref">zes_device_state_ext_flags_t</span></a></p></li>
+<li><p><a class="reference internal" href="api/extensions/device.html#zes-device-power-event-reason-ext-flags-t"><span class="std std-ref">zes_device_power_event_reason_ext_flags_t</span></a></p></li>
 </ul>
 </dd>
 </dl>
@@ -517,6 +518,14 @@
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference internal" href="api/extensions/device.html#zes-device-ext-state-t"><span class="std std-ref">zes_device_ext_state_t</span></a></p></li>
+<li><p><a class="reference internal" href="api/extensions/device.html#zes-device-power-event-reason-ext-t"><span class="std std-ref">zes_device_power_event_reason_ext_t</span></a></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Functions</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="api/extensions/device.html#zesdevicegetpowereventreasonext"><span class="std std-ref">zesDeviceGetPowerEventReasonExt</span></a></p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -526,7 +535,8 @@
 <p>This extension provides additional device state information beyond the basic reset and repair status
 available through the standard <a class="reference internal" href="api/apis/device.html#zesdevicegetstate"><span class="std std-ref">zesDeviceGetState</span></a> API. The extension allows applications to query
 extended device states including wedged condition, survivability mode, flash override status, GPU
-lost condition, and kernel driver binding status.</p>
+lost condition, kernel driver binding status, and whether a device power event (power removal,
+power cycle or reset) is pending.</p>
 <p>The <a class="reference internal" href="api/extensions/device.html#zes-device-ext-state-t"><span class="std std-ref">zes_device_ext_state_t</span></a> structure can be passed via the pNext chain of <a class="reference internal" href="api/apis/device-2.html#zes-device-state-t"><span class="std std-ref">zes_device_state_t</span></a> to
 retrieve these additional state flags.</p>
 <p>Multiple flags may be set simultaneously if the device is in multiple states.</p>
@@ -566,6 +576,13 @@ if (extendedState.flags &amp; <a class="reference internal" href="api/extensions
 
 if (extendedState.flags &amp; <a class="reference internal" href="api/extensions/device.html#zes-device-state-ext-flags-t"><span class="std std-ref">ZES_DEVICE_STATE_EXT_FLAG_DRIVER_NOT_LOADED</span></a>) {
     // No kernel driver is bound to the device
+}
+
+if (extendedState.flags &amp; <a class="reference internal" href="api/extensions/device.html#zes-device-state-ext-flags-t"><span class="std std-ref">ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING</span></a>) {
+    <a class="reference internal" href="api/extensions/device.html#zes-device-power-event-reason-ext-t"><span class="std std-ref">zes_device_power_event_reason_ext_t</span></a> reason = {};
+    reason.stype = <a class="reference internal" href="api/apis/data_types.html#zes-structure-type-t"><span class="std std-ref">ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT</span></a>;
+    reason.pNext = nullptr;
+    <a class="reference internal" href="api/extensions/device.html#zesdevicegetpowereventreasonext"><span class="std std-ref">zesDeviceGetPowerEventReasonExt</span></a>(hDevice, &amp;reason);
 }</pre>
 </section>
 </section>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Kernel &#8212; Level Zero Specification v1.21.26</title>
+    <title>Kernel &#8212; Level Zero Specification v1.22.20</title>
   
   
   
@@ -51,7 +51,7 @@
     <link rel="prev" title="Module Build Log" href="module_build_log.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.26" />
+  <meta name="docsearch:version" content="1.22.20" />
   </head>
   
   
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">Level Zero Specification v1.21.26</p>
+    <p class="title logo__title">Level Zero Specification v1.22.20</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -634,7 +634,7 @@
                   
   <section id="kernel">
 <h1>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">#</a></h1>
-<p>oneAPI Level Zero Specification - Version 1.21.26</p>
+<p>oneAPI Level Zero Specification - Version 1.22.20</p>
 <section id="kernel-handles">
 <h2>Kernel Handles<a class="headerlink" href="#kernel-handles" title="Link to this heading">#</a></h2>
 <section id="ze-kernel-handle-t">
@@ -1031,6 +1031,7 @@
 <dd><p>Sets kernel indirect access flags. </p>
 <p><ul class="simple">
 <li><p>The application should specify which allocations will be indirectly accessed by the kernel to allow driver to optimize which allocations are made resident</p></li>
+<li><p>Indirect access flags do not make device and shared allocations of another device resident, including memory opened with <a class="reference internal" href="mem.html#zememopenipchandle"><span class="std std-ref">zeMemOpenIpcHandle</span></a> on another device. For indirect access to such an allocation, the application must call <a class="reference internal" href="context.html#zecontextmakememoryresident"><span class="std std-ref">zeContextMakeMemoryResident</span></a> with the device that executes the kernel.</p></li>
 <li><p>This function may <strong>not</strong> be called from simultaneous threads with the same Kernel handle.</p></li>
 <li><p>The implementation of this function should be lock-free.</p></li>
 </ul>
@@ -1345,7 +1346,7 @@
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N16ze_kernel_flag_t30ZE_KERNEL_FLAG_FORCE_RESIDENCYE">
 <span id="_CPPv3N16ze_kernel_flag_t30ZE_KERNEL_FLAG_FORCE_RESIDENCYE"></span><span id="_CPPv2N16ze_kernel_flag_t30ZE_KERNEL_FLAG_FORCE_RESIDENCYE"></span><span class="target" id="ze__api_8h_1a7b0c1aadf430f2868e9144dca986121aa606ed14f020ca32eb86a1c8eded98370"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_KERNEL_FLAG_FORCE_RESIDENCY</span></span></span><a class="headerlink" href="#_CPPv4N16ze_kernel_flag_t30ZE_KERNEL_FLAG_FORCE_RESIDENCYE" title="Link to this definition">#</a><br /></dt>
-<dd><p>force all device allocations to be resident during execution </p>
+<dd><p>force all device allocations of the device that executes the kernel to be resident during execution </p>
 </dd></dl>
 
 <dl class="cpp enumerator">
@@ -1390,13 +1391,13 @@
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_DEVICEE">
 <span id="_CPPv3N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_DEVICEE"></span><span id="_CPPv2N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_DEVICEE"></span><span class="target" id="ze__api_8h_1ac2a1655e844c3a55853ecf3c9a2bffafab93cf2ab360f9e17f5c23d2d6a88b331"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_KERNEL_INDIRECT_ACCESS_FLAG_DEVICE</span></span></span><a class="headerlink" href="#_CPPv4N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_DEVICEE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Indicates that the kernel accesses device allocations indirectly. </p>
+<dd><p>Indicates that the kernel accesses device allocations indirectly. Allocations of another device are not made resident, even when this flag is set. </p>
 </dd></dl>
 
 <dl class="cpp enumerator">
 <dt class="sig sig-object cpp" id="_CPPv4N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_SHAREDE">
 <span id="_CPPv3N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_SHAREDE"></span><span id="_CPPv2N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_SHAREDE"></span><span class="target" id="ze__api_8h_1ac2a1655e844c3a55853ecf3c9a2bffafa399b440289fffa8d99baaff734a10be0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ZE_KERNEL_INDIRECT_ACCESS_FLAG_SHARED</span></span></span><a class="headerlink" href="#_CPPv4N32ze_kernel_indirect_access_flag_t37ZE_KERNEL_INDIRECT_ACCESS_FLAG_SHAREDE" title="Link to this definition">#</a><br /></dt>
-<dd><p>Indicates that the kernel accesses shared allocations indirectly. </p>
+<dd><p>Indicates that the kernel accesses shared allocations indirectly. Allocations of another device are not made resident, even when this flag is set. </p>
 </dd></dl>
 
 <dl class="cpp enumerator">

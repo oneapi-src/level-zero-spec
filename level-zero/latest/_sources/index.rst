@@ -1,7 +1,7 @@
 ..
   Copyright 2020-2026 Intel Corporation
 
-.. oneAPI Level Zero Specification v1.21.26
+.. oneAPI Level Zero Specification v1.22.20
 
 .. _l0-section:
 

@@ -1,7 +1,7 @@
 ============================================================
 Fabric Edge - Experimental
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -69,6 +69,7 @@ ze_fabric_edge_exp_duplexity_t
 
 .. doxygenenum:: ze_fabric_edge_exp_duplexity_t
     :project: LevelZero
+
 
 
  

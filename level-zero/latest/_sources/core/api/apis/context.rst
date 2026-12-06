@@ -1,7 +1,7 @@
 ============================================================
 Context
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Context Handles
@@ -20,7 +20,7 @@ ze_context_handle_t
 .. container:: api-usage
 
    | **Obtained from:** :ref:`zeDriverGetDefaultContext`, :ref:`zeContextCreate`, :ref:`zeContextCreateEx`, :ref:`zeCommandListGetContextHandle`, :ref:`zeEventPoolGetContextHandle`
-   | **Used by:** :raw-html:`<span class="api-usage-fold"><input type="checkbox" id="usage-ze-context-handle-t-3"><span class="api-usage-links">` :ref:`zeContextDestroy`, :ref:`zeContextGetStatus`, :ref:`zeCommandQueueCreate`, :ref:`zeCommandListCreate`, :ref:`zeCommandListCreateImmediate`, :ref:`zeContextSystemBarrier`, :ref:`zeCommandListAppendMemoryCopyFromContext`, :ref:`zeEventPoolCreate`, :ref:`zeEventCounterBasedCreate`, :ref:`zeEventPoolPutIpcHandle`, :ref:`zeEventPoolOpenIpcHandle`, :ref:`zeEventCounterBasedOpenIpcHandle`, :ref:`zeImageCreate`, :ref:`zeMemAllocShared`, :ref:`zeMemAllocDevice`, :ref:`zeMemAllocHost`, :ref:`zeMemFree`, :ref:`zeMemGetAllocProperties`, :ref:`zeMemGetAddressRange`, :ref:`zeMemGetIpcHandle`, :ref:`zeMemGetIpcHandleFromFileDescriptorExp`, :ref:`zeMemGetFileDescriptorFromIpcHandleExp`, :ref:`zeMemPutIpcHandle`, :ref:`zeMemOpenIpcHandle`, :ref:`zeMemCloseIpcHandle`, :ref:`zeMemSetAtomicAccessAttributeExp`, :ref:`zeMemGetAtomicAccessAttributeExp`, :ref:`zeModuleCreate`, :ref:`zeContextMakeMemoryResident`, :ref:`zeContextEvictMemory`, :ref:`zeContextMakeImageResident`, :ref:`zeContextEvictImage`, :ref:`zeSamplerCreate`, :ref:`zeVirtualMemReserve`, :ref:`zeVirtualMemFree`, :ref:`zeVirtualMemQueryPageSize`, :ref:`zePhysicalMemGetProperties`, :ref:`zePhysicalMemCreate`, :ref:`zePhysicalMemDestroy`, :ref:`zeVirtualMemMap`, :ref:`zeVirtualMemUnmap`, :ref:`zeVirtualMemSetAccessAttribute`, :ref:`zeVirtualMemGetAccessAttribute`, :ref:`zeImageViewCreateExt`, :ref:`zeImageViewCreateExp`, :ref:`zeImageGetAllocPropertiesExt`, :ref:`zeMemFreeExt`, :ref:`zeMemGetPitchFor2dImage`, :ref:`zeMemGetIpcHandleWithProperties`, :ref:`zeGraphCreateExt` :raw-html:`</span><label for="usage-ze-context-handle-t-3"><span class="more">Show all 50</span><span class="less">Show less</span></label></span>`
+   | **Used by:** :raw-html:`<span class="api-usage-fold"><input type="checkbox" id="usage-ze-context-handle-t-3"><span class="api-usage-links">` :ref:`zeContextDestroy`, :ref:`zeContextGetStatus`, :ref:`zeCommandQueueCreate`, :ref:`zeCommandListCreate`, :ref:`zeCommandListCreateImmediate`, :ref:`zeContextSystemBarrier`, :ref:`zeCommandListAppendMemoryCopyFromContext`, :ref:`zeEventPoolCreate`, :ref:`zeEventCounterBasedCreate`, :ref:`zeEventPoolPutIpcHandle`, :ref:`zeEventPoolOpenIpcHandle`, :ref:`zeEventCounterBasedOpenIpcHandle`, :ref:`zeImageCreate`, :ref:`zeMemAllocShared`, :ref:`zeMemAllocDevice`, :ref:`zeMemAllocHost`, :ref:`zeMemFree`, :ref:`zeMemGetAllocProperties`, :ref:`zeMemGetAddressRange`, :ref:`zeMemGetIpcHandle`, :ref:`zeMemGetIpcHandleFromFileDescriptorExp`, :ref:`zeMemGetFileDescriptorFromIpcHandleExp`, :ref:`zeMemPutIpcHandle`, :ref:`zeMemOpenIpcHandle`, :ref:`zeMemCloseIpcHandle`, :ref:`zeMemSetAtomicAccessAttributeExp`, :ref:`zeMemGetAtomicAccessAttributeExp`, :ref:`zeModuleCreate`, :ref:`zeModuleCheckCompatibility`, :ref:`zeContextMakeMemoryResident`, :ref:`zeContextEvictMemory`, :ref:`zeContextMakeImageResident`, :ref:`zeContextEvictImage`, :ref:`zeSamplerCreate`, :ref:`zeVirtualMemReserve`, :ref:`zeVirtualMemFree`, :ref:`zeVirtualMemQueryPageSize`, :ref:`zePhysicalMemGetProperties`, :ref:`zePhysicalMemCreate`, :ref:`zePhysicalMemDestroy`, :ref:`zeVirtualMemMap`, :ref:`zeVirtualMemUnmap`, :ref:`zeVirtualMemSetAccessAttribute`, :ref:`zeVirtualMemGetAccessAttribute`, :ref:`zeImageViewCreateExt`, :ref:`zeImageViewCreateExp`, :ref:`zeImageGetAllocPropertiesExt`, :ref:`zeMemFreeExt`, :ref:`zeMemGetPitchFor2dImage`, :ref:`zeMemGetIpcHandleWithProperties`, :ref:`zeGraphCreateExt` :raw-html:`</span><label for="usage-ze-context-handle-t-3"><span class="more">Show all 51</span><span class="less">Show less</span></label></span>`
    | **See also:** `Contexts (Programming Guide) <../../PROG.html#contexts>`__
 
 .. cpp:type:: ze_context_handle_t
@@ -173,6 +173,7 @@ ze_context_flags_t
 
 .. doxygenenum:: ze_context_flag_t
     :project: LevelZero
+
 
 
  

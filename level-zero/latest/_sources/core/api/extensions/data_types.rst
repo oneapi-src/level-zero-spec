@@ -1,7 +1,7 @@
 ============================================================
 Data Types - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -821,6 +821,43 @@ ze_mutable_command_list_ext_version_t
     :project: LevelZero
 
 
+.. _ze-igca-target-ext-version-t:
+
+ze_igca_target_ext_version_t
+----------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Extension:** :ref:`ZE_extension_igca_target`
+
+.. doxygenenum:: ze_igca_target_ext_version_t
+    :project: LevelZero
+
+
+.. _ze-igca-feature-set-ext-flags-t:
+
+ze_igca_feature_set_ext_flags_t
+-------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`ze-device-igca-target-ext-properties-t`, :ref:`ze-module-igca-target-ext-properties-t`
+
+.. doxygentypedef:: ze_igca_feature_set_ext_flags_t
+    :project: LevelZero
+
+.. doxygenenum:: ze_igca_feature_set_ext_flag_t
+    :project: LevelZero
+
+
 Data Types - Extension Typedefs
 ===============================
 
@@ -839,6 +876,61 @@ ze_kernel_max_group_size_ext_properties_t
    | **Alias of:** :ref:`ze-kernel-max-group-size-properties-ext-t`
 
 .. doxygentypedef:: ze_kernel_max_group_size_ext_properties_t
+    :project: LevelZero
+
+
+Data Types - Extension Callbacks
+================================
+
+
+.. _ze-rtas-geometry-aabbs-cb-ext-t:
+
+ze_rtas_geometry_aabbs_cb_ext_t
+-------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.13*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`ze-rtas-builder-procedural-geometry-info-ext-t`
+
+.. doxygentypedef:: ze_rtas_geometry_aabbs_cb_ext_t
+    :project: LevelZero
+
+
+.. _zex-mem-graph-free-callback-fn-t:
+
+zex_mem_graph_free_callback_fn_t
+--------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.17*
+
+.. container:: api-usage
+
+   | **Used by:** :ref:`zeGraphSetDestructionCallbackExt`
+
+.. doxygentypedef:: zex_mem_graph_free_callback_fn_t
+    :project: LevelZero
+
+
+.. _ze-command-visit-ext-default-op-callback-t:
+
+ze_command_visit_ext_default_op_callback_t
+------------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.20*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`ze-command-visit-ext-desc-t`
+
+.. doxygentypedef:: ze_command_visit_ext_default_op_callback_t
     :project: LevelZero
 
  
@@ -1056,6 +1148,7 @@ ze_rtas_geometry_aabbs_ext_cb_params_t
 
 .. container:: api-usage
 
+   | **Used by:** :ref:`ze-rtas-geometry-aabbs-cb-ext-t`
    | **Passed to callback in:** :ref:`ze-rtas-builder-procedural-geometry-info-ext-t`
 
 .. doxygenstruct:: ze_rtas_geometry_aabbs_ext_cb_params_t

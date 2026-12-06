@@ -17,10 +17,16 @@ API
 * Enumerations
     * :ref:`zes-device-ext-state-version-t`
     * :ref:`zes-device-state-ext-flags-t`
+    * :ref:`zes-device-power-event-reason-ext-flags-t`
 
 * Structures
 
     * :ref:`zes-device-ext-state-t`
+    * :ref:`zes-device-power-event-reason-ext-t`
+
+* Functions
+
+    * :ref:`zesDeviceGetPowerEventReasonExt`
 
 
 Device State
@@ -29,7 +35,8 @@ Device State
 This extension provides additional device state information beyond the basic reset and repair status
 available through the standard :ref:`zesDeviceGetState` API. The extension allows applications to query
 extended device states including wedged condition, survivability mode, flash override status, GPU
-lost condition, and kernel driver binding status.
+lost condition, kernel driver binding status, and whether a device power event (power removal,
+power cycle or reset) is pending.
 
 The :ref:`zes-device-ext-state-t` structure can be passed via the pNext chain of :ref:`zes-device-state-t` to
 retrieve these additional state flags.
@@ -74,4 +81,11 @@ Usage Example
 
     if (extendedState.flags & :ref:`ZES_DEVICE_STATE_EXT_FLAG_DRIVER_NOT_LOADED <zes-device-state-ext-flags-t>`\) {
         // No kernel driver is bound to the device
+    }
+
+    if (extendedState.flags & :ref:`ZES_DEVICE_STATE_EXT_FLAG_POWER_EVENT_PENDING <zes-device-state-ext-flags-t>`\) {
+        :ref:`zes-device-power-event-reason-ext-t` reason = {};
+        reason.stype = :ref:`ZES_STRUCTURE_TYPE_DEVICE_POWER_EVENT_REASON_EXT <zes-structure-type-t>`\;
+        reason.pNext = nullptr;
+        :ref:`zesDeviceGetPowerEventReasonExt`\(hDevice, &reason);
     }

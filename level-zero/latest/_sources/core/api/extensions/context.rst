@@ -1,7 +1,7 @@
 ============================================================
 Context - Extensions
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -63,6 +63,7 @@ ze_power_saving_hint_ext_type_t
 
 .. doxygenenum:: ze_power_saving_hint_ext_type_t
     :project: LevelZero
+
 
 
  

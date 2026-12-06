@@ -156,6 +156,10 @@ Structures
      - 1.8
      - :ref:`zes-mem-bandwidth-counter-bits-exp-properties-t`
      - The original struct lacked an stype field.
+   * - :ref:`zes-mem-page-offline-state-exp-t`
+     - 1.22
+     - :ref:`zes-device-page-offline-ext-properties-t`
+     - 
    * - :ref:`zes-oc-capabilities-t`
      - 1.8
      - :ref:`zes-overclock-properties-t`

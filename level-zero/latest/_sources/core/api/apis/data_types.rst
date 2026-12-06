@@ -1,7 +1,7 @@
 ============================================================
 Data Types
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 
@@ -140,6 +140,27 @@ ze_bool_t
 *Added in version 1.0*
 
 .. doxygentypedef:: ze_bool_t
+    :project: LevelZero
+
+
+Data Types Callbacks
+====================
+
+
+.. _ze-host-function-callback-t:
+
+ze_host_function_callback_t
+---------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.17*
+
+.. container:: api-usage
+
+   | **Used by:** :ref:`zeCommandListAppendHostFunction`
+
+.. doxygentypedef:: ze_host_function_callback_t
     :project: LevelZero
 
  

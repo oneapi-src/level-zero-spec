@@ -1,7 +1,7 @@
 ============================================================
 Module
 ============================================================
-oneAPI Level Zero Specification - Version 1.21.26
+oneAPI Level Zero Specification - Version 1.22.20
 
 
 Module Handles
@@ -151,6 +151,19 @@ zeModuleGetDeviceHandle
     :project: LevelZero
 
 
+.. _zeModuleCheckCompatibility:
+
+zeModuleCheckCompatibility
+--------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. doxygenfunction:: zeModuleCheckCompatibility
+    :project: LevelZero
+
+
 
 Module Enums
 ============
@@ -193,6 +206,24 @@ ze_module_property_flags_t
     :project: LevelZero
 
 
+.. _ze-module-compatibility-result-t:
+
+ze_module_compatibility_result_t
+--------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Member of:** :ref:`ze-module-compatibility-properties-t`
+
+.. doxygenenum:: ze_module_compatibility_result_t
+    :project: LevelZero
+
+
+
  
 Module Structures
 =================
@@ -228,7 +259,7 @@ ze_module_desc_t
 
 .. container:: api-usage
 
-   | **Used by:** :ref:`zeModuleCreate`
+   | **Used by:** :ref:`zeModuleCreate`, :ref:`zeModuleCheckCompatibility`
 
 .. doxygenstruct:: ze_module_desc_t
     :project: LevelZero
@@ -248,8 +279,28 @@ ze_module_properties_t
 .. container:: api-usage
 
    | **Used by:** :ref:`zeModuleGetProperties`
+   | **pNext may point to:** :ref:`ze-module-igca-target-ext-properties-t`
 
 .. doxygenstruct:: ze_module_properties_t
+    :project: LevelZero
+    :members:
+    :undoc-members:
+
+
+.. _ze-module-compatibility-properties-t:
+
+ze_module_compatibility_properties_t
+------------------------------------
+
+.. rst-class:: api-version
+
+*Added in version 1.22*
+
+.. container:: api-usage
+
+   | **Used by:** :ref:`zeModuleCheckCompatibility`
+
+.. doxygenstruct:: ze_module_compatibility_properties_t
     :project: LevelZero
     :members:
     :undoc-members:
