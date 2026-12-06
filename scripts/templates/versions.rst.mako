@@ -25,6 +25,9 @@ Level Zero
   * - Version
     - Date
     - View
+  * - `Level Zero v1.22.20`_
+    - 2026-12-5
+    - `HTML <https://oneapi-src.github.io/level-zero-spec/level-zero/1.22.20/index.html>`__
   * - `Level Zero v1.21.26`_
     - 2026-11-12
     - `HTML <https://oneapi-src.github.io/level-zero-spec/level-zero/1.21.26/index.html>`__
@@ -136,6 +139,39 @@ Level Zero
 
 Release Notes
 -------------
+
+Level Zero v1.22.20
+~~~~~~~~~~~~~~~~~~~
+
+* New Features in v1.22
+
+    - Add zeModuleCheckCompatibility to check if a module binary is compatible with a device before creating the module
+    - Add IGCA Target extension (ZE_extension_igca_target) to query the IGCA target of a device and of a module
+    - Add Sysman memory bandwidth sample APIs
+
+      - zesMemoryBandwidthSampleGet and zesMemoryBandwidthSampleCalculate
+
+    - Add Sysman Device Memory Page Offline extension (ZES_extension_device_page_offline)
+
+      - zesDeviceGetMemoryPageOfflineStateExt
+
+    - Add Sysman Device RAS CPER On Query extension (ZES_extension_device_ras_cper_on_query) to enable and disable generation of a CPER log on a RAS counter query
+
+      - zesDeviceRasGetCperOnQueryExt and zesDeviceRasSetCperOnQueryExt
+
+    - Add version 1.1 of the Sysman Device State extension, with a power event reason query
+
+      - zesDeviceGetPowerEventReasonExt and ZES_EVENT_TYPE_FLAG_DEVICE_POWER_EVENT_PENDING_EXT
+
+    - Add Sysman PCI Config State extension (ZES_extension_pci_config)
+    - Add Sysman Memory Host Visible State extension (ZES_extension_mem_host_visible_state)
+    - Add Sysman Memory Critical Temperature extension (ZES_extension_mem_critical_temp)
+    - Add callback function types to the API reference
+
+* Patches since v1.21.26 release
+
+    - Clarify the residency of allocations of another device for indirect access
+
 
 Level Zero v1.21.26
 ~~~~~~~~~~~~~~~~~~~
